@@ -98,6 +98,15 @@ gastos_web/
 - Cualquier alta, edición o baja de resumen llama a `reimputarTarjeta` dentro de la misma transacción. Tras crear egresos usar `crearCuotasDeEgreso`.
 - Tests que dejan cuotas negativas deben vaciar la base al terminar (revertir la migración 002 falla con datos negativos).
 
+## Egresos de crédito (sprint 7)
+
+- **`/api/egresos`** (solo `medio: 'CREDITO'` por ahora; el contado llega en el sprint 8). Alta: `tarjetaId`, `comercioId`, `fecha`, `monto`, `cuotas` (1–60, por defecto 1), `cuotaInicial` (por defecto 1) y `nota` opcional.
+- El monto llega como número o texto con hasta 2 decimales y vuelve como texto con 2 decimales. Puede ser **negativo** (devolución); cero no.
+- Alta y edición corren en una transacción. **Editar regenera todas las cuotas** (montos e imputación) con los valores finales; `medio` no se puede cambiar.
+- Tarjeta y comercio de baja se rechazan (409) al crear; al editar solo si se cambian, para poder corregir compras viejas.
+- La respuesta trae `cuotasDetalle` (cada cuota con su resumen o `null`) y `sinResumen`. `GET /api/egresos/sin-resumen?tarjetaId=` lista las compras con cuotas pendientes y solo esas cuotas.
+- Un egreso ajeno responde 404, también para el ADMIN.
+
 ## Comandos (desde `backend/`)
 
 ```bash

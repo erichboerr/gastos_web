@@ -54,8 +54,8 @@
 
 ### Sprint 7 — Egresos de crédito
 
-- [ ] **7.1 Alta de egreso de crédito.** `POST /api/egresos` con medio CREDITO: valida tarjeta propia, comercio existente, genera e imputa cuotas en una sola transacción. Criterio: el CHECK de la base y la validación Joi coinciden.
-- [ ] **7.2 Edición, borrado y compras sin resumen.** Editar regenera las cuotas; borrar las elimina en cascada. `GET /api/egresos/sin-resumen` lista las compras con alguna cuota sin imputar. Criterio: editar el monto o las cuotas deja las cuotas bien imputadas.
+- [x] **7.1 Alta de egreso de crédito.** `POST /api/egresos` con medio CREDITO: valida tarjeta propia, comercio existente, genera e imputa cuotas en una sola transacción. Criterio: el CHECK de la base y la validación Joi coinciden.
+- [x] **7.2 Edición, borrado y compras sin resumen.** Editar regenera las cuotas; borrar las elimina en cascada. `GET /api/egresos/sin-resumen` lista las compras con alguna cuota sin imputar. Criterio: editar el monto o las cuotas deja las cuotas bien imputadas.
 
 ### Sprint 8 — Contado y pagos
 

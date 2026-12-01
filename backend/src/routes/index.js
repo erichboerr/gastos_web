@@ -7,6 +7,7 @@ import { categoriasRouter } from './categorias.js';
 import { comerciosRouter } from './comercios.js';
 import { tarjetasRouter } from './tarjetas.js';
 import { resumenesRouter } from './resumenes.js';
+import { egresosRouter } from './egresos.js';
 
 export const apiRouter = Router();
 
@@ -17,3 +18,4 @@ apiRouter.use('/categorias', categoriasRouter);
 apiRouter.use('/comercios', comerciosRouter);
 apiRouter.use('/tarjetas', tarjetasRouter);
 apiRouter.use('/resumenes', resumenesRouter);
+apiRouter.use('/egresos', egresosRouter);
