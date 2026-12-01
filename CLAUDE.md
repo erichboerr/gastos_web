@@ -131,6 +131,18 @@ gastos_web/
 - Resumen anual y por categoría usan criterios de mes distintos a propósito: el anual replica a Java (mes de cierre) y la estadística usa el mes del resumen (para Mercado Pago, el consumo de noviembre cuenta en noviembre aunque cierre el 5/12).
 - Servicios: `detalleService.js` y `estadisticasService.js`. El resumen que cierra en un mes sale de `resumenQueCierraEn` (`periodosService.js`).
 
+## Frontend base (sprint 11)
+
+- **Carpeta `frontend/`** (React 19, Vite, Tailwind 4, React Router 7, Axios, lucide-react). Comandos: `npm run dev`, `npm run build`, `npm test` (Vitest + Testing Library).
+- **Mismo origen:** el navegador llama a `/api/...`; Vite (desarrollo) y Nginx (producción) lo reenvían al backend. No se configura CORS ni URLs absolutas.
+- **Sesión:** el access token vive **solo en memoria** (`api/sesion.js`). Al recargar se recupera con el refresh token (cookie httpOnly). Todo pasa por `api/cliente.js`: agrega el token, y si vence (`TOKEN_EXPIRADO`) renueva **una sola vez para todas las peticiones simultáneas** y repite la original. Nunca llamar a `/auth/refresh` por otro camino: el refresh token rota y reusar uno viejo cierra todas las sesiones.
+- **Rutas:** `RutaProtegida` (sesión, contraseña temporal → `/cambiar-password`, `rol="ADMIN"` opcional). Páginas en `src/pages/`, piezas compartidas en `src/components/` (`ui.jsx`: `Campo`, `Boton`, `Aviso`, `Encabezado`).
+- **Fechas:** siempre texto `'AAAA-MM-DD'`. **Prohibido `new Date('2026-11-30')`** (se interpreta como UTC y en Argentina muestra el día anterior). Usar `utils/fechas.js` (`hoy`, `mesActual`, `sumarMeses`, `formatearFecha`, `nombreDeMes`).
+- **Dinero:** los importes llegan como texto con 2 decimales; mostrar con `utils/dinero.js` (`formatearPesos`), nunca con `Number`/`parseFloat`. Los negativos son devoluciones.
+- **Errores:** mostrar `mensajeDeError(err)` (`utils/errores.js`): usa los `detalles` del backend. Los códigos estables están en la sección Autenticación.
+- **Diseño ("cuaderno de cuentas"):** primero celular (barra inferior; columna lateral desde `md`). Colores como variables en `index.css` (`papel`, `superficie`, `tinta`, `primario`, `marcador` para lo pendiente, `alerta`, `ok`) con modo oscuro automático. Títulos en Fraunces, texto en Hanken Grotesk, importes con `.cifras` (cifras de igual ancho). Las fuentes salen de npm (el servidor no tiene internet): no usar Google Fonts ni CDNs. Los títulos de pantalla llevan la regla doble (`Encabezado`). Textos en español rioplatense, botones con verbos ("Entrar", "Guardar contraseña").
+- Limitación conocida: si dos pestañas recuperan la sesión en el mismo instante, el refresh token rota dos veces y se cierra la sesión (hay que volver a entrar). Raro en uso hogareño.
+
 ## Comandos (desde `backend/`)
 
 ```bash

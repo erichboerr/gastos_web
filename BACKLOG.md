@@ -84,9 +84,9 @@
 
 ### Sprint 11 — Base del frontend
 
-- [ ] **11.1 Proyecto Vite.** `frontend/` con React, Tailwind, React Router y lucide-react; layout responsive (primero celular) con navegación.
-- [ ] **11.2 Cliente Axios y sesión.** Instancia de Axios con access token en memoria, renovación automática (`POST /api/auth/refresh`, el refresh viaja en cookie httpOnly) y reintento de la petición original; las renovaciones simultáneas deben compartir una sola llamada (si no, la reutilización del token se interpreta como robo). En desarrollo, proxy de Vite de `/api` a `localhost:3000` para que la cookie funcione sin CORS. Rutas protegidas por sesión y por rol. Criterio: al vencer el access token, el usuario no ve el error.
-- [ ] **11.3 Login y cambio de contraseña obligatorio.**
+- [x] **11.1 Proyecto Vite.** `frontend/` con React, Tailwind, React Router y lucide-react; layout responsive (primero celular) con navegación.
+- [x] **11.2 Cliente Axios y sesión.** Instancia de Axios con access token en memoria, renovación automática (`POST /api/auth/refresh`, el refresh viaja en cookie httpOnly) y reintento de la petición original; las renovaciones simultáneas deben compartir una sola llamada (si no, la reutilización del token se interpreta como robo). En desarrollo, proxy de Vite de `/api` a `localhost:3000` para que la cookie funcione sin CORS. Rutas protegidas por sesión y por rol. Criterio: al vencer el access token, el usuario no ve el error.
+- [x] **11.3 Login y cambio de contraseña obligatorio.**
 
 ### Sprint 12 — Administración
 

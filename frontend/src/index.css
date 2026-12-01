@@ -1,0 +1,89 @@
+/* Estilos globales y sistema de diseño ("cuaderno de cuentas").
+   Las fuentes salen del paquete npm (no de internet): el servidor del hogar no tiene salida a la red. */
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/hanken-grotesk";
+@import "tailwindcss";
+
+/* Colores como variables: el modo oscuro solo redefine estos valores */
+:root {
+  --papel: #f2f5f3;        /* fondo de la app: gris verdoso frío */
+  --superficie: #ffffff;   /* tarjetas y formularios */
+  --tinta: #15222c;        /* texto principal: azul tinta, no negro puro */
+  --tinta-suave: #51606b;  /* texto secundario */
+  --linea: #d5dcd9;        /* bordes y divisores */
+  --primario: #0e6b62;     /* verde azulado: acciones */
+  --primario-fuerte: #0a524b;
+  --sobre-primario: #f2f5f3;
+  --marcador: #e3a72f;     /* ámbar de resaltador: lo pendiente / lo que resta */
+  --alerta: #b3372f;
+  --ok: #1d7a4b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #0f1a21;
+    --superficie: #17252e;
+    --tinta: #e6edf0;
+    --tinta-suave: #9aabb5;
+    --linea: #2b3d48;
+    --primario: #3fb3a6;
+    --primario-fuerte: #5cc6ba;
+    --sobre-primario: #0b1a1f;
+    --marcador: #e8b44a;
+    --alerta: #ef7f76;
+    --ok: #62c58f;
+  }
+}
+
+@theme inline {
+  --color-papel: var(--papel);
+  --color-superficie: var(--superficie);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-linea: var(--linea);
+  --color-primario: var(--primario);
+  --color-primario-fuerte: var(--primario-fuerte);
+  --color-sobre-primario: var(--sobre-primario);
+  --color-marcador: var(--marcador);
+  --color-alerta: var(--alerta);
+  --color-ok: var(--ok);
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+}
+
+html {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  /* Evita que iOS agrande el texto al girar el celular */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--papel);
+}
+
+/* Los importes se alinean en columna: cifras de igual ancho */
+.cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Regla doble de libro contable: marca el cierre de un título de pantalla */
+.regla-doble {
+  border-bottom: 3px double color-mix(in srgb, var(--tinta) 30%, var(--papel));
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
