@@ -190,7 +190,10 @@ CREATE TABLE pago (
   resumen_id INT           NOT NULL REFERENCES resumen(id),  -- siempre se paga un resumen concreto
   fecha      DATE          NOT NULL,
   monto      NUMERIC(12,2) NOT NULL CHECK (monto > 0),
-  nota       VARCHAR(255)
+  nota       VARCHAR(255),
+  -- Migración 004: el pago solo puede apuntar a un resumen de su misma tarjeta
+  -- (requiere UNIQUE (id, tarjeta_id) en resumen)
+  FOREIGN KEY (resumen_id, tarjeta_id) REFERENCES resumen (id, tarjeta_id)
 );
 
 -- Consumos, pagos y saldo de cada resumen: el dashboard es un SELECT sobre esta vista,

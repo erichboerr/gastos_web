@@ -107,6 +107,14 @@ gastos_web/
 - La respuesta trae `cuotasDetalle` (cada cuota con su resumen o `null`) y `sinResumen`. `GET /api/egresos/sin-resumen?tarjetaId=` lista las compras con cuotas pendientes y solo esas cuotas.
 - Un egreso ajeno responde 404, también para el ADMIN.
 
+## Contado y pagos (sprint 8)
+
+- **Contado** (`medio: 'CONTADO'` en `/api/egresos`, servicio `contadoService.js`): sin `tarjetaId`, `cuotas` ni `cuotaInicial` (se rechazan con 400) y monto siempre positivo. `egresosService` despacha por medio; un crédito y un contado se distinguen solo por `medio`.
+- `GET /api/egresos?mes=AAAA-MM` devuelve los gastos de contado del **mes calendario** (por `fecha`) con `totales` (`total`, `pagado`, `pendiente`, calculados en centavos).
+- **Pagar:** `POST /api/egresos/:id/pagar` (`fechaPago` opcional, por defecto hoy en hora del servidor). Es idempotente: si ya estaba pagado conserva la fecha original. `DELETE /api/egresos/:id/pago` lo deshace (también idempotente). Editar un gasto no toca su pago.
+- **Pagos de resumen** (`/api/pagos`): `resumenId`, `fecha`, `monto` (> 0), `nota`. La tarjeta se toma del resumen; si se envía `tarjetaId` y no coincide, 400. La base lo refuerza con la FK compuesta (migración 004). El resumen de un pago no se cambia al editar. Se puede pagar una tarjeta dada de baja.
+- Validadores de monto en `validators/comun.js`: `montoConSigno` (crédito) y `montoPositivo` (contado y pagos).
+
 ## Comandos (desde `backend/`)
 
 ```bash

@@ -1,52 +1,40 @@
-// Esquemas Joi de egresos. En este sprint solo existe el medio CREDITO; el contado llega en el sprint 8.
+// Esquemas Joi de egresos. Hay dos medios: CREDITO (tarjeta, cuotas) y CONTADO (Débito/Efectivo).
 import Joi from 'joi';
-import { aCentavos, deCentavos } from '../utils/cuotas.js';
-import { fechaISO } from './comun.js';
-
-// Máximo que entra en NUMERIC(12,2): 9.999.999.999,99 (en centavos)
-const MAX_CENTAVOS = 999999999999n;
-
-// Monto como número o texto con hasta 2 decimales. Se normaliza a texto con 2 decimales ('1234.50') para
-// no pasar nunca por punto flotante. En crédito puede ser NEGATIVO (devolución o reintegro); cero no.
-const monto = Joi.any().custom((valor, helpers) => {
-  if (typeof valor !== 'string' && typeof valor !== 'number') return helpers.error('monto.invalido');
-  let centavos;
-  try {
-    centavos = aCentavos(valor);
-  } catch {
-    return helpers.error('monto.invalido');
-  }
-  if (centavos === 0n) return helpers.error('monto.cero');
-  if (centavos > MAX_CENTAVOS || centavos < -MAX_CENTAVOS) return helpers.error('monto.grande');
-  return deCentavos(centavos);
-}, 'monto').messages({
-  'monto.invalido': '{{#label}} debe ser un número con hasta 2 decimales',
-  'monto.cero': '{{#label}} no puede ser cero',
-  'monto.grande': '{{#label}} es demasiado grande',
-});
+import { fechaISO, mesISO, montoConSigno } from './comun.js';
 
 const nota = Joi.string().trim().max(255).allow('', null).label('nota');
 const id = (etiqueta) => Joi.number().integer().min(1).label(etiqueta);
 
+const soloCredito = 'no corresponde a un gasto de contado';
+
+// El alta depende del medio: el crédito exige tarjeta y admite cuotas; el contado no admite ninguno de los dos.
+// El signo del monto (negativo solo en crédito) se valida en el servicio con el medio ya conocido.
 export const crearEgresoSchema = Joi.object({
-  medio: Joi.string().valid('CREDITO').required().label('medio')
-    .messages({ 'any.only': '{{#label}} debe ser CREDITO (el contado todavía no está disponible)' }),
-  tarjetaId: id('tarjeta').required(),
+  medio: Joi.string().valid('CREDITO', 'CONTADO').required().label('medio')
+    .messages({ 'any.only': '{{#label}} debe ser CREDITO o CONTADO' }),
+  tarjetaId: Joi.when('medio', {
+    is: 'CREDITO', then: id('tarjeta').required(), otherwise: Joi.forbidden(),
+  }).label('tarjeta').messages({ 'any.unknown': `{{#label}} ${soloCredito}` }),
   comercioId: id('comercio').required(),
   fecha: fechaISO.required().label('fecha'),
-  monto: monto.required().label('monto'),
-  cuotas: Joi.number().integer().min(1).max(60).default(1).label('cuotas'),
-  cuotaInicial: Joi.number().integer().min(1).max(60).default(1).label('cuota inicial'),
+  monto: montoConSigno.required().label('monto'),
+  cuotas: Joi.when('medio', {
+    is: 'CREDITO', then: Joi.number().integer().min(1).max(60).default(1), otherwise: Joi.forbidden(),
+  }).label('cuotas').messages({ 'any.unknown': `{{#label}} ${soloCredito}` }),
+  cuotaInicial: Joi.when('medio', {
+    is: 'CREDITO', then: Joi.number().integer().min(1).max(60).default(1), otherwise: Joi.forbidden(),
+  }).label('cuota inicial').messages({ 'any.unknown': `{{#label}} ${soloCredito}` }),
   nota,
 });
 
 // Cualquier campo se puede cambiar. `medio` no: un crédito no se convierte en contado.
-// Las reglas cruzadas (cuotaInicial <= cuotas) se validan en el servicio con los valores finales.
+// Las reglas que dependen del medio (tarjeta/cuotas solo en crédito, cuotaInicial <= cuotas, signo del
+// monto) se validan en el servicio con los valores finales.
 export const modificarEgresoSchema = Joi.object({
   tarjetaId: id('tarjeta'),
   comercioId: id('comercio'),
   fecha: fechaISO.label('fecha'),
-  monto: monto.label('monto'),
+  monto: montoConSigno.label('monto'),
   cuotas: Joi.number().integer().min(1).max(60).label('cuotas'),
   cuotaInicial: Joi.number().integer().min(1).max(60).label('cuota inicial'),
   nota,
@@ -55,4 +43,14 @@ export const modificarEgresoSchema = Joi.object({
 // GET /api/egresos/sin-resumen?tarjetaId=1 (el filtro es opcional)
 export const sinResumenSchema = Joi.object({
   tarjetaId: id('tarjeta'),
+});
+
+// GET /api/egresos?mes=2026-11 — gastos de contado del mes calendario
+export const listarContadoSchema = Joi.object({
+  mes: mesISO.required().label('mes'),
+});
+
+// POST /api/egresos/:id/pagar — la fecha de pago es opcional (por defecto, hoy)
+export const pagarSchema = Joi.object({
+  fechaPago: fechaISO.label('fecha de pago'),
 });

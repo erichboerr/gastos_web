@@ -75,6 +75,15 @@ function reutilizar(comercio) {
   return { comercio: vista(comercio), creado: false };
 }
 
+// Para quien registra un gasto: el comercio debe existir y no estar de baja
+export async function exigirComercioHabilitado(comercioId) {
+  const comercio = await Comercio.findByPk(comercioId);
+  if (!comercio) throw noEncontrado('Comercio no encontrado');
+  if (!comercio.habilitado) {
+    throw conflicto('Ese comercio está dado de baja: pedile al administrador que lo reactive', 'COMERCIO_DE_BAJA');
+  }
+}
+
 export async function modificar(id, { nombre, categoriaId }) {
   const comercio = await buscarOFallar(id);
   if (categoriaId !== undefined) await exigirCategoria(categoriaId);

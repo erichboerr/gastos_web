@@ -59,9 +59,9 @@
 
 ### Sprint 8 — Contado y pagos
 
-- [ ] **8.1 Egresos de contado.** Alta, edición y borrado con medio CONTADO (sin tarjeta, sin cuotas). Listado por mes calendario. Criterio: no se acepta tarjeta ni cuotas > 1 en un contado.
-- [ ] **8.2 Pagar un gasto de contado.** `POST /api/egresos/:id/pagar` guarda `fecha_pago`; se puede deshacer. Criterio: pagar dos veces no duplica nada.
-- [ ] **8.3 Pagos de resumen.** CRUD de pagos imputados a un resumen propio. Criterio: un pago no puede apuntar a un resumen de otra tarjeta.
+- [x] **8.1 Egresos de contado.** Alta, edición y borrado con medio CONTADO (sin tarjeta, sin cuotas). Listado por mes calendario. Criterio: no se acepta tarjeta ni cuotas > 1 en un contado.
+- [x] **8.2 Pagar un gasto de contado.** `POST /api/egresos/:id/pagar` guarda `fecha_pago`; se puede deshacer. Criterio: pagar dos veces no duplica nada.
+- [x] **8.3 Pagos de resumen.** CRUD de pagos imputados a un resumen propio. Criterio: un pago no puede apuntar a un resumen de otra tarjeta.
 
 ---
 

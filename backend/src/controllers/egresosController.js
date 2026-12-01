@@ -1,4 +1,5 @@
 // Controlador de egresos: traduce HTTP ↔ servicio. Siempre pasa el usuario de la sesión.
+import * as contado from '../services/contadoService.js';
 import * as servicio from '../services/egresosService.js';
 
 export async function crear(req, res) {
@@ -20,4 +21,17 @@ export async function eliminar(req, res) {
 
 export async function sinResumen(req, res) {
   res.json({ egresos: await servicio.sinResumen(req.usuario.id, req.consulta) });
+}
+
+// Gastos de contado del mes calendario (?mes=AAAA-MM), con totales
+export async function listarContado(req, res) {
+  res.json(await contado.listarMes(req.usuario.id, req.consulta));
+}
+
+export async function pagar(req, res) {
+  res.json({ egreso: await contado.pagar(req.params.id, req.usuario.id, req.body) });
+}
+
+export async function deshacerPago(req, res) {
+  res.json({ egreso: await contado.deshacerPago(req.params.id, req.usuario.id) });
 }

@@ -1,10 +1,13 @@
-// Egresos de crédito: alta, edición, borrado y compras sin resumen.
+// Egresos: punto de entrada único. Despacha según el medio — CREDITO se resuelve acá (tarjeta, cuotas,
+// imputación) y CONTADO en contadoService.js (Débito/Efectivo, pagos completos).
 // Toda consulta se filtra por el usuario de la sesión: un egreso ajeno responde 404.
 // Alta y edición corren en UNA transacción: el egreso, sus cuotas y la imputación quedan juntos o no quedan.
 import { sequelize } from '../db/sequelize.js';
 import { Comercio, Cuota, Egreso, Resumen, Tarjeta } from '../models/index.js';
 import { generarCuotas } from '../utils/cuotas.js';
 import { conflicto, datosInvalidos, noEncontrado } from '../utils/errores.js';
+import { exigirComercioHabilitado } from './comerciosService.js';
+import * as contado from './contadoService.js';
 import { crearCuotasDeEgreso } from './cuotasService.js';
 import { buscarPropia } from './tarjetasService.js';
 
@@ -53,12 +56,11 @@ async function cargar(id, usuarioId) {
   return egreso;
 }
 
-async function exigirComercio(comercioId) {
-  const comercio = await Comercio.findByPk(comercioId);
-  if (!comercio) throw noEncontrado('Comercio no encontrado');
-  if (!comercio.habilitado) {
-    throw conflicto('Ese comercio está dado de baja: pedile al administrador que lo reactive', 'COMERCIO_DE_BAJA');
-  }
+// Medio de un egreso propio (404 si no existe o es ajeno): decide a qué servicio le toca
+async function medioDe(id, usuarioId) {
+  const egreso = await Egreso.findOne({ where: { id, usuarioId }, attributes: ['medio'] });
+  if (!egreso) throw noEncontrado('Egreso no encontrado');
+  return egreso.medio;
 }
 
 async function exigirTarjetaHabilitada(tarjetaId, usuarioId) {
@@ -78,9 +80,10 @@ function validarCuotas({ monto, cuotas, cuotaInicial }) {
 }
 
 export async function crear(usuarioId, datos) {
+  if (datos.medio === 'CONTADO') return contado.crear(usuarioId, datos);
   const { tarjetaId, comercioId, fecha, monto, cuotas, cuotaInicial, nota } = datos;
   await exigirTarjetaHabilitada(tarjetaId, usuarioId);
-  await exigirComercio(comercioId);
+  await exigirComercioHabilitado(comercioId);
   validarCuotas({ monto, cuotas, cuotaInicial });
 
   const id = await sequelize.transaction(async (t) => {
@@ -95,11 +98,13 @@ export async function crear(usuarioId, datos) {
 }
 
 export async function obtener(id, usuarioId) {
+  if (await medioDe(id, usuarioId) === 'CONTADO') return contado.obtener(id, usuarioId);
   return vista(await cargar(id, usuarioId));
 }
 
 // Editar regenera las cuotas (montos e imputación) a partir de los valores finales
 export async function modificar(id, usuarioId, cambios) {
+  if (await medioDe(id, usuarioId) === 'CONTADO') return contado.modificar(id, usuarioId, cambios);
   const actual = await Egreso.findOne({ where: { id, usuarioId, medio: 'CREDITO' } });
   if (!actual) throw noEncontrado('Egreso no encontrado');
 
@@ -108,7 +113,7 @@ export async function modificar(id, usuarioId, cambios) {
     await exigirTarjetaHabilitada(cambios.tarjetaId, usuarioId);
   }
   if (cambios.comercioId !== undefined && cambios.comercioId !== actual.comercioId) {
-    await exigirComercio(cambios.comercioId);
+    await exigirComercioHabilitado(cambios.comercioId);
   }
   const final = {
     monto: cambios.monto ?? actual.monto,
@@ -130,6 +135,7 @@ export async function modificar(id, usuarioId, cambios) {
 
 // Las cuotas se borran en cascada (lo hace la base)
 export async function eliminar(id, usuarioId) {
+  if (await medioDe(id, usuarioId) === 'CONTADO') return contado.eliminar(id, usuarioId);
   const egreso = await Egreso.findOne({ where: { id, usuarioId, medio: 'CREDITO' } });
   if (!egreso) throw noEncontrado('Egreso no encontrado');
   await egreso.destroy();
