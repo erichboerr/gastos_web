@@ -17,9 +17,9 @@
 
 ### Sprint 1 — Esqueleto y base de datos
 
-- [ ] **1.1 Estructura del backend.** Carpeta `backend/` con Express en ES Modules, configuración por variables de entorno, logging, manejo central de errores y ruta `GET /api/health`. Criterio: arranca con `npm run dev` y `/api/health` responde 200.
-- [ ] **1.2 Esquema de base de datos.** Migraciones que crean todo `SCHEMA.md` (tipos, tablas, vistas, índices) en una base `gastos_web`, y una base separada `gastos_web_test` para pruebas. Criterio: las migraciones corren de cero y se pueden revertir.
-- [ ] **1.3 Modelos Sequelize y semilla del ADMIN.** Modelos para todas las tablas y un script que crea el primer usuario ADMIN (Erich) con contraseña temporal y `debe_cambiar_password = true`. Criterio: el script es idempotente.
+- [x] **1.1 Estructura del backend.** Carpeta `backend/` con Express en ES Modules, configuración por variables de entorno, logging, manejo central de errores y ruta `GET /api/health`. Criterio: arranca con `npm run dev` y `/api/health` responde 200.
+- [x] **1.2 Esquema de base de datos.** Migraciones que crean todo `SCHEMA.md` (tipos, tablas, vistas, índices) en una base `gastos_web`, y una base separada `gastos_web_test` para pruebas. Criterio: las migraciones corren de cero y se pueden revertir.
+- [x] **1.3 Modelos Sequelize y semilla del ADMIN.** Modelos para todas las tablas y un script que crea el primer usuario ADMIN (Erich) con contraseña temporal y `debe_cambiar_password = true`. Criterio: el script es idempotente.
 
 ### Sprint 2 — Autenticación
 

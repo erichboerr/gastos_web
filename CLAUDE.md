@@ -1,0 +1,74 @@
+# CLAUDE.md — gastos_web
+
+Control de gastos personales del hogar, para PC, celular y tablet dentro de la red local.
+Reemplaza a una app de escritorio Java que se apaga cuando esta web funcione.
+
+## Documentos del proyecto (leerlos antes de programar)
+
+| Archivo | Para qué sirve |
+|---|---|
+| `PRD.md` | Qué se construye: roles, alcance y reglas de negocio. |
+| `BACKLOG.md` | Sprints y tareas, con su criterio de aceptación y su estado. |
+| `SCHEMA.md` | Modelo de datos (el SQL real está en `backend/migrations/`). |
+| `SPEC.md` | Cómo se comportaba la app Java y los casos de caracterización. Es solo una guía: no hay que copiar sus defectos (ver sección 12). |
+
+## Flujo de trabajo
+
+1. Se trabaja **de a un sprint por vez**, de 2 o 3 tareas, en el orden del `BACKLOG.md`.
+2. No se empieza un sprint nuevo hasta que Erich apruebe el anterior.
+3. Al terminar una tarea se marca `[x]` en `BACKLOG.md`.
+4. Si hay una decisión ambigua, se consulta antes. Lo ya confirmado en el PRD se aplica sin volver a preguntar.
+5. Rama de trabajo: **`dev`**, nunca `main`, salvo que Erich pida otra cosa.
+6. Mensajes de commit claros y accionables, historial limpio.
+
+## Stack
+
+- **Backend:** Node.js con ES Modules (`import`/`export`; `.cjs` solo si algo lo exige), Express, Sequelize, PostgreSQL, Joi, JWT (access corto + refresh con rotación), bcrypt.
+- **Frontend:** React, Vite, Tailwind CSS, React Router DOM, Axios, lucide-react.
+- **Tests:** runner nativo de Node (`node:test`), contra la base `gastos_web_test`.
+- Nginx y PM2 son **solo de producción**: no van en el flujo de desarrollo.
+
+## Estructura
+
+```text
+gastos_web/
+├── CLAUDE.md  PRD.md  BACKLOG.md  SPEC.md  SCHEMA.md
+├── backend/
+│   ├── migrations/     SQL numerado (NNN_nombre.up.sql / .down.sql)
+│   ├── src/
+│   │   ├── config/     variables de entorno y logger
+│   │   ├── db/         conexión Sequelize y ejecutor de migraciones
+│   │   ├── models/     modelos y asociaciones
+│   │   ├── middlewares/
+│   │   ├── routes/
+│   │   ├── scripts/    semilla del ADMIN
+│   │   └── utils/
+│   └── tests/
+└── frontend/
+```
+
+## Reglas de código
+
+- Comentarios **en español** en todos los archivos, explicando qué hace cada sección.
+- Se entregan **archivos completos**, no fragmentos ni diffs sueltos.
+- El esquema lo crean **solo las migraciones SQL**; nunca `sequelize.sync()`.
+- Dinero: `NUMERIC(12,2)` en la base y strings o decimales en el código, nunca `float`. Fechas sin hora (`DATEONLY`).
+- **Aislamiento por usuario:** toda consulta de datos propios (tarjetas, resúmenes, egresos, pagos, ingresos) se filtra por el usuario del JWT, jamás por un `usuario_id` que llegue del cliente. Un recurso ajeno responde 404.
+- Comercios y categorías son un catálogo **compartido** (sin `usuario_id`). Solo el ADMIN cambia categorías y gestiona usuarios.
+- Alias de asociaciones Sequelize siempre explícitos (`as`): la pluralización automática es inglesa y rompe nombres en español.
+- Evitar herramientas innecesarias y datos de más en listados y respuestas de la API.
+- Nunca devolver `passwordHash` ni tokens guardados.
+
+## Comandos (desde `backend/`)
+
+```bash
+npm run dev               # servidor con recarga
+npm run migrar            # aplica migraciones pendientes
+npm run migrar:revertir   # revierte la última
+npm run seed:admin        # crea el primer ADMIN (idempotente)
+npm test                  # tests contra gastos_web_test
+```
+
+## Documentación en Markdown
+
+Los `.md` pasan por markdownlint: cada bloque de código lleva una línea en blanco antes y después, y siempre indica el lenguaje.

@@ -126,7 +126,7 @@ Reglas:
 |---|---|
 | Backend | Node.js (ES Modules), Express, Sequelize, PostgreSQL, Joi, JWT, bcrypt |
 | Frontend | React, Vite, Tailwind CSS, React Router DOM, Axios, lucide-react |
-| Pruebas | Runner de tests de Node o Vitest (a definir en el sprint 1) contra una base de pruebas |
+| Pruebas | Runner nativo de Node (`node:test`) contra la base `gastos_web_test` |
 | Producción | Nginx y PM2 en el mini PC |
 
 Estructura del repositorio:
