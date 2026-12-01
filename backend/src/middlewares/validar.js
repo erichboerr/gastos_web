@@ -12,10 +12,13 @@ const MENSAJES = {
   'number.base': '{{#label}} debe ser un número',
   'number.integer': '{{#label}} debe ser un número entero',
   'number.min': '{{#label}} debe ser mayor o igual a {{#limit}}',
+  'object.min': 'Hay que enviar al menos un campo para modificar',
+  'boolean.base': '{{#label}} debe ser verdadero o falso',
   'string.pattern.base': '{{#label}} tiene un formato no válido',
 };
 
-// `origen` es 'body' (por defecto) o 'params' (parámetros de la ruta, ej.: /:id)
+// `origen` es 'body' (por defecto), 'params' (parámetros de la ruta, ej.: /:id) o 'query' (?q=...).
+// En 'query' el valor limpio queda en req.consulta, porque req.query es de solo lectura en Express 5.
 export const validar = (esquema, origen = 'body') => (req, res, next) => {
   const { error, value } = esquema.validate(req[origen] ?? {}, {
     abortEarly: false, stripUnknown: true, messages: MENSAJES,
@@ -23,6 +26,7 @@ export const validar = (esquema, origen = 'body') => (req, res, next) => {
   if (error) {
     return next(datosInvalidos('Datos inválidos', error.details.map((d) => d.message)));
   }
-  req[origen] = value;
+  if (origen === 'query') req.consulta = value;
+  else req[origen] = value;
   return next();
 };

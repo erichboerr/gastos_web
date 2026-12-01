@@ -40,7 +40,7 @@ gastos_web/
 │   │   ├── db/         conexión Sequelize y ejecutor de migraciones
 │   │   ├── models/     modelos y asociaciones
 │   │   ├── middlewares/
-│   │   ├── routes/
+│   │   ├── routes/ → controllers/ → services/   (más validators/ con los esquemas Joi)
 │   │   ├── scripts/    semilla del ADMIN
 │   │   └── utils/
 │   └── tests/
@@ -72,6 +72,14 @@ gastos_web/
 - Solo el ADMIN gestiona usuarios (`/api/usuarios`). Todo usuario creado es `USUARIO`: el rol no se acepta del cliente, y el único ADMIN sale de `npm run seed:admin`.
 - El servidor genera la contraseña temporal (12 caracteres) y la devuelve **una sola vez**, con `Cache-Control: no-store`. No se guarda en claro ni aparece en listados ni en logs.
 - Desactivar o blanquear cierra todas las sesiones del usuario. El ADMIN no puede desactivarse a sí mismo.
+
+## Catálogo compartido (sprint 4)
+
+- **Categorías** (`/api/categorias`): todos leen; solo el ADMIN crea, renombra y borra (no se borra una con comercios).
+- **Comercios** (`/api/comercios`): cualquier usuario crea, **eligiendo una categoría existente**; si el nombre ya existe se devuelve el existente (200) sin tocar su categoría. Solo el ADMIN cambia nombre o categoría, da de baja, reactiva y borra (no se borra uno con egresos).
+- Los nombres se guardan **normalizados** (mayúsculas, sin espacios de más, con acentos y Ñ): usar siempre `normalizarNombre` de `utils/texto.js`.
+- Un comercio de baja no se puede reutilizar (409 `COMERCIO_DE_BAJA`) y no aparece en el listado de usuarios comunes.
+- `GET /api/comercios?q=texto` sirve para el autocompletado del formulario de egreso.
 
 ## Comandos (desde `backend/`)
 

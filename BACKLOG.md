@@ -34,8 +34,8 @@
 
 ### Sprint 4 — Catálogo compartido
 
-- [ ] **4.1 Categorías.** CRUD solo para ADMIN; lectura para todos. Nombres normalizados a mayúsculas y únicos. Criterio: duplicado devuelve 409.
-- [ ] **4.2 Comercios.** Alta para cualquier usuario eligiendo una categoría existente; si el nombre ya existe, se devuelve el existente. Cambio de categoría y baja solo ADMIN. Criterio: un comercio con egresos no se borra.
+- [x] **4.1 Categorías.** CRUD solo para ADMIN; lectura para todos. Nombres normalizados a mayúsculas y únicos. Criterio: duplicado devuelve 409.
+- [x] **4.2 Comercios.** Alta para cualquier usuario eligiendo una categoría existente; si el nombre ya existe, se devuelve el existente. Cambio de categoría y baja solo ADMIN. Criterio: un comercio con egresos no se borra.
 
 ---
 
