@@ -115,6 +115,14 @@ gastos_web/
 - **Pagos de resumen** (`/api/pagos`): `resumenId`, `fecha`, `monto` (> 0), `nota`. La tarjeta se toma del resumen; si se envía `tarjetaId` y no coincide, 400. La base lo refuerza con la FK compuesta (migración 004). El resumen de un pago no se cambia al editar. Se puede pagar una tarjeta dada de baja.
 - Validadores de monto en `validators/comun.js`: `montoConSigno` (crédito) y `montoPositivo` (contado y pagos).
 
+## Ingresos y dashboard (sprint 9)
+
+- **Ingresos** (`/api/ingresos`): `fecha`, `tipo` (se normaliza a mayúsculas) y `monto` (> 0). `GET /?mes=AAAA-MM` lista el mes calendario con `total`; `GET /tipos` devuelve los tipos ya usados, del más frecuente al menos, para sugerir en el formulario.
+- **Dashboard** (`GET /api/dashboard?mes=AAAA-MM`, `dashboardService.js`): **cantidad fija de consultas** (5), sin importar cuántas tarjetas haya; hay un test que lo verifica. No agregar consultas por tarjeta ni por movimiento.
+- Por tarjeta: `aAbonar` (resumen cuyo **vencimiento** cae en M: `consumos`, `pagos`, `resta`) y `consumoDelMes` (resumen cuyo **cierre** cae en M). Sin resumen que venza en M, `aAbonar` es `null` (el frontend avisa "sin cierre definido"). Una tarjeta de baja aparece solo si tiene algo para abonar en M.
+- **Encabezado:** `ingresos` del mes; `egresos` = crédito que se abona en M + gastos de contado con fecha en M (`detalleEgresos` los separa); `balance` = ingresos − egresos. Incluye también `contado` (total, pagado, pendiente, cantidades) y `comprasSinResumen` para la alerta.
+- Todos los importes salen como texto con 2 decimales; los totales se suman en centavos.
+
 ## Comandos (desde `backend/`)
 
 ```bash

@@ -69,8 +69,8 @@
 
 ### Sprint 9 — Ingresos y dashboard
 
-- [ ] **9.1 Ingresos.** CRUD filtrado por usuario, listado por mes. Criterio: aislamiento por usuario con test.
-- [ ] **9.2 Endpoint del dashboard.** `GET /api/dashboard?mes=` devuelve por tarjeta lo que se abona en M y lo que se consume en M, el contado del mes, y el encabezado de Ingresos, Egresos y Balance, desde vistas y consultas agrupadas. Criterio: coincide con los casos de caracterización; sin consultas por tarjeta (sin N+1).
+- [x] **9.1 Ingresos.** CRUD filtrado por usuario, listado por mes. Criterio: aislamiento por usuario con test.
+- [x] **9.2 Endpoint del dashboard.** `GET /api/dashboard?mes=` devuelve por tarjeta lo que se abona en M y lo que se consume en M, el contado del mes, y el encabezado de Ingresos, Egresos y Balance, desde vistas y consultas agrupadas. Criterio: coincide con los casos de caracterización; sin consultas por tarjeta (sin N+1).
 
 ### Sprint 10 — Detalle, resumen anual y estadística
 
