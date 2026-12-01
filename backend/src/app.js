@@ -10,8 +10,10 @@ import { errorHandler, rutaNoEncontrada } from './middlewares/errorHandler.js';
 export function crearApp() {
   const app = express();
 
+  if (config.trustProxy) app.set('trust proxy', 1);
   app.use(helmet());
-  app.use(cors({ origin: config.corsOrigin }));
+  // credentials: true permite que el navegador envíe la cookie del refresh token
+  app.use(cors({ origin: config.corsOrigin, credentials: true }));
   app.use(express.json({ limit: '100kb' }));
   if (!config.esTest) app.use(morgan('dev'));
 

@@ -11,7 +11,7 @@ export function rutaNoEncontrada(req, res) {
 export function errorHandler(err, req, res, next) {
   // Errores de negocio previstos (AppError)
   if (err.estado) {
-    return res.status(err.estado).json({ error: err.message, detalles: err.detalles });
+    return res.status(err.estado).json({ error: err.message, codigo: err.codigo, detalles: err.detalles });
   }
   // JSON mal formado en el cuerpo
   if (err.type === 'entity.parse.failed') {

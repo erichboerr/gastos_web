@@ -10,8 +10,6 @@ import { config } from '../config/env.js';
 import { sequelize } from '../db/sequelize.js';
 import { Usuario } from '../models/index.js';
 
-const RONDAS_BCRYPT = 12;
-
 // Devuelve { creado, passwordGenerada }. `datos` permite inyectar valores en los tests.
 export async function crearAdminInicial(datos = config.admin) {
   const existente = await Usuario.findOne({ where: { username: datos.username } });
@@ -24,7 +22,7 @@ export async function crearAdminInicial(datos = config.admin) {
   const usuario = await Usuario.create({
     username: datos.username,
     nombre: datos.nombre,
-    passwordHash: await bcrypt.hash(password, RONDAS_BCRYPT),
+    passwordHash: await bcrypt.hash(password, config.auth.rondasBcrypt),
     rol: 'ADMIN',
     debeCambiarPassword: true,
   });

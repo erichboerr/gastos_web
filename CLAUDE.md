@@ -59,6 +59,14 @@ gastos_web/
 - Evitar herramientas innecesarias y datos de más en listados y respuestas de la API.
 - Nunca devolver `passwordHash` ni tokens guardados.
 
+## Autenticación (sprint 2)
+
+- **Access token:** JWT de 15 minutos en el header `Authorization: Bearer`. El frontend lo guarda **en memoria**, no en `localStorage`. Lleva solo el id; el rol y el estado se leen de la base en cada petición.
+- **Refresh token:** texto opaco en cookie **httpOnly**, `SameSite=Strict`, ruta `/api/auth`. En la base solo se guarda su hash. Rota en cada uso; si se presenta uno ya usado, se cierran todas las sesiones del usuario.
+- **Rutas de datos:** montar con `protegido` (sesión válida + contraseña ya cambiada). `exigirRol('ADMIN')` para las de administración.
+- **Códigos de error** estables para el frontend: `TOKEN_EXPIRADO` (renovar y reintentar), `TOKEN_INVALIDO`, `REFRESH_INVALIDO` (ir al login), `PASSWORD_CAMBIO_REQUERIDO` (ir al cambio de contraseña), `CREDENCIALES_INVALIDAS`.
+- **Producción:** `JWT_SECRET` obligatorio (32+ caracteres); `TRUST_PROXY=true` detrás de Nginx; `COOKIE_SECURE=true` solo si hay HTTPS.
+
 ## Comandos (desde `backend/`)
 
 ```bash

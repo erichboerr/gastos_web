@@ -23,9 +23,9 @@
 
 ### Sprint 2 — Autenticación
 
-- [ ] **2.1 Login y emisión de tokens.** `POST /api/auth/login` con Joi, bcrypt, access token corto y refresh token guardado como hash. Rate limit en login. Criterio: usuario inactivo o contraseña mala devuelven el mismo error genérico.
-- [ ] **2.2 Refresh con rotación y logout.** `POST /api/auth/refresh` revoca el token usado y emite uno nuevo; reutilizar un token revocado revoca toda la cadena. `POST /api/auth/logout`. Criterio: tests de rotación y de reutilización.
-- [ ] **2.3 Middlewares y cambio de contraseña.** Middleware de autenticación, middleware de rol ADMIN y `POST /api/auth/cambiar-password`. Mientras `debe_cambiar_password` sea true, el resto de la API responde 403. Criterio: tests de acceso por rol.
+- [x] **2.1 Login y emisión de tokens.** `POST /api/auth/login` con Joi, bcrypt, access token corto y refresh token guardado como hash. Rate limit en login. Criterio: usuario inactivo o contraseña mala devuelven el mismo error genérico.
+- [x] **2.2 Refresh con rotación y logout.** `POST /api/auth/refresh` revoca el token usado y emite uno nuevo; reutilizar un token revocado revoca toda la cadena. `POST /api/auth/logout`. Criterio: tests de rotación y de reutilización.
+- [x] **2.3 Middlewares y cambio de contraseña.** Middleware de autenticación, middleware de rol ADMIN y `POST /api/auth/cambiar-password`. Mientras `debe_cambiar_password` sea true, el resto de la API responde 403. Criterio: tests de acceso por rol.
 
 ### Sprint 3 — Usuarios (solo ADMIN)
 
@@ -84,7 +84,7 @@
 ### Sprint 11 — Base del frontend
 
 - [ ] **11.1 Proyecto Vite.** `frontend/` con React, Tailwind, React Router y lucide-react; layout responsive (primero celular) con navegación.
-- [ ] **11.2 Cliente Axios y sesión.** Instancia de Axios con access token, renovación automática con refresh y reintento de la petición original. Rutas protegidas por sesión y por rol. Criterio: al vencer el access token, el usuario no ve el error.
+- [ ] **11.2 Cliente Axios y sesión.** Instancia de Axios con access token en memoria, renovación automática (`POST /api/auth/refresh`, el refresh viaja en cookie httpOnly) y reintento de la petición original; las renovaciones simultáneas deben compartir una sola llamada (si no, la reutilización del token se interpreta como robo). En desarrollo, proxy de Vite de `/api` a `localhost:3000` para que la cookie funcione sin CORS. Rutas protegidas por sesión y por rol. Criterio: al vencer el access token, el usuario no ve el error.
 - [ ] **11.3 Login y cambio de contraseña obligatorio.**
 
 ### Sprint 12 — Administración
