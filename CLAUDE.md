@@ -67,6 +67,12 @@ gastos_web/
 - **Códigos de error** estables para el frontend: `TOKEN_EXPIRADO` (renovar y reintentar), `TOKEN_INVALIDO`, `REFRESH_INVALIDO` (ir al login), `PASSWORD_CAMBIO_REQUERIDO` (ir al cambio de contraseña), `CREDENCIALES_INVALIDAS`.
 - **Producción:** `JWT_SECRET` obligatorio (32+ caracteres); `TRUST_PROXY=true` detrás de Nginx; `COOKIE_SECURE=true` solo si hay HTTPS.
 
+## Usuarios (sprint 3)
+
+- Solo el ADMIN gestiona usuarios (`/api/usuarios`). Todo usuario creado es `USUARIO`: el rol no se acepta del cliente, y el único ADMIN sale de `npm run seed:admin`.
+- El servidor genera la contraseña temporal (12 caracteres) y la devuelve **una sola vez**, con `Cache-Control: no-store`. No se guarda en claro ni aparece en listados ni en logs.
+- Desactivar o blanquear cierra todas las sesiones del usuario. El ADMIN no puede desactivarse a sí mismo.
+
 ## Comandos (desde `backend/`)
 
 ```bash

@@ -1,4 +1,4 @@
-// Middleware genérico de validación con Joi: valida req.body y lo reemplaza por el valor limpio.
+// Middleware genérico de validación con Joi: valida req.body (o req.params) y lo reemplaza por el valor limpio.
 // Descarta campos desconocidos (stripUnknown) y reporta TODOS los errores juntos, en español.
 import { datosInvalidos } from '../utils/errores.js';
 
@@ -9,15 +9,20 @@ const MENSAJES = {
   'string.min': '{{#label}} debe tener al menos {{#limit}} caracteres',
   'string.max': '{{#label}} no puede superar los {{#limit}} caracteres',
   'object.base': 'El cuerpo de la petición debe ser un objeto JSON',
+  'number.base': '{{#label}} debe ser un número',
+  'number.integer': '{{#label}} debe ser un número entero',
+  'number.min': '{{#label}} debe ser mayor o igual a {{#limit}}',
+  'string.pattern.base': '{{#label}} tiene un formato no válido',
 };
 
-export const validar = (esquema) => (req, res, next) => {
-  const { error, value } = esquema.validate(req.body ?? {}, {
+// `origen` es 'body' (por defecto) o 'params' (parámetros de la ruta, ej.: /:id)
+export const validar = (esquema, origen = 'body') => (req, res, next) => {
+  const { error, value } = esquema.validate(req[origen] ?? {}, {
     abortEarly: false, stripUnknown: true, messages: MENSAJES,
   });
   if (error) {
     return next(datosInvalidos('Datos inválidos', error.details.map((d) => d.message)));
   }
-  req.body = value;
+  req[origen] = value;
   return next();
 };

@@ -29,8 +29,8 @@
 
 ### Sprint 3 — Usuarios (solo ADMIN)
 
-- [ ] **3.1 Alta y listado.** `POST` y `GET /api/usuarios`; el alta deja contraseña temporal y `debe_cambiar_password = true`. Criterio: un USUARIO común recibe 403.
-- [ ] **3.2 Desactivar, reactivar y blanquear contraseña.** Desactivar revoca sus refresh tokens. Blanquear deja una temporal nueva. Criterio: el ADMIN no puede desactivarse a sí mismo.
+- [x] **3.1 Alta y listado.** `POST` y `GET /api/usuarios`; el alta deja contraseña temporal y `debe_cambiar_password = true`. Criterio: un USUARIO común recibe 403.
+- [x] **3.2 Desactivar, reactivar y blanquear contraseña.** Desactivar revoca sus refresh tokens. Blanquear deja una temporal nueva. Criterio: el ADMIN no puede desactivarse a sí mismo.
 
 ### Sprint 4 — Catálogo compartido
 

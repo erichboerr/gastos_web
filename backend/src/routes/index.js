@@ -2,8 +2,10 @@
 import { Router } from 'express';
 import { healthRouter } from './health.js';
 import { crearAuthRouter } from './auth.js';
+import { usuariosRouter } from './usuarios.js';
 
 export const apiRouter = Router();
 
 apiRouter.use('/health', healthRouter);
 apiRouter.use('/auth', crearAuthRouter());
+apiRouter.use('/usuarios', usuariosRouter);
