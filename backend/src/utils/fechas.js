@@ -16,6 +16,15 @@ export function esFechaISO(texto) {
   return f.getUTCFullYear() === anio && f.getUTCMonth() === mes - 1 && f.getUTCDate() === dia;
 }
 
+// Acepta 'AAAA-MM' o una fecha completa válida ('AAAA-MM-DD', cualquier día) y devuelve 'AAAA-MM-01'.
+// Devuelve null si no es un mes válido. Sirve para el campo "mes" del resumen, que el frontend
+// puede enviar desde un <input type="month"> ('2026-11') o desde un selector de fecha.
+export function normalizarMes(texto) {
+  if (typeof texto !== 'string') return null;
+  const completa = /^\d{4}-\d{2}$/.test(texto) ? `${texto}-01` : texto;
+  return esFechaISO(completa) ? `${completa.slice(0, 7)}-01` : null;
+}
+
 // '2026-11-26' → '2026-11' (el mes como "año-mes", cómodo para comparar como texto)
 export const mesDeFecha = (fecha) => fecha.slice(0, 7);
 

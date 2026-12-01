@@ -1,6 +1,7 @@
 // Lógica de resúmenes de tarjeta (cierre y vencimiento de cada mes).
-// El `mes` del resumen se deduce de la fecha de cierre: así no puede quedar inconsistente con ella,
-// y hay como máximo un resumen por tarjeta y mes (lo garantiza la base).
+// `mes` es la etiqueta del resumen y hay como máximo uno por tarjeta y mes (lo garantiza la base).
+// Si no se envía, se usa el mes de la fecha de cierre. Puede ser también el mes ANTERIOR al del cierre:
+// una tarjeta que cierra el 5/12 tiene su resumen "de noviembre" (período del 6/11 al 5/12).
 import { UniqueConstraintError } from 'sequelize';
 import { Cuota, Pago, Resumen } from '../models/index.js';
 import { conflicto, datosInvalidos, noEncontrado } from '../utils/errores.js';
@@ -8,15 +9,19 @@ import { mesDeFecha, primerDiaDelMes, sumarMeses } from '../utils/fechas.js';
 import { resumenPropio, resumenesDeTarjeta } from './periodosService.js';
 import { buscarPropia } from './tarjetasService.js';
 
-// Reglas sobre las dos fechas finales (las que van a quedar guardadas)
-function validarFechas(fechaCierre, fechaVencimiento) {
+// Reglas sobre mes, cierre y vencimiento finales (los que van a quedar guardados)
+function validarFechas(mes, fechaCierre, fechaVencimiento) {
   const errores = [];
+  // El mes es el del cierre o el anterior (un mes posterior al cierre o muy anterior es un error de carga)
+  const mesCierre = mesDeFecha(fechaCierre);
+  if (mesDeFecha(mes) !== mesCierre && mesDeFecha(mes) !== sumarMeses(mesCierre, -1)) {
+    errores.push('El mes del resumen debe ser el del cierre o el anterior');
+  }
   if (fechaVencimiento <= fechaCierre) {
     errores.push('El vencimiento debe ser posterior al cierre');
   }
   // El vencimiento cae en el mes del cierre o en el siguiente. (Si cae más lejos casi seguro es un error
   // de tipeo en el año o el mes; así igual se permiten tarjetas que cierran a principio de mes.)
-  const mesCierre = mesDeFecha(fechaCierre);
   const mesVenc = mesDeFecha(fechaVencimiento);
   if (mesVenc !== mesCierre && mesVenc !== sumarMeses(mesCierre, 1)) {
     errores.push('El vencimiento debe caer en el mes del cierre o en el siguiente');
@@ -43,16 +48,15 @@ export async function obtener(id, usuarioId) {
   return buscarOFallar(id, usuarioId);
 }
 
-export async function crear(usuarioId, { tarjetaId, fechaCierre, fechaVencimiento }) {
+export async function crear(usuarioId, { tarjetaId, mes, fechaCierre, fechaVencimiento }) {
   const tarjeta = await buscarPropia(tarjetaId, usuarioId);
   if (!tarjeta.habilitado) {
     throw conflicto('La tarjeta está dada de baja: reactivala para cargarle resúmenes', 'TARJETA_DE_BAJA');
   }
-  validarFechas(fechaCierre, fechaVencimiento);
+  const mesFinal = mes ?? primerDiaDelMes(fechaCierre);
+  validarFechas(mesFinal, fechaCierre, fechaVencimiento);
   try {
-    const resumen = await Resumen.create({
-      tarjetaId, mes: primerDiaDelMes(fechaCierre), fechaCierre, fechaVencimiento,
-    });
+    const resumen = await Resumen.create({ tarjetaId, mes: mesFinal, fechaCierre, fechaVencimiento });
     return buscarOFallar(resumen.id, usuarioId); // releído desde la vista, con su fechaDesde
   } catch (err) {
     if (err instanceof UniqueConstraintError) throw yaExiste();
@@ -62,12 +66,14 @@ export async function crear(usuarioId, { tarjetaId, fechaCierre, fechaVencimient
 
 export async function modificar(id, usuarioId, cambios) {
   const actual = await buscarOFallar(id, usuarioId);
+  // Lo que no se envía se conserva (incluido el mes: si el cierre pasa a otro mes y el mes viejo ya no
+  // es válido, la validación pide enviarlo)
+  const mes = cambios.mes ?? actual.mes;
   const fechaCierre = cambios.fechaCierre ?? actual.fechaCierre;
   const fechaVencimiento = cambios.fechaVencimiento ?? actual.fechaVencimiento;
-  validarFechas(fechaCierre, fechaVencimiento);
+  validarFechas(mes, fechaCierre, fechaVencimiento);
   try {
-    await Resumen.update(
-      { mes: primerDiaDelMes(fechaCierre), fechaCierre, fechaVencimiento }, { where: { id } });
+    await Resumen.update({ mes, fechaCierre, fechaVencimiento }, { where: { id } });
   } catch (err) {
     if (err instanceof UniqueConstraintError) throw yaExiste();
     throw err;

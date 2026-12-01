@@ -1,8 +1,8 @@
 // Rutas /api/resumenes — cierre y vencimiento de cada mes de una tarjeta propia.
 //   GET    /?tarjetaId=1&anio=2026    resúmenes de la tarjeta, con su período (fechaDesde)
-//   POST   /                          alta: { tarjetaId, fechaCierre, fechaVencimiento }
+//   POST   /                          alta: { tarjetaId, fechaCierre, fechaVencimiento, mes? }
 //   GET    /:id
-//   PATCH  /:id                       cambiar fechaCierre y/o fechaVencimiento
+//   PATCH  /:id                       cambiar mes, fechaCierre y/o fechaVencimiento
 //   DELETE /:id                       solo si no tiene cuotas ni pagos
 import { Router } from 'express';
 import * as ctrl from '../controllers/resumenesController.js';

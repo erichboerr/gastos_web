@@ -84,9 +84,10 @@ gastos_web/
 ## Tarjetas y resúmenes (sprint 5)
 
 - **Tarjetas** (`/api/tarjetas`): propias de cada usuario, ADMIN incluido. Una ajena responde 404, igual que una inexistente. Nombre y marca en mayúsculas; el nombre es único por usuario. Baja soft (`/baja`, `/reactivar`); no hay borrado.
-- **Resúmenes** (`/api/resumenes`): el cliente envía `tarjetaId`, `fechaCierre` y `fechaVencimiento`; el `mes` se **deduce** del cierre. Vencimiento posterior al cierre y dentro del mes del cierre o el siguiente. Un resumen con cuotas o pagos no se borra.
+- **Resúmenes** (`/api/resumenes`): el cliente envía `tarjetaId`, `fechaCierre`, `fechaVencimiento` y, opcionalmente, `mes` (`AAAA-MM`). Sin `mes` se usa el del cierre; con él puede ser el del cierre o el **anterior** (Mercado Pago cierra el 5/12 y su resumen es el "de noviembre"). Vencimiento posterior al cierre y dentro del mes del cierre o el siguiente. Un resumen con cuotas o pagos no se borra.
 - **Períodos:** la única fuente es `services/periodosService.js` (vista `v_resumen`). Nunca recalcular períodos en otro lado: usar `periodoDeResumen`, `resumenQueContiene` o `resumenesDeTarjeta`.
 - **Fechas** (`utils/fechas.js`): siempre texto `'YYYY-MM-DD'`, nunca `Date`, para que la zona horaria no corra un día. En Joi usar `fechaISO` de `validators/comun.js`.
+- **Datos reales de prueba:** `backend/tests/fixtures/casosJava.json` (crédito del backup de Java, sin descripciones) con los resultados esperados por Java. Los casos explicados están en `SPEC.md`, sección 10. Los montos pueden ser **negativos** (devoluciones).
 - Para validar que algo es del usuario, reutilizar `buscarPropia` de `services/tarjetasService.js`.
 
 ## Comandos (desde `backend/`)

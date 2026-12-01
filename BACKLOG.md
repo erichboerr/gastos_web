@@ -44,12 +44,13 @@
 ### Sprint 5 — Tarjetas y resúmenes
 
 - [x] **5.1 Tarjetas.** CRUD filtrado por el usuario del token, nombre único por usuario, baja soft. Criterio: un usuario no puede leer ni modificar tarjetas de otro (404).
-- [x] **5.2 Resúmenes.** Alta y edición con validaciones: vencimiento posterior al cierre y dentro del mes del cierre o el siguiente; el `mes` se deduce de la fecha de cierre (no lo envía el cliente). Servicio único `periodoDeResumen` (usa `v_resumen`). Criterio: tests del cálculo de período.
+- [x] **5.2 Resúmenes.** Alta y edición con validaciones: vencimiento posterior al cierre y dentro del mes del cierre o el siguiente; el `mes` es opcional (por defecto, el del cierre) y puede ser el del cierre o el anterior. Servicio único `periodoDeResumen` (usa `v_resumen`). Criterio: tests del cálculo de período.
 
 ### Sprint 6 — Servicio de cuotas (el núcleo)
 
+- [ ] **6.0 Montos negativos (devoluciones).** *(Pendiente de confirmar con Erich.)* El backup real tiene 3 egresos de crédito con monto negativo (devoluciones de MERCADO LIBRE, una de ellas en 2 cuotas). Hoy el esquema exige `monto > 0` en `egreso` y `cuota`: migración 002 que permita montos distintos de cero en crédito. Criterio: una devolución reduce el consumo del resumen y de la categoría.
 - [ ] **6.1 Generación de cuotas.** Dado monto y cantidad de cuotas, genera las cuotas con redondeo HALF_UP y el residuo en la **primera** (`cuota 1 = monto − (n−1) × cuota redondeada`). Criterio: la suma de cuotas es siempre igual al monto; 100,00 en 3 cuotas da 33,34, 33,33, 33,33.
-- [ ] **6.2 Imputación a resúmenes.** (Incluye re-imputar las cuotas cuando se edita la fecha de cierre de un resumen: hoy `PATCH /api/resumenes/:id` solo cambia las fechas.) Cuota 1 al resumen cuyo período contiene la compra; cuota n al resumen del mes de la cuota 1 más (n−1). Sin resumen: cuota sin imputar. Al guardar un resumen, imputa las pendientes. Soporta cuota inicial (compras ya en curso). Criterio: tests por cada caso de caracterización del SPEC, incluidos resumen faltante y compra fuera de todo período.
+- [ ] **6.2 Imputación a resúmenes.** (Incluye re-imputar las cuotas cuando se edita la fecha de cierre de un resumen: hoy `PATCH /api/resumenes/:id` solo cambia las fechas.) Cuota 1 al resumen cuyo período contiene la compra; cuota n al resumen del mes de la cuota 1 más (n−1). Sin resumen: cuota sin imputar. Al guardar un resumen, imputa las pendientes. Soporta cuota inicial (compras ya en curso). Criterio: tests con `backend/tests/fixtures/casosJava.json`: cada cuota cae en el mismo resumen que en Java, y los totales por resumen coinciden salvo los centavos del residuo (Java lo deja en la última cuota, la web en la primera). Casos puntuales del SPEC, sección 10: compra en el día de cierre y el siguiente, resumen faltante, compra en 18 cuotas con casi todos los resúmenes sin cargar, tarjeta con `mes` anterior al cierre.
 
 ### Sprint 7 — Egresos de crédito
 

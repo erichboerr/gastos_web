@@ -163,8 +163,8 @@ Para cada **tarjeta activa**:
 1. Todos los campos completos.
 2. `fecha_cierre` no anterior a `mes`.
 3. `fecha_vencimiento` posterior a `fecha_cierre`.
-4. `fecha_vencimiento` en un mes distinto (siguiente) al del cierre.
-- **[CONFIRMAR]** `mes` debería ser el día 1 del mes, pero la UI deja elegir cualquier fecha sin normalizarla.
+4. `fecha_vencimiento` en un mes distinto (siguiente) al del cierre. *(Los datos reales la contradicen: Mercado Pago cierra el 5 y vence el 10 del mismo mes. En `gastos_web` el vencimiento puede caer en el mes del cierre o en el siguiente.)*
+- **[CONFIRMAR]** `mes` debería ser el día 1 del mes, pero la UI deja elegir cualquier fecha sin normalizarla. *(Confirmado con datos reales: `mes` es una etiqueta que puede ser el mes del cierre o el anterior, según la tarjeta. En `gastos_web` es opcional, se normaliza al día 1 y se valida contra el cierre.)*
 
 **Recurrentes:** plantilla (descripción + categoría); el medio de pago se fija en DEBITO desde la UI.
 
@@ -224,6 +224,29 @@ Detalle (mes M): Consumos ________  Pagos ________  Saldo ________
 
 Encabezado: Ingresos ________  Egresos ________  Balance ________
 ```
+
+### Casos reales del backup del 2026-11-30
+
+Salen del backup de la base Java (6 tarjetas, 629 movimientos, 75 cierres). Los números **no son capturas de pantalla**: se calcularon con una réplica en SQL de las reglas de las secciones 3 a 5. La réplica se validó contra los datos: en los 16 períodos de crédito con pagos, el total pagado coincide al centavo con los gastos calculados. De todos modos conviene que Erich compare 2 o 3 de estos números con lo que muestra la app Java.
+
+Los datos completos, para los tests, están en `backend/tests/fixtures/casosJava.json` (sin descripciones, comentarios ni comercios). Importante: en esos datos Java deja el residuo del redondeo en la **última** cuota y `gastosJava` usa esos montos; `gastos_web` lo deja en la **primera**, así que al comparar los totales por resumen puede haber diferencias de centavos.
+
+| # | Caso | Datos reales | Qué verifica |
+|---|---|---|---|
+| 1 | Compra en 3 cuotas que cruza períodos (MC Erich, compra del 04/10/2026, $168.200) | Cuota 1 → cierre 22/10 ($56.066,67); cuota 2 → cierre 19/11 ($56.066,67); cuota 3 → cierre 24/12 ($56.066,66) | Imputación por período; el residuo de −0,01 (en Java, en la última cuota) |
+| 2 | Compra en 18 cuotas con casi todos los resúmenes sin cargar (MC Erich, 13/10/2026, $599.999) | Solo 4 cuotas tienen resumen (cierres 22/10, 19/11, 24/12 y 21/01/2027, de $33.333,28 en Java); las otras 14 no aparecen en ningún lado en Java | "Compras sin resumen" de la web; imputación al cargar los resúmenes que faltan |
+| 3 | Pagos completos y fechados al cierre | 16 de 16 períodos con pagos están pagados por el total exacto; los 18 movimientos `PAGO` de crédito llevan la fecha del cierre del período | Confirma pagos completos. En la web el pago tiene su fecha real y apunta a un resumen |
+| 4 | Compra el día del cierre y el día siguiente (MC Erich, cierre 25/06/2026) | Compra del 25/06 ($7.427) entra en el período que cierra el 25/06; las del 26/06 ($61.098, $7.000 y $17.098,70) entran en el siguiente (cierre 23/07) | Límites inclusivos del período |
+| 5 | Dashboard con vencimiento en noviembre y diciembre 2026 (MC Erich) | Vence 04/11 (período 25/09–22/10): gastos $1.489.289,71, pagos $1.489.289,71, resta $0. Vence 03/12 (período 23/10–19/11): gastos $1.379.649,22, pagos $0, resta $1.379.649,22 | Cálculo de "a abonar" y "resta" |
+| 6 | Tarjeta que cierra a principio de mes (Mercado Pago) | El resumen "de noviembre" cierra el 05/12 y vence el 10/12 (período 06/11–05/12, gastos $6.489,00). Todos los resúmenes de esa tarjeta tienen el mes un mes antes del cierre | El `mes` puede ser el anterior al del cierre; vencimiento en el mismo mes del cierre |
+| 7 | Devoluciones | 3 egresos con monto **negativo**: −$29.238,32 (en 2 cuotas de −$14.619,16), −$25.964,40 y −$20.018,00, todos con el comercio MERCADO LIBRE | La web tiene que admitir montos negativos en crédito |
+| 8 | Cierres de DEBITO que no son fin de mes | `2026-05` (cierre 30/05) y `2026-12` (cierre 30/12) | En esos dos meses el contado de la web difiere del de Java (esperado) |
+
+**Otros hallazgos del backup**
+
+- Hay 20 cuotas de 3 compras de MC Erich ($736.615,08) que hoy quedan fuera de todo período por falta de resúmenes futuros.
+- Dos cierres antiguos de MC Erich tienen errores de carga que las validaciones de la web habrían rechazado: el de `2025-04` (cierre 19/03, con el mes posterior al cierre) y el de `2025-05` (vencimiento 04/05, anterior al cierre 22/05). No tienen movimientos asociados.
+- Hay tarjetas dadas de baja (CENCOPAY y NARANJA X) con 3 cierres cada una y sin movimientos.
 
 ---
 

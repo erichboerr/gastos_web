@@ -1,0 +1,3598 @@
+{
+    "tarjetas": {
+        "MC_LORE": {
+            "pagos": [
+                {
+                    "fecha": "2026-06-25",
+                    "monto": 703722.36
+                },
+                {
+                    "fecha": "2026-06-25",
+                    "monto": 72065.00
+                },
+                {
+                    "fecha": "2026-07-23",
+                    "monto": 1131245.22
+                },
+                {
+                    "fecha": "2026-08-20",
+                    "monto": 1856561.54
+                },
+                {
+                    "fecha": "2026-09-24",
+                    "monto": 738423.62
+                },
+                {
+                    "fecha": "2026-10-22",
+                    "monto": 1189543.82
+                }
+            ],
+            "cierres": [
+                {
+                    "mes": "2026-03-01",
+                    "desdeJava": "2026-02-20",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-03-19",
+                    "fechaVencimiento": "2026-04-07"
+                },
+                {
+                    "mes": "2026-04-01",
+                    "desdeJava": "2026-03-20",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-04-23",
+                    "fechaVencimiento": "2026-05-07"
+                },
+                {
+                    "mes": "2026-05-01",
+                    "desdeJava": "2026-04-24",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-05-21",
+                    "fechaVencimiento": "2026-06-04"
+                },
+                {
+                    "mes": "2026-06-01",
+                    "desdeJava": "2026-05-22",
+                    "pagosJava": 775787.36,
+                    "gastosJava": 775787.36,
+                    "fechaCierre": "2026-06-25",
+                    "fechaVencimiento": "2026-07-08"
+                },
+                {
+                    "mes": "2026-07-01",
+                    "desdeJava": "2026-06-26",
+                    "pagosJava": 1131245.22,
+                    "gastosJava": 1131245.22,
+                    "fechaCierre": "2026-07-23",
+                    "fechaVencimiento": "2026-08-05"
+                },
+                {
+                    "mes": "2026-08-01",
+                    "desdeJava": "2026-07-24",
+                    "pagosJava": 1856561.54,
+                    "gastosJava": 1856561.54,
+                    "fechaCierre": "2026-08-20",
+                    "fechaVencimiento": "2026-09-02"
+                },
+                {
+                    "mes": "2026-09-01",
+                    "desdeJava": "2026-08-21",
+                    "pagosJava": 738423.62,
+                    "gastosJava": 738423.62,
+                    "fechaCierre": "2026-09-24",
+                    "fechaVencimiento": "2026-10-07"
+                },
+                {
+                    "mes": "2026-10-01",
+                    "desdeJava": "2026-09-25",
+                    "pagosJava": 1189543.82,
+                    "gastosJava": 1189543.82,
+                    "fechaCierre": "2026-10-22",
+                    "fechaVencimiento": "2026-11-04"
+                },
+                {
+                    "mes": "2026-11-01",
+                    "desdeJava": "2026-10-23",
+                    "pagosJava": 0,
+                    "gastosJava": 1063742.93,
+                    "fechaCierre": "2026-11-19",
+                    "fechaVencimiento": "2026-12-03"
+                },
+                {
+                    "mes": "2026-12-01",
+                    "desdeJava": "2026-11-20",
+                    "pagosJava": 0,
+                    "gastosJava": 965955.72,
+                    "fechaCierre": "2026-12-24",
+                    "fechaVencimiento": "2027-01-08"
+                },
+                {
+                    "mes": "2027-01-01",
+                    "desdeJava": "2026-12-25",
+                    "pagosJava": 0,
+                    "gastosJava": 118249.80,
+                    "fechaCierre": "2027-01-21",
+                    "fechaVencimiento": "2027-02-04"
+                }
+            ],
+            "egresos": [
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 25933.36,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        12966.68,
+                        12966.68
+                    ]
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 13500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 8271.54,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 7999.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 14024.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 13449.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 23700.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 16051.21,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 4333.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 12799.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 11000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 10000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 6000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 5400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 11000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 19386.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 18568.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 4300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 7039.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 25990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 45133.93,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 5000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 3100.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 4800.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 194648.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 5800.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 15420.44,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 15500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 5700.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 13440.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 7251.44,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 20936.88,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 7427.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 36660.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-03",
+                    "monto": 148870.02,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        49623.34,
+                        49623.34,
+                        49623.34
+                    ]
+                },
+                {
+                    "fecha": "2026-06-04",
+                    "monto": 67065.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-18",
+                    "monto": 5000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-20",
+                    "monto": 70512.93,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        23504.31,
+                        23504.31,
+                        23504.31
+                    ]
+                },
+                {
+                    "fecha": "2026-06-26",
+                    "monto": 258840.58,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-26",
+                    "monto": 8271.54,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-27",
+                    "monto": 32920.69,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-30",
+                    "monto": 13000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-01",
+                    "monto": 11000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-03",
+                    "monto": 11000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-04",
+                    "monto": 18826.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 101739.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 7400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-06",
+                    "monto": 22192.13,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-06",
+                    "monto": 34520.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-06",
+                    "monto": 63000.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        21000.00,
+                        21000.00,
+                        21000.00
+                    ]
+                },
+                {
+                    "fecha": "2026-07-07",
+                    "monto": 15810.45,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-08",
+                    "monto": 10200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-09",
+                    "monto": 264664.81,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-10",
+                    "monto": 18165.04,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-10",
+                    "monto": 13902.90,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-13",
+                    "monto": 32648.41,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-15",
+                    "monto": 14490.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-16",
+                    "monto": 6489.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-16",
+                    "monto": 11937.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-17",
+                    "monto": 7863.79,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-17",
+                    "monto": 2800.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-18",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-22",
+                    "monto": 14999.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-22",
+                    "monto": 8000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-23",
+                    "monto": 31947.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-23",
+                    "monto": 14575.27,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-23",
+                    "monto": 33947.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 54015.11,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 330960.06,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 73.71,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 930.43,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-25",
+                    "monto": 50432.49,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-26",
+                    "monto": 11000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-26",
+                    "monto": 1700.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-31",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-01",
+                    "monto": 33365.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-01",
+                    "monto": 10000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-01",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-02",
+                    "monto": 402342.38,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-05",
+                    "monto": 35580.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-06",
+                    "monto": 347577.90,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-10",
+                    "monto": 395000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-10",
+                    "monto": 13902.90,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-10",
+                    "monto": 19520.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-14",
+                    "monto": 23681.94,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-17",
+                    "monto": 7863.79,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-19",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-20",
+                    "monto": 8088.18,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-22",
+                    "monto": 299355.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-23",
+                    "monto": 13725.80,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 9100.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 13000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 13000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 18272.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 52047.10,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-04",
+                    "monto": 201682.03,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-04",
+                    "monto": 10900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-05",
+                    "monto": 7075.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-10",
+                    "monto": 19780.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-10",
+                    "monto": 13902.90,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-11",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-12",
+                    "monto": 3000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-13",
+                    "monto": 2800.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-17",
+                    "monto": 7863.79,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-17",
+                    "monto": 15293.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-24",
+                    "monto": 7427.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 9000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 1686.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 257681.28,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 14530.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-26",
+                    "monto": 62844.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-26",
+                    "monto": 39900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-27",
+                    "monto": 28942.39,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 43400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 43400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 46351.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 66000.00,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        33000.00,
+                        33000.00
+                    ]
+                },
+                {
+                    "fecha": "2026-10-01",
+                    "monto": 13000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-01",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 7600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 402342.38,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-03",
+                    "monto": 6400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-06",
+                    "monto": 25999.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-07",
+                    "monto": 25095.66,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-09",
+                    "monto": 26900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-09",
+                    "monto": 13902.90,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-10",
+                    "monto": 19780.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-11",
+                    "monto": 2700.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-16",
+                    "monto": 20000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-16",
+                    "monto": 20000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-17",
+                    "monto": 7863.79,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-22",
+                    "monto": 5000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-22",
+                    "monto": 10225.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 33745.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 61516.68,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        30758.34,
+                        30758.34
+                    ]
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 69300.36,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        23100.12,
+                        23100.12,
+                        23100.12
+                    ]
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 5000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-24",
+                    "monto": 250000.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        83333.33,
+                        83333.33,
+                        83333.34
+                    ]
+                },
+                {
+                    "fecha": "2026-10-27",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-28",
+                    "monto": 50990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-29",
+                    "monto": 56349.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-02",
+                    "monto": 402342.39,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-03",
+                    "monto": 35449.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        11816.33,
+                        11816.33,
+                        11816.34
+                    ]
+                },
+                {
+                    "fecha": "2026-11-10",
+                    "monto": 24000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-10",
+                    "monto": 19780.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-12",
+                    "monto": 130975.98,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-13",
+                    "monto": 9610.75,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-13",
+                    "monto": 111857.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-14",
+                    "monto": 15559.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-14",
+                    "monto": 9300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-19",
+                    "monto": 10225.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 59200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 277000.18,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 15000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 25737.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-21",
+                    "monto": 15902.24,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-12-02",
+                    "monto": 402342.39,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-12-09",
+                    "monto": 13902.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-12-17",
+                    "monto": 7863.79,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                }
+            ]
+        },
+        "MC_ERICH": {
+            "pagos": [
+                {
+                    "fecha": "2026-06-25",
+                    "monto": 1514851.10
+                },
+                {
+                    "fecha": "2026-07-23",
+                    "monto": 761606.33
+                },
+                {
+                    "fecha": "2026-08-20",
+                    "monto": 1524701.80
+                },
+                {
+                    "fecha": "2026-09-24",
+                    "monto": 1561155.16
+                },
+                {
+                    "fecha": "2026-10-22",
+                    "monto": 336.82
+                },
+                {
+                    "fecha": "2026-10-22",
+                    "monto": 1488952.89
+                }
+            ],
+            "cierres": [
+                {
+                    "mes": "2026-03-01",
+                    "desdeJava": "2026-02-20",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-03-19",
+                    "fechaVencimiento": "2026-04-07"
+                },
+                {
+                    "mes": "2026-04-01",
+                    "desdeJava": "2026-03-20",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-04-23",
+                    "fechaVencimiento": "2026-05-07"
+                },
+                {
+                    "mes": "2026-05-01",
+                    "desdeJava": "2026-04-24",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-05-21",
+                    "fechaVencimiento": "2026-06-04"
+                },
+                {
+                    "mes": "2026-06-01",
+                    "desdeJava": "2026-05-22",
+                    "pagosJava": 1514851.10,
+                    "gastosJava": 1514851.10,
+                    "fechaCierre": "2026-06-25",
+                    "fechaVencimiento": "2026-07-08"
+                },
+                {
+                    "mes": "2026-07-01",
+                    "desdeJava": "2026-06-26",
+                    "pagosJava": 761606.33,
+                    "gastosJava": 761606.33,
+                    "fechaCierre": "2026-07-23",
+                    "fechaVencimiento": "2026-08-05"
+                },
+                {
+                    "mes": "2026-08-01",
+                    "desdeJava": "2026-07-24",
+                    "pagosJava": 1524701.80,
+                    "gastosJava": 1524701.80,
+                    "fechaCierre": "2026-08-20",
+                    "fechaVencimiento": "2026-09-02"
+                },
+                {
+                    "mes": "2026-09-01",
+                    "desdeJava": "2026-08-21",
+                    "pagosJava": 1561155.16,
+                    "gastosJava": 1561155.16,
+                    "fechaCierre": "2026-09-24",
+                    "fechaVencimiento": "2026-10-07"
+                },
+                {
+                    "mes": "2026-10-01",
+                    "desdeJava": "2026-09-25",
+                    "pagosJava": 1489289.71,
+                    "gastosJava": 1489289.71,
+                    "fechaCierre": "2026-10-22",
+                    "fechaVencimiento": "2026-11-04"
+                },
+                {
+                    "mes": "2026-11-01",
+                    "desdeJava": "2026-10-23",
+                    "pagosJava": 0,
+                    "gastosJava": 1379649.22,
+                    "fechaCierre": "2026-11-19",
+                    "fechaVencimiento": "2026-12-03"
+                },
+                {
+                    "mes": "2026-12-01",
+                    "desdeJava": "2026-11-20",
+                    "pagosJava": 0,
+                    "gastosJava": 775034.07,
+                    "fechaCierre": "2026-12-24",
+                    "fechaVencimiento": "2027-01-08"
+                },
+                {
+                    "mes": "2027-01-01",
+                    "desdeJava": "2026-12-25",
+                    "pagosJava": 0,
+                    "gastosJava": 122928.55,
+                    "fechaCierre": "2027-01-21",
+                    "fechaVencimiento": "2027-02-04"
+                }
+            ],
+            "egresos": [
+                {
+                    "fecha": "2026-05-22",
+                    "monto": 11352.64,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-22",
+                    "monto": 5945.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-22",
+                    "monto": 219472.38,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-22",
+                    "monto": 5077.16,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-22",
+                    "monto": 9539.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-23",
+                    "monto": 3000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-24",
+                    "monto": 7140.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-24",
+                    "monto": 2900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-25",
+                    "monto": 12401.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-25",
+                    "monto": 12252.30,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-25",
+                    "monto": 10990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-25",
+                    "monto": 7990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-26",
+                    "monto": 157800.34,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-29",
+                    "monto": 72699.96,
+                    "cuotas": 6,
+                    "cuotasJava": [
+                        12116.66,
+                        12116.66,
+                        12116.66,
+                        12116.66,
+                        12116.66,
+                        12116.66
+                    ]
+                },
+                {
+                    "fecha": "2026-05-29",
+                    "monto": 544551.96,
+                    "cuotas": 12,
+                    "cuotasJava": [
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33,
+                        45379.33
+                    ]
+                },
+                {
+                    "fecha": "2026-05-29",
+                    "monto": 4877.85,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-29",
+                    "monto": 8313.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-29",
+                    "monto": 13445.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-30",
+                    "monto": 3010.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-31",
+                    "monto": 7150.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-05-31",
+                    "monto": 12577.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 83733.32,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        41866.66,
+                        41866.66
+                    ]
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 189555.30,
+                    "cuotas": 5,
+                    "cuotasJava": [
+                        37911.06,
+                        37911.06,
+                        37911.06,
+                        37911.06,
+                        37911.06
+                    ]
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 227777.50,
+                    "cuotas": 5,
+                    "cuotasJava": [
+                        45555.50,
+                        45555.50,
+                        45555.50,
+                        45555.50,
+                        45555.50
+                    ]
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 88123.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-01",
+                    "monto": 34688.72,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-03",
+                    "monto": 55906.34,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-05",
+                    "monto": 4258.94,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-05",
+                    "monto": 9913.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-06",
+                    "monto": 78330.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-07",
+                    "monto": 15049.99,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-07",
+                    "monto": 78534.52,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-07",
+                    "monto": 12944.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-07",
+                    "monto": 6860.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-09",
+                    "monto": 26290.48,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-10",
+                    "monto": 33700.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-12",
+                    "monto": 5108.60,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-12",
+                    "monto": 11698.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-12",
+                    "monto": 47661.78,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-13",
+                    "monto": 44000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-13",
+                    "monto": 2900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-15",
+                    "monto": 8300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-15",
+                    "monto": 7616.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-17",
+                    "monto": 62798.26,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-17",
+                    "monto": 39565.88,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-19",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-20",
+                    "monto": 34614.31,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-20",
+                    "monto": 8500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-20",
+                    "monto": 88000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-25",
+                    "monto": 7427.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-26",
+                    "monto": 17098.70,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-26",
+                    "monto": 7000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-26",
+                    "monto": 61098.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-28",
+                    "monto": 2000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-28",
+                    "monto": 13280.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-28",
+                    "monto": 8090.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-28",
+                    "monto": 9599.60,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-29",
+                    "monto": 18000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-29",
+                    "monto": 15594.74,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-06-30",
+                    "monto": 3659.22,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-01",
+                    "monto": 24000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-02",
+                    "monto": 6390.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-03",
+                    "monto": 9252.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-03",
+                    "monto": 14758.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-03",
+                    "monto": 24840.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-03",
+                    "monto": 88105.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 3699.98,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 8434.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 13584.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 3300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-07",
+                    "monto": 31712.69,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-08",
+                    "monto": 14000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-09",
+                    "monto": 3975.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-10",
+                    "monto": 3500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-11",
+                    "monto": 6600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-12",
+                    "monto": 5920.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-12",
+                    "monto": 15021.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-12",
+                    "monto": 8978.82,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-12",
+                    "monto": 3400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-17",
+                    "monto": 4500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-17",
+                    "monto": 11400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-17",
+                    "monto": 3948.01,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-17",
+                    "monto": 41332.77,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-18",
+                    "monto": 8359.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-18",
+                    "monto": 13794.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-19",
+                    "monto": 33600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-20",
+                    "monto": 9525.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-23",
+                    "monto": 7427.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 52184.25,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 7080.75,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-24",
+                    "monto": 8994.98,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-25",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-25",
+                    "monto": 3300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-26",
+                    "monto": 7865.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-26",
+                    "monto": 11045.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-27",
+                    "monto": 62900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 3807.87,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 38800.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 13251.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 14077.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 8419.84,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 4322.80,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-28",
+                    "monto": 11769.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-31",
+                    "monto": 4112.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-31",
+                    "monto": 10287.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-31",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-31",
+                    "monto": 84950.53,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-02",
+                    "monto": 4421.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-02",
+                    "monto": 6364.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-02",
+                    "monto": 13322.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-03",
+                    "monto": 30485.70,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-03",
+                    "monto": 48433.99,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-03",
+                    "monto": 88105.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-04",
+                    "monto": 7206.43,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-05",
+                    "monto": 353598.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-05",
+                    "monto": 108679.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-06",
+                    "monto": 52000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-06",
+                    "monto": 58449.60,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-07",
+                    "monto": 4290.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-07",
+                    "monto": 11950.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-09",
+                    "monto": 5213.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-09",
+                    "monto": 6630.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-09",
+                    "monto": 13826.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-09",
+                    "monto": 28000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-09",
+                    "monto": 3300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-14",
+                    "monto": 8329.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-14",
+                    "monto": 20018.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-14",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-14",
+                    "monto": -20018.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-15",
+                    "monto": 17220.11,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-15",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-16",
+                    "monto": 9629.97,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-17",
+                    "monto": 9290.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-17",
+                    "monto": 13983.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-17",
+                    "monto": 5530.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-17",
+                    "monto": 6500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-18",
+                    "monto": 48207.42,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-18",
+                    "monto": 37334.14,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-20",
+                    "monto": 7606.78,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-20",
+                    "monto": 3067.08,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-21",
+                    "monto": 5108.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-21",
+                    "monto": 12577.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-21",
+                    "monto": 34092.78,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-21",
+                    "monto": 64302.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-22",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-23",
+                    "monto": 4594.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-23",
+                    "monto": 6991.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-23",
+                    "monto": 13511.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-23",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-25",
+                    "monto": 110610.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-25",
+                    "monto": 172883.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-25",
+                    "monto": 5300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-28",
+                    "monto": 8120.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-28",
+                    "monto": 11456.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-29",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 89014.52,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 3764.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 13490.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 7818.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 11880.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 16990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-30",
+                    "monto": 16990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-31",
+                    "monto": 36138.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-31",
+                    "monto": 4680.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 22142.59,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 54790.98,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 35858.60,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 88105.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 31290.60,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-02",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-04",
+                    "monto": 4500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-04",
+                    "monto": 10900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-05",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-06",
+                    "monto": 5247.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-06",
+                    "monto": 13196.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-06",
+                    "monto": 7070.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-08",
+                    "monto": 59656.81,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-08",
+                    "monto": 2600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-08",
+                    "monto": 32978.24,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-11",
+                    "monto": 4710.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-11",
+                    "monto": 10715.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-11",
+                    "monto": 22655.31,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-13",
+                    "monto": 5718.01,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-13",
+                    "monto": 4113.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-13",
+                    "monto": 13196.70,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-14",
+                    "monto": 45000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-14",
+                    "monto": 5759.52,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-14",
+                    "monto": 6157.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-14",
+                    "monto": 12985.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-15",
+                    "monto": 3592.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-15",
+                    "monto": 7500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-15",
+                    "monto": 14000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-15",
+                    "monto": 6600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-16",
+                    "monto": 11200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-17",
+                    "monto": 68863.06,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-17",
+                    "monto": 9727.38,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-18",
+                    "monto": 6682.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-18",
+                    "monto": 11997.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-18",
+                    "monto": 8000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-18",
+                    "monto": 11366.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-18",
+                    "monto": 5600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-20",
+                    "monto": 4358.01,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-20",
+                    "monto": 8853.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-20",
+                    "monto": 6979.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-20",
+                    "monto": 7070.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-20",
+                    "monto": 3300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-20",
+                    "monto": 11308.95,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-21",
+                    "monto": 28113.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-23",
+                    "monto": 8000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-24",
+                    "monto": 7427.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 68201.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 184615.87,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 2550.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 12007.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-25",
+                    "monto": 6742.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-26",
+                    "monto": 81986.75,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-27",
+                    "monto": 3659.99,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-27",
+                    "monto": 9020.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-27",
+                    "monto": 13081.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-27",
+                    "monto": 3300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 45508.10,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 11500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-29",
+                    "monto": 18637.57,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-09-30",
+                    "monto": 265295.64,
+                    "cuotas": 6,
+                    "cuotasJava": [
+                        44215.94,
+                        44215.94,
+                        44215.94,
+                        44215.94,
+                        44215.94,
+                        44215.94
+                    ]
+                },
+                {
+                    "fecha": "2026-10-01",
+                    "monto": 155430.80,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 88109.36,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 6619.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 11319.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 15680.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-02",
+                    "monto": 79200.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        26400.00,
+                        26400.00,
+                        26400.00
+                    ]
+                },
+                {
+                    "fecha": "2026-10-04",
+                    "monto": 168200.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        56066.67,
+                        56066.67,
+                        56066.66
+                    ]
+                },
+                {
+                    "fecha": "2026-10-04",
+                    "monto": 8010.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-04",
+                    "monto": 12892.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-05",
+                    "monto": 42745.66,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-06",
+                    "monto": 10931.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-06",
+                    "monto": 2905.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-06",
+                    "monto": 152302.92,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        50767.64,
+                        50767.64,
+                        50767.64
+                    ]
+                },
+                {
+                    "fecha": "2026-10-07",
+                    "monto": 27438.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-07",
+                    "monto": 33200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-07",
+                    "monto": 19000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-09",
+                    "monto": 6500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-09",
+                    "monto": 6170.01,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-09",
+                    "monto": 3200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-11",
+                    "monto": 6600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-12",
+                    "monto": 7488.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-12",
+                    "monto": 14360.80,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-13",
+                    "monto": 599999.00,
+                    "cuotas": 18,
+                    "cuotasJava": [
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.28,
+                        33333.24
+                    ]
+                },
+                {
+                    "fecha": "2026-10-16",
+                    "monto": 30157.55,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-16",
+                    "monto": 3944.25,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-16",
+                    "monto": 11348.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-17",
+                    "monto": 73900.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-17",
+                    "monto": 9500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-18",
+                    "monto": 4299.99,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-18",
+                    "monto": 6867.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-18",
+                    "monto": 13909.70,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-19",
+                    "monto": 36781.23,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-22",
+                    "monto": 7427.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 48953.32,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 7038.80,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 12182.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-23",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-24",
+                    "monto": 68899.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-24",
+                    "monto": 3200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-24",
+                    "monto": 11385.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-25",
+                    "monto": 4464.97,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-25",
+                    "monto": 4870.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-25",
+                    "monto": 15818.90,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-25",
+                    "monto": 37119.91,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-28",
+                    "monto": 9500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-29",
+                    "monto": 183256.05,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-30",
+                    "monto": 4678.55,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-30",
+                    "monto": 11212.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-30",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-01",
+                    "monto": 4317.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-01",
+                    "monto": 8011.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-01",
+                    "monto": 13122.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-02",
+                    "monto": 95987.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-02",
+                    "monto": 17000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-03",
+                    "monto": 65169.12,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-04",
+                    "monto": 80075.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-05",
+                    "monto": 63584.19,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-06",
+                    "monto": 5381.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-06",
+                    "monto": 10203.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-06",
+                    "monto": 74685.57,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-08",
+                    "monto": 4830.03,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-08",
+                    "monto": 3600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-09",
+                    "monto": 8390.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-09",
+                    "monto": 13217.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-10",
+                    "monto": 8500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-12",
+                    "monto": 39990.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-13",
+                    "monto": 5385.10,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-13",
+                    "monto": 8429.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-13",
+                    "monto": 8000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-14",
+                    "monto": 3300.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-15",
+                    "monto": 4999.98,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-15",
+                    "monto": 8169.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-15",
+                    "monto": 12871.20,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-17",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-17",
+                    "monto": 20548.30,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-18",
+                    "monto": 69786.79,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-19",
+                    "monto": 8839.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 24770.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 9787.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 11359.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 8507.95,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 8507.95,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 6483.81,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-20",
+                    "monto": 68899.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-22",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-22",
+                    "monto": 7200.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-22",
+                    "monto": 3400.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 4504.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 6209.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 14486.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 2593.53,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 2593.53,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 8507.95,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-23",
+                    "monto": 8507.85,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-24",
+                    "monto": 101214.25,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-25",
+                    "monto": 72899.70,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-26",
+                    "monto": 69066.35,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-27",
+                    "monto": 4890.55,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-27",
+                    "monto": 11179.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-28",
+                    "monto": 3600.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-29",
+                    "monto": 31711.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-29",
+                    "monto": 7959.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-29",
+                    "monto": 7934.78,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-29",
+                    "monto": 4000.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-12-01",
+                    "monto": 100.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                }
+            ]
+        },
+        "MERCADO_PAGO": {
+            "pagos": [
+                {
+                    "fecha": "2026-05-05",
+                    "monto": 25551.67
+                },
+                {
+                    "fecha": "2026-06-05",
+                    "monto": 130135.00
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 160319.86
+                },
+                {
+                    "fecha": "2026-08-05",
+                    "monto": 244978.93
+                },
+                {
+                    "fecha": "2026-09-05",
+                    "monto": 271984.38
+                },
+                {
+                    "fecha": "2026-10-05",
+                    "monto": 53479.64
+                }
+            ],
+            "cierres": [
+                {
+                    "mes": "2025-11-01",
+                    "desdeJava": "2025-11-01",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2025-12-05",
+                    "fechaVencimiento": "2025-12-10"
+                },
+                {
+                    "mes": "2025-12-01",
+                    "desdeJava": "2025-12-06",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-01-05",
+                    "fechaVencimiento": "2026-01-09"
+                },
+                {
+                    "mes": "2026-01-01",
+                    "desdeJava": "2026-01-06",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-02-05",
+                    "fechaVencimiento": "2026-02-10"
+                },
+                {
+                    "mes": "2026-02-01",
+                    "desdeJava": "2026-02-06",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-03-05",
+                    "fechaVencimiento": "2026-03-10"
+                },
+                {
+                    "mes": "2026-03-01",
+                    "desdeJava": "2026-03-06",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-04-05",
+                    "fechaVencimiento": "2026-04-10"
+                },
+                {
+                    "mes": "2026-04-01",
+                    "desdeJava": "2026-04-06",
+                    "pagosJava": 25551.67,
+                    "gastosJava": 25551.67,
+                    "fechaCierre": "2026-05-05",
+                    "fechaVencimiento": "2026-05-11"
+                },
+                {
+                    "mes": "2026-05-01",
+                    "desdeJava": "2026-05-06",
+                    "pagosJava": 130135.00,
+                    "gastosJava": 130135.00,
+                    "fechaCierre": "2026-06-05",
+                    "fechaVencimiento": "2026-06-10"
+                },
+                {
+                    "mes": "2026-06-01",
+                    "desdeJava": "2026-06-06",
+                    "pagosJava": 160319.86,
+                    "gastosJava": 160319.86,
+                    "fechaCierre": "2026-07-05",
+                    "fechaVencimiento": "2026-07-13"
+                },
+                {
+                    "mes": "2026-07-01",
+                    "desdeJava": "2026-07-06",
+                    "pagosJava": 244978.93,
+                    "gastosJava": 244978.93,
+                    "fechaCierre": "2026-08-05",
+                    "fechaVencimiento": "2026-08-10"
+                },
+                {
+                    "mes": "2026-08-01",
+                    "desdeJava": "2026-08-06",
+                    "pagosJava": 271984.38,
+                    "gastosJava": 271984.38,
+                    "fechaCierre": "2026-09-05",
+                    "fechaVencimiento": "2026-09-10"
+                },
+                {
+                    "mes": "2026-09-01",
+                    "desdeJava": "2026-09-06",
+                    "pagosJava": 53479.64,
+                    "gastosJava": 53479.64,
+                    "fechaCierre": "2026-10-05",
+                    "fechaVencimiento": "2026-10-10"
+                },
+                {
+                    "mes": "2026-10-01",
+                    "desdeJava": "2026-10-06",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2026-11-05",
+                    "fechaVencimiento": "2026-11-10"
+                },
+                {
+                    "mes": "2026-11-01",
+                    "desdeJava": "2026-11-06",
+                    "pagosJava": 0,
+                    "gastosJava": 6489.00,
+                    "fechaCierre": "2026-12-05",
+                    "fechaVencimiento": "2026-12-10"
+                },
+                {
+                    "mes": "2026-12-01",
+                    "desdeJava": "2026-12-06",
+                    "pagosJava": 0,
+                    "gastosJava": 0,
+                    "fechaCierre": "2027-01-05",
+                    "fechaVencimiento": "2027-01-10"
+                }
+            ],
+            "egresos": [
+                {
+                    "fecha": "2026-04-25",
+                    "monto": 76655.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        25551.67,
+                        25551.67,
+                        25551.66
+                    ]
+                },
+                {
+                    "fecha": "2026-05-28",
+                    "monto": 52650.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        17550.00,
+                        17550.00,
+                        17550.00
+                    ]
+                },
+                {
+                    "fecha": "2026-06-02",
+                    "monto": 170200.00,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        56733.33,
+                        56733.33,
+                        56733.34
+                    ]
+                },
+                {
+                    "fecha": "2026-06-04",
+                    "monto": 60600.00,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        30300.00,
+                        30300.00
+                    ]
+                },
+                {
+                    "fecha": "2026-06-17",
+                    "monto": 56567.70,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        28283.85,
+                        28283.85
+                    ]
+                },
+                {
+                    "fecha": "2026-07-05",
+                    "monto": 1901.02,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-11",
+                    "monto": 56259.00,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        28129.50,
+                        28129.50
+                    ]
+                },
+                {
+                    "fecha": "2026-07-19",
+                    "monto": 92926.90,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        46463.45,
+                        46463.45
+                    ]
+                },
+                {
+                    "fecha": "2026-07-19",
+                    "monto": 158536.47,
+                    "cuotas": 3,
+                    "cuotasJava": [
+                        52845.49,
+                        52845.49,
+                        52845.49
+                    ]
+                },
+                {
+                    "fecha": "2026-07-19",
+                    "monto": 10749.84,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-07-19",
+                    "monto": -29238.32,
+                    "cuotas": 2,
+                    "cuotasJava": [
+                        -14619.16,
+                        -14619.16
+                    ]
+                },
+                {
+                    "fecha": "2026-07-21",
+                    "monto": 15938.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-05",
+                    "monto": 2904.62,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-06",
+                    "monto": 61981.50,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-06",
+                    "monto": 71500.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-10",
+                    "monto": 51648.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-08-11",
+                    "monto": -25964.40,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-10-04",
+                    "monto": 634.15,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                },
+                {
+                    "fecha": "2026-11-07",
+                    "monto": 6489.00,
+                    "cuotas": 1,
+                    "cuotasJava": null
+                }
+            ]
+        }
+    },
+    "descripcion": "Datos reales de crédito del backup de la app Java del 2026-11-30, sin descripciones, comentarios ni comercios. Los esperados salen de la réplica en SQL de la lógica de Java (SPEC secciones 3-5): gastos usa los montos de cuota de Java, con el residuo en la ÚLTIMA cuota."
+}

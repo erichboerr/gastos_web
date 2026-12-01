@@ -146,11 +146,57 @@ describe('alta de resúmenes', () => {
     assert.equal(await Resumen.count(), 0);
   });
 
-  test('un campo "mes" enviado por el cliente se ignora: manda la fecha de cierre', async () => {
-    const res = await api('POST', '/api/resumenes',
-      { tarjetaId: visa.id, fechaCierre: '2026-11-26', fechaVencimiento: '2026-12-04', mes: '2026-01-01' });
-    assert.equal(res.estado, 201);
-    assert.equal(res.cuerpo.resumen.mes, '2026-11-01');
+  test('el mes es opcional (por defecto, el del cierre) y acepta AAAA-MM o una fecha cualquiera del mes', async () => {
+    const sinMes = await crear('2026-11-26', '2026-12-04');
+    assert.equal(sinMes.cuerpo.resumen.mes, '2026-11-01');
+
+    const master = await Tarjeta.create({ usuarioId: lorena.id, nombre: 'MASTER' });
+    const conMes = await api('POST', '/api/resumenes',
+      { tarjetaId: master.id, mes: '2026-11', fechaCierre: '2026-11-26', fechaVencimiento: '2026-12-04' });
+    assert.equal(conMes.cuerpo.resumen.mes, '2026-11-01');
+
+    const otra = await Tarjeta.create({ usuarioId: lorena.id, nombre: 'OTRA' });
+    const conFecha = await api('POST', '/api/resumenes',
+      { tarjetaId: otra.id, mes: '2026-11-17', fechaCierre: '2026-11-26', fechaVencimiento: '2026-12-04' });
+    assert.equal(conFecha.cuerpo.resumen.mes, '2026-11-01'); // se normaliza al día 1
+  });
+
+  test('tarjeta que cierra a principio de mes: el resumen "de noviembre" cierra el 5/12 (caso real de Mercado Pago)', async () => {
+    const mp = await Tarjeta.create({ usuarioId: lorena.id, nombre: 'MERCADO PAGO' });
+    const alta = (mes, cierre, venc) => api('POST', '/api/resumenes',
+      { tarjetaId: mp.id, mes, fechaCierre: cierre, fechaVencimiento: venc });
+    const nov = await alta('2026-11', '2026-12-05', '2026-12-10');
+    const oct = await alta('2026-10', '2026-11-05', '2026-11-10');
+    const dic = await alta('2026-12', '2027-01-05', '2027-01-10');
+    for (const r of [nov, oct, dic]) assert.equal(r.estado, 201);
+
+    assert.equal(nov.cuerpo.resumen.mes, '2026-11-01');
+    // Con los tres cargados, el período sale de las fechas de cierre y no del mes
+    const lista = (await api('GET', `/api/resumenes?tarjetaId=${mp.id}`)).cuerpo.resumenes;
+    const desde = Object.fromEntries(lista.map((r) => [r.mes, r.fechaDesde]));
+    assert.equal(desde['2026-10-01'], '2026-10-01'); // el primero parte del día 1 de su mes
+    assert.equal(desde['2026-11-01'], '2026-11-06'); // día siguiente al cierre del 5/11
+    assert.equal(desde['2026-12-01'], '2026-12-06'); // día siguiente al cierre del 5/12
+  });
+
+  test('el mes debe ser el del cierre o el anterior: uno posterior, muy anterior o mal escrito es 400', async () => {
+    const alta = (mes) => api('POST', '/api/resumenes',
+      { tarjetaId: visa.id, mes, fechaCierre: '2026-11-26', fechaVencimiento: '2026-12-04' });
+    const posterior = await alta('2026-12');
+    assert.equal(posterior.estado, 400);
+    assert.match(posterior.cuerpo.detalles[0], /cierre o el anterior/);
+    assert.equal((await alta('2026-01')).estado, 400);
+    for (const mal of ['2026-13', '2026-1', 'noviembre', '', 202611, '2026-02-30']) {
+      assert.equal((await alta(mal)).estado, 400, String(mal));
+    }
+    assert.equal(await Resumen.count(), 0);
+  });
+
+  test('dos resúmenes de la misma tarjeta no pueden compartir el mes aunque sus cierres difieran', async () => {
+    await crear('2026-12-05', '2026-12-10', visa.id); // mes 2026-12 por defecto
+    const repetido = await api('POST', '/api/resumenes',
+      { tarjetaId: visa.id, mes: '2026-12', fechaCierre: '2027-01-05', fechaVencimiento: '2027-01-10' });
+    assert.equal(repetido.estado, 409);
   });
 });
 
@@ -243,15 +289,24 @@ describe('listado, lectura, edición y borrado', () => {
 
     // Solo el cierre, dejando el vencimiento viejo: ahora el vencimiento queda antes del cierre
     assert.equal((await api('PATCH', `/api/resumenes/${r.id}`, { fechaCierre: '2026-12-15' })).estado, 400);
-    // Cierre y vencimiento juntos a otro mes: cambia el mes del resumen
+    // Cierre y vencimiento a otro mes sin enviar el mes: se conserva el mes anterior si sigue siendo válido
     const movido = await api('PATCH', `/api/resumenes/${r.id}`,
       { fechaCierre: '2026-12-15', fechaVencimiento: '2026-12-28' });
-    assert.equal(movido.cuerpo.resumen.mes, '2026-12-01');
+    assert.equal(movido.cuerpo.resumen.mes, '2026-11-01');
+    // Y se puede cambiar el mes explícitamente
+    const conMes = await api('PATCH', `/api/resumenes/${r.id}`, { mes: '2026-12' });
+    assert.equal(conMes.cuerpo.resumen.mes, '2026-12-01');
+    // Si el cierre se aleja y el mes viejo deja de ser válido, hay que enviar el mes
+    const lejos = await api('PATCH', `/api/resumenes/${r.id}`,
+      { fechaCierre: '2027-02-10', fechaVencimiento: '2027-02-25' });
+    assert.equal(lejos.estado, 400);
+    assert.match(lejos.cuerpo.detalles[0], /cierre o el anterior/);
   });
 
   test('modificar hacia un mes que ya tiene resumen responde 409 y no cambia nada', async () => {
     const { o, n } = await cargarTres();
-    const res = await api('PATCH', `/api/resumenes/${n.id}`, { fechaCierre: '2026-10-30', fechaVencimiento: '2026-11-08' });
+    const res = await api('PATCH', `/api/resumenes/${n.id}`,
+      { mes: '2026-10', fechaCierre: '2026-10-30', fechaVencimiento: '2026-11-08' });
     assert.equal(res.estado, 409);
     assert.equal((await api('GET', `/api/resumenes/${n.id}`)).cuerpo.resumen.fechaCierre, '2026-11-26');
     assert.equal((await api('GET', `/api/resumenes/${o.id}`)).cuerpo.resumen.fechaCierre, '2026-10-27');
