@@ -16,3 +16,36 @@ export function formatearPesos(importe) {
   if (numero === '–') return numero;
   return numero.startsWith('-') ? `-$ ${numero.slice(1)}` : `$ ${numero}`;
 }
+
+// Lo que escribe la persona en un campo de monto → texto para la API ('1234.5'), o null si no es válido.
+// Acepta coma o punto decimal, hasta 2 decimales y signo menos (devoluciones). No acepta separador de miles.
+export function parsearMonto(texto) {
+  const m = /^(-?)(\d+)(?:[.,](\d{1,2}))?$/.exec(String(texto ?? '').trim());
+  if (!m) return null;
+  return `${m[1]}${m[2]}${m[3] ? `.${m[3]}` : ''}`;
+}
+
+// '123.45' → centavos (BigInt)
+const aCentavos = (monto) => {
+  const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(monto);
+  const c = BigInt(m[2]) * 100n + BigInt((m[3] ?? '').padEnd(2, '0') || '0');
+  return m[1] ? -c : c;
+};
+
+const deCentavos = (c) => {
+  const abs = c < 0n ? -c : c;
+  return `${c < 0n ? '-' : ''}${abs / 100n}.${String(abs % 100n).padStart(2, '0')}`;
+};
+
+// Vista previa del reparto en cuotas. MISMA regla que el backend (`utils/cuotas.js`): half up al centavo y
+// el residuo en la primera cuota. Devuelve { primera, demas } como textos, o null si no se puede repartir.
+export function repartirEnCuotas(monto, cuotas) {
+  if (!monto || !Number.isInteger(cuotas) || cuotas < 1) return null;
+  const total = aCentavos(monto);
+  if (total === 0n) return null;
+  const n = BigInt(cuotas);
+  const signo = total < 0n ? -1n : 1n;
+  const cuota = ((2n * total * signo + n) / (2n * n)) * signo;
+  if (cuota === 0n) return null;
+  return { primera: deCentavos(cuota + (total - cuota * n)), demas: deCentavos(cuota) };
+}

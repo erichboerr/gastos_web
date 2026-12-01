@@ -151,6 +151,15 @@ gastos_web/
 - **Diálogos:** `components/Dialogo.jsx` usa `<dialog>` nativo (`Dialogo` y `Confirmar`). jsdom no implementa `showModal`: el polyfill está en `tests/setup.js`.
 - Accesos: "Catálogo" y "Usuarios" aparecen solo para el ADMIN en la columna lateral y en "Más".
 
+## Tarjetas y carga (sprint 13)
+
+- **Tarjetas** (`/tarjetas`, `pages/Tarjetas.jsx`): alta, edición, baja/reactivación y botón «Nuevo gasto». Arriba muestra el aviso de compras con cuotas **sin resumen** (`GET /egresos/sin-resumen`). **Resúmenes** (`/tarjetas/:id`, `pages/TarjetaResumenes.jsx`): alta, edición y borrado; cada fila muestra el período que calcula el backend. El campo «mes» es opcional (para tarjetas que cierran a principios de mes y su resumen es el del mes anterior).
+- **`components/FormularioEgreso.jsx`:** alta y edición de crédito y contado dentro de un `<Dialogo>`. El importe de crédito es el **total** de la compra; muestra la vista previa del reparto con `repartirEnCuotas` (`utils/dinero.js`, misma regla que el backend: half up y residuo en la primera cuota; los tests lo verifican). «Compra en curso» habilita la **cuota inicial**. Si al guardar alguna cuota queda sin resumen, avisa con un mensaje que hay que aceptar. Para editar se pasa `egreso`; el medio no se cambia.
+- **Montos escritos por la persona:** `parsearMonto` acepta coma o punto, signo y hasta 2 decimales; no acepta separador de miles. Se envían como texto, nunca como número.
+- **Débito/Efectivo** (`/contado`, `pages/Contado.jsx`): navegación por mes calendario, totales (total, pagado, pendiente), Pagar/Deshacer, edición y borrado.
+- Nombres de mes en pantalla: usar `first-letter:uppercase`, no `capitalize` (que escribe «De» con mayúscula).
+- La edición de gastos de **crédito** ya está soportada por el formulario, pero se enlaza desde el detalle de tarjeta (sprint 14).
+
 ## Comandos (desde `backend/`)
 
 ```bash

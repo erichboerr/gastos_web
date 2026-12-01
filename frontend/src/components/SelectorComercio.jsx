@@ -112,7 +112,9 @@ export default function SelectorComercio({ valor, onCambio, etiqueta = 'Comercio
         <div className="flex items-center justify-between gap-3 rounded-lg border border-linea bg-superficie px-3.5 py-2.5">
           <div className="min-w-0">
             <p className="truncate font-semibold">{valor.nombre}</p>
-            <p className="truncate text-sm text-tinta-suave">{valor.categoria?.nombre ?? 'Sin categoría'}</p>
+            {valor.categoria !== undefined && (
+              <p className="truncate text-sm text-tinta-suave">{valor.categoria?.nombre ?? 'Sin categoría'}</p>
+            )}
           </div>
           <Boton variante="secundario" chico onClick={() => onCambio(null)} aria-label={`Cambiar ${etiqueta.toLowerCase()}`}>
             Cambiar

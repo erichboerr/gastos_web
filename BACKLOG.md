@@ -95,9 +95,9 @@
 
 ### Sprint 13 — Tarjetas y carga
 
-- [ ] **13.1 Tarjetas y resúmenes.**
-- [ ] **13.2 Formulario de egreso.** Crédito con cuotas y cuota inicial opcional, y contado. Aviso de compras sin resumen.
-- [ ] **13.3 Débito/Efectivo del mes.** Lista con alta, edición y botón Pagar.
+- [x] **13.1 Tarjetas y resúmenes.**
+- [x] **13.2 Formulario de egreso.** Crédito con cuotas y cuota inicial opcional, y contado. Aviso de compras sin resumen.
+- [x] **13.3 Débito/Efectivo del mes.** Lista con alta, edición y botón Pagar.
 
 ### Sprint 14 — Dashboard y detalle
 

@@ -7,12 +7,15 @@ import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RutaProtegida } from './components/RutaProtegida.jsx';
 import Catalogo from './pages/Catalogo.jsx';
+import Contado from './pages/Contado.jsx';
 import CambiarPassword from './pages/CambiarPassword.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Login from './pages/Login.jsx';
 import Mas from './pages/Mas.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
 import Pendiente from './pages/Pendiente.jsx';
+import TarjetaResumenes from './pages/TarjetaResumenes.jsx';
+import Tarjetas from './pages/Tarjetas.jsx';
 import Usuarios from './pages/Usuarios.jsx';
 
 export default function App() {
@@ -24,8 +27,9 @@ export default function App() {
         <Route path="/cambiar-password" element={<CambiarPassword />} />
         <Route element={<Layout />}>
           <Route index element={<Inicio />} />
-          <Route path="/contado" element={<Pendiente titulo="Débito/Efectivo" sprint={13} texto="Los gastos que pagás en el mes, con el botón Pagar." />} />
-          <Route path="/tarjetas" element={<Pendiente titulo="Tarjetas" sprint={13} texto="Tus tarjetas, sus resúmenes y el detalle de cada mes." />} />
+          <Route path="/contado" element={<Contado />} />
+          <Route path="/tarjetas" element={<Tarjetas />} />
+          <Route path="/tarjetas/:id" element={<TarjetaResumenes />} />
           <Route path="/ingresos" element={<Pendiente titulo="Ingresos" sprint={15} texto="Sueldos y otros ingresos, mes a mes." />} />
           <Route path="/estadisticas" element={<Pendiente titulo="Estadísticas" sprint={15} texto="Resumen anual y gasto por categoría." />} />
           <Route path="/mas" element={<Mas />} />
