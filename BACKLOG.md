@@ -43,13 +43,13 @@
 
 ### Sprint 5 — Tarjetas y resúmenes
 
-- [ ] **5.1 Tarjetas.** CRUD filtrado por el usuario del token, nombre único por usuario, baja soft. Criterio: un usuario no puede leer ni modificar tarjetas de otro (404).
-- [ ] **5.2 Resúmenes.** Alta y edición con las validaciones del SPEC (cierre no anterior al mes, vencimiento posterior al cierre, `mes` normalizado al día 1). Servicio único `periodoDeResumen` (usa `v_resumen`). Criterio: tests del cálculo de período.
+- [x] **5.1 Tarjetas.** CRUD filtrado por el usuario del token, nombre único por usuario, baja soft. Criterio: un usuario no puede leer ni modificar tarjetas de otro (404).
+- [x] **5.2 Resúmenes.** Alta y edición con validaciones: vencimiento posterior al cierre y dentro del mes del cierre o el siguiente; el `mes` se deduce de la fecha de cierre (no lo envía el cliente). Servicio único `periodoDeResumen` (usa `v_resumen`). Criterio: tests del cálculo de período.
 
 ### Sprint 6 — Servicio de cuotas (el núcleo)
 
 - [ ] **6.1 Generación de cuotas.** Dado monto y cantidad de cuotas, genera las cuotas con redondeo HALF_UP y el residuo en la **primera** (`cuota 1 = monto − (n−1) × cuota redondeada`). Criterio: la suma de cuotas es siempre igual al monto; 100,00 en 3 cuotas da 33,34, 33,33, 33,33.
-- [ ] **6.2 Imputación a resúmenes.** Cuota 1 al resumen cuyo período contiene la compra; cuota n al resumen del mes de la cuota 1 más (n−1). Sin resumen: cuota sin imputar. Al guardar un resumen, imputa las pendientes. Soporta cuota inicial (compras ya en curso). Criterio: tests por cada caso de caracterización del SPEC, incluidos resumen faltante y compra fuera de todo período.
+- [ ] **6.2 Imputación a resúmenes.** (Incluye re-imputar las cuotas cuando se edita la fecha de cierre de un resumen: hoy `PATCH /api/resumenes/:id` solo cambia las fechas.) Cuota 1 al resumen cuyo período contiene la compra; cuota n al resumen del mes de la cuota 1 más (n−1). Sin resumen: cuota sin imputar. Al guardar un resumen, imputa las pendientes. Soporta cuota inicial (compras ya en curso). Criterio: tests por cada caso de caracterización del SPEC, incluidos resumen faltante y compra fuera de todo período.
 
 ### Sprint 7 — Egresos de crédito
 

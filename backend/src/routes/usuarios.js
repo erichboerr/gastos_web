@@ -8,7 +8,8 @@ import { Router } from 'express';
 import * as ctrl from '../controllers/usuariosController.js';
 import { exigirRol, protegido } from '../middlewares/autenticar.js';
 import { validar } from '../middlewares/validar.js';
-import { crearUsuarioSchema, idSchema } from '../validators/usuariosValidator.js';
+import { crearUsuarioSchema } from '../validators/usuariosValidator.js';
+import { idSchema } from '../validators/comun.js';
 
 export const usuariosRouter = Router();
 

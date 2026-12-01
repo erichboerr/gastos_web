@@ -12,7 +12,7 @@ import { validar } from '../middlewares/validar.js';
 import {
   crearComercioSchema, listarComerciosSchema, modificarComercioSchema,
 } from '../validators/catalogoValidator.js';
-import { idSchema } from '../validators/usuariosValidator.js';
+import { idSchema } from '../validators/comun.js';
 
 export const comerciosRouter = Router();
 const soloAdmin = exigirRol('ADMIN');

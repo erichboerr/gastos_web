@@ -8,8 +8,3 @@ export const crearUsuarioSchema = Joi.object({
     .messages({ 'string.pattern.base': 'El usuario debe tener de 3 a 30 caracteres: letras, números, punto, guion o guion bajo' }),
   nombre: Joi.string().trim().min(1).max(100).required().label('nombre'),
 });
-
-// Parámetro :id de la ruta
-export const idSchema = Joi.object({
-  id: Joi.number().integer().min(1).required().label('id'),
-});

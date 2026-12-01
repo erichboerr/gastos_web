@@ -81,6 +81,14 @@ gastos_web/
 - Un comercio de baja no se puede reutilizar (409 `COMERCIO_DE_BAJA`) y no aparece en el listado de usuarios comunes.
 - `GET /api/comercios?q=texto` sirve para el autocompletado del formulario de egreso.
 
+## Tarjetas y resúmenes (sprint 5)
+
+- **Tarjetas** (`/api/tarjetas`): propias de cada usuario, ADMIN incluido. Una ajena responde 404, igual que una inexistente. Nombre y marca en mayúsculas; el nombre es único por usuario. Baja soft (`/baja`, `/reactivar`); no hay borrado.
+- **Resúmenes** (`/api/resumenes`): el cliente envía `tarjetaId`, `fechaCierre` y `fechaVencimiento`; el `mes` se **deduce** del cierre. Vencimiento posterior al cierre y dentro del mes del cierre o el siguiente. Un resumen con cuotas o pagos no se borra.
+- **Períodos:** la única fuente es `services/periodosService.js` (vista `v_resumen`). Nunca recalcular períodos en otro lado: usar `periodoDeResumen`, `resumenQueContiene` o `resumenesDeTarjeta`.
+- **Fechas** (`utils/fechas.js`): siempre texto `'YYYY-MM-DD'`, nunca `Date`, para que la zona horaria no corra un día. En Joi usar `fechaISO` de `validators/comun.js`.
+- Para validar que algo es del usuario, reutilizar `buscarPropia` de `services/tarjetasService.js`.
+
 ## Comandos (desde `backend/`)
 
 ```bash

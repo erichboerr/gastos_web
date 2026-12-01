@@ -8,7 +8,7 @@ import * as ctrl from '../controllers/categoriasController.js';
 import { exigirRol, protegido } from '../middlewares/autenticar.js';
 import { validar } from '../middlewares/validar.js';
 import { categoriaSchema } from '../validators/catalogoValidator.js';
-import { idSchema } from '../validators/usuariosValidator.js';
+import { idSchema } from '../validators/comun.js';
 
 export const categoriasRouter = Router();
 const soloAdmin = exigirRol('ADMIN');
