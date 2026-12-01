@@ -74,9 +74,9 @@
 
 ### Sprint 10 — Detalle, resumen anual y estadística
 
-- [ ] **10.1 Detalle de tarjeta.** `GET /api/tarjetas/:id/detalle?mes=` con filas, consumos, pagos y saldo. Criterio: tipos "pago único", "n de N" y pago correctos.
-- [ ] **10.2 Resumen anual.** Por mes y tarjeta: consumo, pago y deuda de crédito, más gasto de contado. Criterio: coincide con Java en crédito.
-- [ ] **10.3 Estadística por categoría.** Contado por mes calendario y crédito por cuota en el mes de su resumen; agrupa por categoría con porcentaje y "Sin categoría". Criterio: una compra de $120.000 en 12 cuotas aporta $10.000 por mes.
+- [x] **10.1 Detalle de tarjeta.** `GET /api/tarjetas/:id/detalle?mes=` con filas, consumos, pagos y saldo. Criterio: tipos "pago único", "n de N" y pago correctos.
+- [x] **10.2 Resumen anual.** Por mes y tarjeta: consumo, pago y deuda de crédito, más gasto de contado. Criterio: coincide con Java en crédito.
+- [x] **10.3 Estadística por categoría.** Contado por mes calendario y crédito por cuota en el mes de su resumen; agrupa por categoría con porcentaje y "Sin categoría". Criterio: una compra de $120.000 en 12 cuotas aporta $10.000 por mes.
 
 ---
 

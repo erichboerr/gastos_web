@@ -61,3 +61,15 @@ export async function resumenesDeTarjeta(tarjetaId, { anio } = {}, { transaction
 export function resumenQueContieneEn(resumenes, fecha) {
   return resumenes.find((r) => r.fechaDesde <= fecha && fecha <= r.fechaCierre) ?? null;
 }
+
+// Resumen de la tarjeta cuyo CIERRE cae en el mes calendario dado ('2026-11-01'), o null. Si hubiera dos
+// en el mismo mes, el más reciente. Es el "período que se está consumiendo" en ese mes.
+export async function resumenQueCierraEn(tarjetaId, mes) {
+  const [fila] = await sequelize.query(
+    `SELECT * FROM v_resumen
+      WHERE tarjeta_id = :tarjetaId
+        AND fecha_cierre >= :mes::date AND fecha_cierre < (:mes::date + INTERVAL '1 month')
+      ORDER BY fecha_cierre DESC LIMIT 1`,
+    { replacements: { tarjetaId, mes }, type: QueryTypes.SELECT });
+  return fila ? resumenDeFila(fila) : null;
+}

@@ -123,6 +123,14 @@ gastos_web/
 - **Encabezado:** `ingresos` del mes; `egresos` = crédito que se abona en M + gastos de contado con fecha en M (`detalleEgresos` los separa); `balance` = ingresos − egresos. Incluye también `contado` (total, pagado, pendiente, cantidades) y `comprasSinResumen` para la alerta.
 - Todos los importes salen como texto con 2 decimales; los totales se suman en centavos.
 
+## Detalle y estadísticas (sprint 10)
+
+- **Detalle** (`GET /api/tarjetas/:id/detalle?mes=AAAA-MM` o `?resumenId=`; se pide uno de los dos): filas del resumen que **cierra** en ese mes (o del resumen indicado, que es el que usa el dashboard para "a abonar"). Cada fila trae `tipo`: `PAGO_UNICO`, `CUOTA` (`nroCuota` de `totalCuotas`, "n de N") o `PAGO`; ordenadas por fecha. `totales` = consumos, pagos y saldo. Sin resumen en ese mes: `resumen: null` y sin filas.
+- **Resumen anual** (`GET /api/estadisticas/resumen-anual?anio=&tarjetaId=`): por mes y tarjeta, consumo, pago y deuda de crédito del resumen cuyo **cierre** cae en ese mes (igual que Java), y el contado por mes calendario. Con `tarjetaId` el contado es `null` (no pertenece a ninguna tarjeta).
+- **Por categoría** (`GET /api/estadisticas/por-categoria?anio=&tarjetaId=`): contado por mes calendario de su `fecha` y crédito **por cuota, en el mes (`mes`) del resumen al que está imputada**; así $120.000 en 12 cuotas pesan $10.000 por mes. Agrupa por categoría del comercio ("Sin categoría" si no tiene), con `porcentaje`, `credito`/`contado` y `meses[12]` para gráficos. Las devoluciones restan. Las cuotas sin resumen no suman a ningún mes y se informan en `cuotasSinResumen`.
+- Resumen anual y por categoría usan criterios de mes distintos a propósito: el anual replica a Java (mes de cierre) y la estadística usa el mes del resumen (para Mercado Pago, el consumo de noviembre cuenta en noviembre aunque cierre el 5/12).
+- Servicios: `detalleService.js` y `estadisticasService.js`. El resumen que cierra en un mes sale de `resumenQueCierraEn` (`periodosService.js`).
+
 ## Comandos (desde `backend/`)
 
 ```bash
