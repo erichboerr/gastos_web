@@ -2,7 +2,7 @@
 // Se piensa primero para el celular: la barra inferior queda al alcance del pulgar y la columna lateral
 // aparece desde `md`. "Más" reúne lo que no entra en la barra (estadísticas, usuarios, cuenta).
 import {
-  Banknote, ChartPie, CreditCard, Ellipsis, HandCoins, House, KeyRound, LogOut, Users,
+  Banknote, ChartPie, CreditCard, Ellipsis, HandCoins, House, KeyRound, LogOut, Tags, Users,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
@@ -17,6 +17,7 @@ const PRINCIPALES = [
 // Secciones secundarias (en pantallas grandes van en la columna; en el celular, dentro de "Más")
 const SECUNDARIAS = [
   { a: '/estadisticas', texto: 'Estadísticas', Icono: ChartPie },
+  { a: '/catalogo', texto: 'Catálogo', Icono: Tags, soloAdmin: true },
   { a: '/usuarios', texto: 'Usuarios', Icono: Users, soloAdmin: true },
 ];
 

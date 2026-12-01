@@ -90,8 +90,8 @@
 
 ### Sprint 12 — Administración
 
-- [ ] **12.1 Pantalla de usuarios (ADMIN).** Alta, listado, desactivar y blanquear.
-- [ ] **12.2 Categorías y comercios.** Alta de comercio al vuelo desde el formulario de egreso; edición de categoría y baja solo para ADMIN.
+- [x] **12.1 Pantalla de usuarios (ADMIN).** Alta, listado, desactivar y blanquear.
+- [x] **12.2 Categorías y comercios.** Alta de comercio al vuelo desde el formulario de egreso; edición de categoría y baja solo para ADMIN.
 
 ### Sprint 13 — Tarjetas y carga
 

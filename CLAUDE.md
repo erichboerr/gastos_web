@@ -143,6 +143,14 @@ gastos_web/
 - **Diseño ("cuaderno de cuentas"):** primero celular (barra inferior; columna lateral desde `md`). Colores como variables en `index.css` (`papel`, `superficie`, `tinta`, `primario`, `marcador` para lo pendiente, `alerta`, `ok`) con modo oscuro automático. Títulos en Fraunces, texto en Hanken Grotesk, importes con `.cifras` (cifras de igual ancho). Las fuentes salen de npm (el servidor no tiene internet): no usar Google Fonts ni CDNs. Los títulos de pantalla llevan la regla doble (`Encabezado`). Textos en español rioplatense, botones con verbos ("Entrar", "Guardar contraseña").
 - Limitación conocida: si dos pestañas recuperan la sesión en el mismo instante, el refresh token rota dos veces y se cierra la sesión (hay que volver a entrar). Raro en uso hogareño.
 
+## Administración (sprint 12)
+
+- **Usuarios** (`/usuarios`, solo ADMIN, `pages/Usuarios.jsx`): alta, desactivar, reactivar y blanquear. La contraseña temporal se muestra **una sola vez** en un diálogo con botón Copiar (`utils/portapapeles.js`: en `http://IP` no hay `navigator.clipboard`, por eso usa un `textarea` de respaldo dentro del `<dialog>` activo). Sobre uno mismo no hay acciones.
+- **Catálogo** (`/catalogo`, solo ADMIN, `pages/Catalogo.jsx`): pestañas Comercios (búsqueda, ver bajas, editar nombre y categoría, baja/reactivar, borrar) y Categorías (alta, renombrar, borrar). Un comercio con egresos o una categoría en uso no se borran: se muestra el motivo del backend.
+- **`components/SelectorComercio.jsx`:** combobox reutilizable para el formulario de egreso (sprint 13). Busca con `GET /comercios?q=`, y si no hay coincidencia exacta (normalizada igual que el backend) ofrece "Crear «NOMBRE»", pide una categoría existente y crea. Si el backend responde `creado: false`, usa el existente. Props: `valor`, `onCambio`, `etiqueta`, `error`, `demora`.
+- **Diálogos:** `components/Dialogo.jsx` usa `<dialog>` nativo (`Dialogo` y `Confirmar`). jsdom no implementa `showModal`: el polyfill está en `tests/setup.js`.
+- Accesos: "Catálogo" y "Usuarios" aparecen solo para el ADMIN en la columna lateral y en "Más".
+
 ## Comandos (desde `backend/`)
 
 ```bash

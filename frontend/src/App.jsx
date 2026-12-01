@@ -2,16 +2,18 @@
 //   /login                  público
 //   /cambiar-password       con sesión (suelta, sin navegación)
 //   resto                   con sesión, dentro del marco con navegación
-//   /usuarios               además exige rol ADMIN
+//   /usuarios, /catalogo    además exigen rol ADMIN
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RutaProtegida } from './components/RutaProtegida.jsx';
+import Catalogo from './pages/Catalogo.jsx';
 import CambiarPassword from './pages/CambiarPassword.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Login from './pages/Login.jsx';
 import Mas from './pages/Mas.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
 import Pendiente from './pages/Pendiente.jsx';
+import Usuarios from './pages/Usuarios.jsx';
 
 export default function App() {
   return (
@@ -32,7 +34,8 @@ export default function App() {
 
       <Route element={<RutaProtegida rol="ADMIN" />}>
         <Route element={<Layout />}>
-          <Route path="/usuarios" element={<Pendiente titulo="Usuarios" sprint={12} texto="Alta de usuarios, desactivación y blanqueo de contraseñas." />} />
+          <Route path="/usuarios" element={<Usuarios />} />
+          <Route path="/catalogo" element={<Catalogo />} />
         </Route>
       </Route>
 
