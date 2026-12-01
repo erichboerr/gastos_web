@@ -1,4 +1,4 @@
-// Modelo Cuota: solo para egresos de crédito. `resumenId` es NULL hasta que exista el resumen
+// Modelo Cuota: solo para egresos de crédito. El monto puede ser negativo (devoluciones). `resumenId` es NULL hasta que exista el resumen
 // al que se imputa ("compra sin resumen").
 import { DataTypes } from 'sequelize';
 import { sequelize } from '../db/sequelize.js';

@@ -3,10 +3,12 @@
 // Si no se envía, se usa el mes de la fecha de cierre. Puede ser también el mes ANTERIOR al del cierre:
 // una tarjeta que cierra el 5/12 tiene su resumen "de noviembre" (período del 6/11 al 5/12).
 import { UniqueConstraintError } from 'sequelize';
+import { sequelize } from '../db/sequelize.js';
 import { Cuota, Pago, Resumen } from '../models/index.js';
 import { conflicto, datosInvalidos, noEncontrado } from '../utils/errores.js';
 import { mesDeFecha, primerDiaDelMes, sumarMeses } from '../utils/fechas.js';
 import { resumenPropio, resumenesDeTarjeta } from './periodosService.js';
+import { reimputarTarjeta } from './cuotasService.js';
 import { buscarPropia } from './tarjetasService.js';
 
 // Reglas sobre mes, cierre y vencimiento finales (los que van a quedar guardados)
@@ -56,7 +58,13 @@ export async function crear(usuarioId, { tarjetaId, mes, fechaCierre, fechaVenci
   const mesFinal = mes ?? primerDiaDelMes(fechaCierre);
   validarFechas(mesFinal, fechaCierre, fechaVencimiento);
   try {
-    const resumen = await Resumen.create({ tarjetaId, mes: mesFinal, fechaCierre, fechaVencimiento });
+    // Todo en una transacción: el resumen nuevo y la re-imputación de las cuotas de la tarjeta
+    const resumen = await sequelize.transaction(async (t) => {
+      const nuevo = await Resumen.create(
+        { tarjetaId, mes: mesFinal, fechaCierre, fechaVencimiento }, { transaction: t });
+      await reimputarTarjeta(tarjetaId, { transaction: t });
+      return nuevo;
+    });
     return buscarOFallar(resumen.id, usuarioId); // releído desde la vista, con su fechaDesde
   } catch (err) {
     if (err instanceof UniqueConstraintError) throw yaExiste();
@@ -73,7 +81,11 @@ export async function modificar(id, usuarioId, cambios) {
   const fechaVencimiento = cambios.fechaVencimiento ?? actual.fechaVencimiento;
   validarFechas(mes, fechaCierre, fechaVencimiento);
   try {
-    await Resumen.update({ mes, fechaCierre, fechaVencimiento }, { where: { id } });
+    await sequelize.transaction(async (t) => {
+      await Resumen.update({ mes, fechaCierre, fechaVencimiento }, { where: { id }, transaction: t });
+      // Cambiar el cierre o el mes mueve períodos: las cuotas se vuelven a ubicar
+      await reimputarTarjeta(actual.tarjetaId, { transaction: t });
+    });
   } catch (err) {
     if (err instanceof UniqueConstraintError) throw yaExiste();
     throw err;
@@ -83,7 +95,7 @@ export async function modificar(id, usuarioId, cambios) {
 
 // Un resumen con cuotas imputadas o pagos registrados no se borra: se perdería el historial de la deuda
 export async function eliminar(id, usuarioId) {
-  await buscarOFallar(id, usuarioId);
+  const actual = await buscarOFallar(id, usuarioId);
   const [cuotas, pagos] = await Promise.all([
     Cuota.count({ where: { resumenId: id } }),
     Pago.count({ where: { resumenId: id } }),
@@ -93,5 +105,8 @@ export async function eliminar(id, usuarioId) {
       `El resumen tiene ${cuotas} cuota(s) y ${pagos} pago(s) asociados: no se puede borrar`,
       'RESUMEN_CON_MOVIMIENTOS');
   }
-  await Resumen.destroy({ where: { id } });
+  await sequelize.transaction(async (t) => {
+    await Resumen.destroy({ where: { id }, transaction: t });
+    await reimputarTarjeta(actual.tarjetaId, { transaction: t });
+  });
 }

@@ -90,6 +90,14 @@ gastos_web/
 - **Datos reales de prueba:** `backend/tests/fixtures/casosJava.json` (crédito del backup de Java, sin descripciones) con los resultados esperados por Java. Los casos explicados están en `SPEC.md`, sección 10. Los montos pueden ser **negativos** (devoluciones).
 - Para validar que algo es del usuario, reutilizar `buscarPropia` de `services/tarjetasService.js`.
 
+## Cuotas (sprint 6)
+
+- **Generación** (`utils/cuotas.js`, `generarCuotas`): aritmética en centavos con BigInt, redondeo half up y el **residuo en la primera cuota**. Los montos negativos (devoluciones) se reparten igual con su signo; solo se aceptan en CRÉDITO.
+- **Cuota inicial** (`egreso.cuota_inicial`): en compras en curso se crean solo las cuotas de `cuotaInicial` a `cuotas`. La primera cargada va al resumen cuyo período contiene `fecha`; la cuota n, al resumen del mes base + (n − cuotaInicial).
+- **Imputación** (`services/cuotasService.js`): por **mes**, no por cantidad de cierres. Sin resumen → `resumen_id` NULL ("compra sin resumen").
+- Cualquier alta, edición o baja de resumen llama a `reimputarTarjeta` dentro de la misma transacción. Tras crear egresos usar `crearCuotasDeEgreso`.
+- Tests que dejan cuotas negativas deben vaciar la base al terminar (revertir la migración 002 falla con datos negativos).
+
 ## Comandos (desde `backend/`)
 
 ```bash

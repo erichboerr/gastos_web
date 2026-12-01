@@ -3,6 +3,7 @@
 //   CONTADO: sin tarjeta ni cuotas, `fecha` = fecha en que hay que abonar, `fechaPago` = cuándo se pagó.
 // Las reglas cruzadas las refuerza un CHECK en la base.
 // El monto es NUMERIC: Sequelize lo devuelve como string, para no perder centavos con floats.
+// En CRÉDITO el monto puede ser negativo (devolución o reintegro); en CONTADO siempre es positivo.
 import { DataTypes } from 'sequelize';
 import { sequelize } from '../db/sequelize.js';
 
@@ -15,6 +16,8 @@ export const Egreso = sequelize.define('egreso', {
   fecha: { type: DataTypes.DATEONLY, allowNull: false },
   monto: { type: DataTypes.DECIMAL(12, 2), allowNull: false },
   cuotas: { type: DataTypes.SMALLINT, allowNull: false, defaultValue: 1 },
+  // Primera cuota que se carga (1 salvo en compras ya en curso, ej.: va por la 5 de 12)
+  cuotaInicial: { type: DataTypes.SMALLINT, allowNull: false, defaultValue: 1 },
   fechaPago: { type: DataTypes.DATEONLY },
   nota: { type: DataTypes.STRING(255) },
   createdAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },

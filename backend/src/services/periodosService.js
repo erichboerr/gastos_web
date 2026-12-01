@@ -45,12 +45,19 @@ export async function resumenQueContiene(tarjetaId, fecha, { transaction } = {})
 }
 
 // Resúmenes de una tarjeta con su período, del más nuevo al más viejo. `anio` filtra por año del cierre.
-export async function resumenesDeTarjeta(tarjetaId, { anio } = {}) {
+export async function resumenesDeTarjeta(tarjetaId, { anio } = {}, { transaction } = {}) {
   const filas = await sequelize.query(
     `SELECT * FROM v_resumen
       WHERE tarjeta_id = :tarjetaId
         AND (CAST(:anio AS INT) IS NULL OR EXTRACT(YEAR FROM fecha_cierre) = :anio)
       ORDER BY fecha_cierre DESC`,
-    { replacements: { tarjetaId, anio: anio ?? null }, type: QueryTypes.SELECT });
+    { replacements: { tarjetaId, anio: anio ?? null }, type: QueryTypes.SELECT, transaction });
   return filas.map(resumenDeFila);
+}
+
+// Versión en memoria de resumenQueContiene, para procesar muchas compras con UNA sola consulta de
+// resúmenes. Usa la misma regla (período inclusivo en ambos extremos) sobre los períodos que ya calculó
+// la vista; los tests verifican que ambas versiones coinciden.
+export function resumenQueContieneEn(resumenes, fecha) {
+  return resumenes.find((r) => r.fechaDesde <= fecha && fecha <= r.fechaCierre) ?? null;
 }
