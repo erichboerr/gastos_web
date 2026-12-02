@@ -12,6 +12,7 @@ import { pagosRouter } from './pagos.js';
 import { ingresosRouter } from './ingresos.js';
 import { dashboardRouter } from './dashboard.js';
 import { estadisticasRouter } from './estadisticas.js';
+import { respaldosRouter } from './respaldos.js';
 
 export const apiRouter = Router();
 
@@ -27,3 +28,4 @@ apiRouter.use('/pagos', pagosRouter);
 apiRouter.use('/ingresos', ingresosRouter);
 apiRouter.use('/dashboard', dashboardRouter);
 apiRouter.use('/estadisticas', estadisticasRouter);
+apiRouter.use('/respaldos', respaldosRouter);

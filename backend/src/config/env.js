@@ -1,6 +1,7 @@
 // Configuración central: lee las variables de entorno una sola vez y las expone validadas.
 // El resto del código importa `config` y nunca toca process.env directamente.
 import 'dotenv/config';
+import path from 'node:path';
 
 const esTest = process.env.NODE_ENV === 'test';
 
@@ -46,6 +47,18 @@ export const config = {
     rondasBcrypt: esTest ? 4 : (Number(process.env.BCRYPT_RONDAS) || 12),
     // Intentos de login FALLIDOS permitidos por IP en cada ventana de 15 minutos
     loginMaxFallos: Number(process.env.LOGIN_MAX_FALLOS) || (esTest ? 1000 : 10),
+  },
+  // Respaldos (pg_dump / pg_restore desde la API, solo ADMIN)
+  respaldos: {
+    // Carpeta donde se guardan los archivos. Relativa al directorio desde donde se arranca el backend;
+    // en producción conviene una ruta absoluta fuera de la aplicación (ej.: /var/backups/gastos_web)
+    carpeta: path.resolve(process.env.BACKUP_DIR || 'backups'),
+    // Cuántos días (archivos diarios) se conservan; los más viejos se borran solos
+    dias: Math.max(1, Math.floor(Number(process.env.BACKUP_DIAS)) || 10),
+    // Carpeta de pg_dump y pg_restore. Vacía = están en el PATH del sistema
+    carpetaPg: process.env.PG_BIN_DIR || '',
+    // Backup automático a las 00:00 (y al arrancar si faltaba el del día). Nunca en tests
+    automatico: process.env.BACKUP_AUTOMATICO !== 'false' && !esTest,
   },
   admin: {
     username: process.env.ADMIN_USERNAME || 'erich',

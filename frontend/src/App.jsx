@@ -2,7 +2,7 @@
 //   /login                  público
 //   /cambiar-password       con sesión (suelta, sin navegación)
 //   resto                   con sesión, dentro del marco con navegación
-//   /usuarios, /catalogo    además exigen rol ADMIN
+//   /usuarios, /catalogo, /respaldos    además exigen rol ADMIN
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RutaProtegida } from './components/RutaProtegida.jsx';
@@ -16,6 +16,7 @@ import Inicio from './pages/Inicio.jsx';
 import Login from './pages/Login.jsx';
 import Mas from './pages/Mas.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
+import Respaldos from './pages/Respaldos.jsx';
 import TarjetaResumenes from './pages/TarjetaResumenes.jsx';
 import Tarjetas from './pages/Tarjetas.jsx';
 import Usuarios from './pages/Usuarios.jsx';
@@ -43,6 +44,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/usuarios" element={<Usuarios />} />
           <Route path="/catalogo" element={<Catalogo />} />
+          <Route path="/respaldos" element={<Respaldos />} />
         </Route>
       </Route>
 

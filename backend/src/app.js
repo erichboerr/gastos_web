@@ -5,6 +5,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import { config } from './config/env.js';
 import { apiRouter } from './routes/index.js';
+import { mantenimiento } from './middlewares/mantenimiento.js';
 import { errorHandler, rutaNoEncontrada } from './middlewares/errorHandler.js';
 
 export function crearApp() {
@@ -17,7 +18,8 @@ export function crearApp() {
   app.use(express.json({ limit: '100kb' }));
   if (!config.esTest) app.use(morgan('dev'));
 
-  app.use('/api', apiRouter);
+  // 503 mientras se restaura un backup (excepto /api/health)
+  app.use('/api', mantenimiento, apiRouter);
 
   app.use(rutaNoEncontrada);
   app.use(errorHandler);

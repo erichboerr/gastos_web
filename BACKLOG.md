@@ -114,17 +114,23 @@
 
 ## Fase E — Puesta en producción
 
-### Sprint 16 — Servidor del hogar
+### Sprint 16 — Respaldos desde la aplicación
 
-- [ ] **16.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
-- [ ] **16.2 Despliegue.** Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`) solo si se quiere instalar como PWA.
-- [ ] **16.3 Backups.** `pg_dump` nocturno, rotación y copia periódica a otro equipo. Prueba de restauración documentada.
+- [x] **16.1 Backend de respaldos.** `pg_dump`/`pg_restore` desde la API (solo ADMIN). Un archivo por día (`gastos_web_AAAA-MM-DD.dump`): un backup manual del mismo día pisa al anterior. Se conservan los 10 días más recientes. Backup automático a las 00:00 y, si el servidor estaba apagado a esa hora, al arrancar (si todavía no existe el del día). Restaurar elige un archivo de la carpeta, guarda antes una copia de seguridad (`antes-de-restaurar_...`, fuera de la rotación) y bloquea la API con 503 mientras dura.
+- [x] **16.2 Pantalla «Respaldos» (solo ADMIN).** Botón «Hacer backup» que lo ejecuta y avisa con un toast; lista de los archivos de la carpeta para elegir cuál restaurar, con confirmación. Componente de toast reutilizable.
+- [x] **16.3 Pruebas y documentación.** Tests de rotación, pisado del mismo día, nombres inválidos, permisos y restauración real; `CLAUDE.md`, `.env.example` y `.gitignore`.
 
-### Sprint 17 — Cierre del proyecto
+### Sprint 17 — Servidor del hogar
 
-- [ ] **17.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
-- [ ] **17.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
-- [ ] **17.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
+- [ ] **17.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
+- [ ] **17.2 Despliegue.** Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`) solo si se quiere instalar como PWA.
+- [ ] **17.3 Copia de los backups a otro equipo.** El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups a otro equipo, porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
+
+### Sprint 18 — Cierre del proyecto
+
+- [ ] **18.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
+- [ ] **18.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
+- [ ] **18.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
 
 ---
 

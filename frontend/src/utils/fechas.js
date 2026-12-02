@@ -33,3 +33,11 @@ export function nombreDeMes(mes) {
   const m = /^(\d{4})-(\d{2})/.exec(mes ?? '');
   return m ? `${MESES[Number(m[2]) - 1]} de ${m[1]}` : '–';
 }
+
+// Instante ISO del servidor ('2026-12-02T03:00:00.000Z') → '02/12/2026 00:00', en la hora local del dispositivo.
+// Acá sí se usa Date: es un instante con zona (termina en Z), no una fecha de calendario sin hora.
+export function formatearFechaHora(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '–';
+  return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()} ${dos(d.getHours())}:${dos(d.getMinutes())}`;
+}

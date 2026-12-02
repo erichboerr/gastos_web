@@ -177,6 +177,18 @@ gastos_web/
 - **`components/GraficoBarras.jsx`:** gráfico de barras propio, sin librería de gráficos. Recibe `series` y `filas` con importes en texto: los pasa a número **solo para la altura de las barras**; lo que se muestra sale de `formatearPesos`. Cada columna es un `role="img"` con su descripción completa y hay leyenda con nombres (el color no es la única pista). Los negativos no dibujan barra.
 - Se eliminó `pages/Pendiente.jsx` (pantalla provisoria): ya no queda ninguna sección sin construir.
 
+## Respaldos (sprint 16)
+
+- **Servicio** (`services/respaldosService.js`): `pg_dump --format=custom` y `pg_restore` con `execFile` (sin shell). La contraseña viaja solo por `PGPASSWORD`; nunca en argumentos ni en logs. Los tests inyectan un `ejecutar` falso.
+- **Un archivo por día**: `gastos_web_AAAA-MM-DD.dump` (fecha local del servidor). Un backup del mismo día **pisa** al anterior (se escribe a `.tmp` y se renombra: si falla, el bueno queda). Rotación por **cantidad** (`BACKUP_DIAS`, 10), no por antigüedad.
+- **Restaurar** (`POST /api/respaldos/restaurar`, `{ nombre }`): el nombre debe cumplir `NOMBRE_VALIDO` y figurar en la carpeta (el cliente nunca manda rutas). Antes guarda `antes-de-restaurar_AAAA-MM-DD_HH-MM-SS.dump` (fuera de la rotación de 10; se conservan las últimas 3) y usa `--clean --if-exists --single-transaction`: si falla, la base queda como estaba. Se pierden las sesiones: el frontend cierra sesión y va a `/login`.
+- **Exclusión mutua** (`conBloqueo`): una sola operación a la vez (409 `RESPALDO_EN_CURSO`). Mientras se restaura, `middlewares/mantenimiento.js` responde 503 `EN_MANTENIMIENTO` a todo menos `/api/health`.
+- **Automático** (`services/programadorRespaldos.js`, sin dependencias): `setTimeout` hasta la próxima medianoche local; al arrancar el servidor hace el backup del día si todavía no existe (equipo apagado a las 00:00). Nunca tumba el proceso: si falla, queda en el log y en `ultimoErrorAutomatico` (la pantalla lo avisa). En tests no corre; se desactiva con `BACKUP_AUTOMATICO=false`.
+- **API** (solo ADMIN): `GET /api/respaldos` (`respaldos`, `conservarDias`, `ocupado`, `ultimoErrorAutomatico`), `POST /api/respaldos`.
+- **Entorno:** `BACKUP_DIR`, `BACKUP_DIAS`, `PG_BIN_DIR` (si `pg_dump` no está en el PATH, típico en Windows) y `BACKUP_AUTOMATICO`. La carpeta `backups/` está en `.gitignore`. En tests `BACKUP_DIR` apunta a una carpeta temporal por proceso (`tests/setup.js`).
+- **Frontend:** `/respaldos` (`pages/Respaldos.jsx`, solo ADMIN, en la columna lateral y en «Más»). «Hacer backup ahora» avisa con un toast; «Restaurar» pide confirmación y explica el reemplazo. Toast reutilizable: `ToastProvider` (en `main.jsx`) y `useToast().mostrar(texto, 'ok' | 'error')`, con `role="status"` y autodescarte a los 4 s.
+- **Tests:** `respaldosArchivos.test.js` (sin base, ejecutor falso) y `respaldos.test.js` (con `pg_dump`/`pg_restore` reales: requieren las herramientas cliente de PostgreSQL).
+
 ## Comandos (desde `backend/`)
 
 ```bash

@@ -52,3 +52,15 @@ export function repartirEnCuotas(monto, cuotas) {
   if (cuota === 0n) return null;
   return { primera: deCentavos(cuota + (total - cuota * n)), demas: deCentavos(cuota) };
 }
+
+// Tamaño de un archivo: 1536 → '1,5 KB'; 3145728 → '3,0 MB' (coma decimal, como el resto de la app)
+export function formatearTamano(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n < 0) return '–';
+  if (n < 1024) return `${n} B`;
+  const unidades = ['KB', 'MB', 'GB'];
+  let valor = n / 1024;
+  let i = 0;
+  while (valor >= 1024 && i < unidades.length - 1) { valor /= 1024; i += 1; }
+  return `${valor.toFixed(1).replace('.', ',')} ${unidades[i]}`;
+}
