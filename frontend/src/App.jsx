@@ -8,6 +8,7 @@ import { Layout } from './components/Layout.jsx';
 import { RutaProtegida } from './components/RutaProtegida.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Contado from './pages/Contado.jsx';
+import DetalleTarjeta from './pages/DetalleTarjeta.jsx';
 import CambiarPassword from './pages/CambiarPassword.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Login from './pages/Login.jsx';
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/contado" element={<Contado />} />
           <Route path="/tarjetas" element={<Tarjetas />} />
           <Route path="/tarjetas/:id" element={<TarjetaResumenes />} />
+          <Route path="/tarjetas/:id/detalle/:resumenId" element={<DetalleTarjeta />} />
           <Route path="/ingresos" element={<Pendiente titulo="Ingresos" sprint={15} texto="Sueldos y otros ingresos, mes a mes." />} />
           <Route path="/estadisticas" element={<Pendiente titulo="Estadísticas" sprint={15} texto="Resumen anual y gasto por categoría." />} />
           <Route path="/mas" element={<Mas />} />

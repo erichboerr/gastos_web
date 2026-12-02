@@ -1,0 +1,170 @@
+// Detalle de un resumen de tarjeta: filas por tipo, totales, navegación entre resúmenes y pagos manuales.
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+import * as egresos from '../src/api/egresos.js';
+import * as pagos from '../src/api/pagos.js';
+import * as api from '../src/api/tarjetas.js';
+import DetalleTarjeta from '../src/pages/DetalleTarjeta.jsx';
+
+vi.mock('../src/api/catalogo.js');
+vi.mock('../src/api/egresos.js');
+vi.mock('../src/api/pagos.js');
+vi.mock('../src/api/tarjetas.js');
+
+const errorApi = (codigo, mensaje) => Object.assign(new Error(mensaje), { response: { data: { error: mensaje, codigo } } });
+
+// Resúmenes de VISA, del más nuevo al más viejo
+const resumenes = [
+  { id: 12, tarjetaId: 5, mes: '2026-12-01', fechaDesde: '2026-11-26', fechaCierre: '2026-12-26', fechaVencimiento: '2027-01-05' },
+  { id: 11, tarjetaId: 5, mes: '2026-11-01', fechaDesde: '2026-10-26', fechaCierre: '2026-11-25', fechaVencimiento: '2026-12-05' },
+];
+
+const detalle11 = {
+  tarjeta: { id: 5, nombre: 'VISA', marca: 'Galicia' },
+  resumen: resumenes[1],
+  filas: [
+    { tipo: 'PAGO_UNICO', fecha: '2026-10-30', comercio: { id: 1, nombre: 'COTO' }, nota: 'carnicería', monto: '12000.00', nroCuota: 1, totalCuotas: 1, egresoId: 100, pagoId: null },
+    { tipo: 'CUOTA', fecha: '2026-11-02', comercio: { id: 2, nombre: 'MERCADO LIBRE' }, nota: 'ventilador', monto: '10000.00', nroCuota: 3, totalCuotas: 12, egresoId: 101, pagoId: null },
+    { tipo: 'CUOTA', fecha: '2026-11-10', comercio: { id: 3, nombre: 'ZARA' }, nota: null, monto: '-1000.00', nroCuota: 1, totalCuotas: 2, egresoId: 102, pagoId: null },
+    { tipo: 'PAGO', fecha: '2026-12-01', comercio: null, nota: 'parcial', monto: '5000.00', nroCuota: null, totalCuotas: null, egresoId: null, pagoId: 7 },
+  ],
+  totales: { consumos: '21000.00', pagos: '5000.00', saldo: '16000.00' },
+};
+
+// Muestra la ruta actual para comprobar la navegación
+function Ruta() {
+  return <p data-testid="ruta">{useLocation().pathname}</p>;
+}
+
+const montar = (resumenId = '11') => render(
+  <MemoryRouter initialEntries={[`/tarjetas/5/detalle/${resumenId}`]}>
+    <Routes>
+      <Route path="/tarjetas/:id/detalle/:resumenId" element={<><DetalleTarjeta /><Ruta /></>} />
+    </Routes>
+  </MemoryRouter>,
+);
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  api.detalleDeResumen.mockResolvedValue(detalle11);
+  api.listarResumenes.mockResolvedValue(resumenes);
+});
+
+describe('detalle de tarjeta', () => {
+  test('muestra el período, los totales y las filas con su tipo', async () => {
+    montar();
+    expect(await screen.findByRole('heading', { name: 'Detalle de VISA' })).toBeInTheDocument();
+    expect(api.detalleDeResumen).toHaveBeenCalledWith('5', '11');
+    expect(screen.getByText(/Consumos del 26\/10\/2026 al 25\/11\/2026 · vence el 05\/12\/2026/)).toBeInTheDocument();
+
+    const totales = screen.getByLabelText('Totales del resumen');
+    expect(totales).toHaveTextContent('$ 21.000,00');
+    expect(totales).toHaveTextContent('$ 5.000,00');
+    expect(totales).toHaveTextContent('$ 16.000,00');
+
+    expect(screen.getByText('Pago único')).toBeInTheDocument();
+    expect(screen.getByText('Cuota 3 de 12')).toBeInTheDocument();
+    expect(screen.getByText('Devolución')).toBeInTheDocument();
+    expect(screen.getByText('-$ 1.000,00')).toBeInTheDocument();
+    expect(screen.getByText(/ventilador/)).toBeInTheDocument();
+  });
+
+  test('las flechas recorren los resúmenes de la tarjeta', async () => {
+    const u = userEvent.setup();
+    montar();
+    await screen.findByRole('heading', { name: 'Detalle de VISA' });
+    // El 11 es el más viejo: no hay anterior; sí hay siguiente
+    expect(screen.getByRole('button', { name: 'Resumen anterior' })).toBeDisabled();
+    await u.click(screen.getByRole('button', { name: 'Resumen siguiente' }));
+    expect(screen.getByTestId('ruta')).toHaveTextContent('/tarjetas/5/detalle/12');
+  });
+
+  test('un resumen sin período (resumen: null) no rompe la pantalla', async () => {
+    api.detalleDeResumen.mockResolvedValue({ ...detalle11, resumen: null, filas: [], totales: { consumos: '0.00', pagos: '0.00', saldo: '0.00' } });
+    montar();
+    expect(await screen.findByRole('heading', { name: 'Detalle de VISA' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Registrar pago' })).not.toBeInTheDocument();
+  });
+
+  test('registrar un pago manual lo imputa a este resumen y recarga', async () => {
+    pagos.crearPago.mockResolvedValue({ id: 8 });
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: /Registrar pago/ }));
+    const importe = screen.getByLabelText('Importe');
+    expect(importe).toHaveValue('16000.00'); // sugiere el saldo
+    await u.clear(importe);
+    await u.type(importe, '2500,5');
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Registrar pago' }));
+    await waitFor(() => expect(pagos.crearPago).toHaveBeenCalledWith(
+      expect.objectContaining({ resumenId: 11, monto: '2500.5' })));
+    await waitFor(() => expect(api.detalleDeResumen).toHaveBeenCalledTimes(2));
+  });
+
+  test('el importe del pago debe ser mayor a cero', async () => {
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: /Registrar pago/ }));
+    const importe = screen.getByLabelText('Importe');
+    await u.clear(importe);
+    await u.type(importe, '-5');
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Registrar pago' }));
+    expect(await screen.findByText(/mayor a cero/)).toBeInTheDocument();
+    expect(pagos.crearPago).not.toHaveBeenCalled();
+  });
+
+  test('editar un pago lo abre con sus datos y guarda los cambios', async () => {
+    pagos.modificarPago.mockResolvedValue({ id: 7 });
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Editar Pago del 01/12/2026' }));
+    const importe = screen.getByLabelText('Importe');
+    expect(importe).toHaveValue('5000.00');
+    await u.clear(importe);
+    await u.type(importe, '6000');
+    await u.click(screen.getByRole('button', { name: 'Guardar cambios' }));
+    await waitFor(() => expect(pagos.modificarPago).toHaveBeenCalledWith(7, expect.objectContaining({ monto: '6000', nota: 'parcial' })));
+  });
+
+  test('borrar un pago pide confirmación y lo elimina', async () => {
+    pagos.eliminarPago.mockResolvedValue();
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Borrar Pago del 01/12/2026' }));
+    expect(screen.getByText(/Se borra el pago de \$ 5\.000,00/)).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Borrar' }));
+    await waitFor(() => expect(pagos.eliminarPago).toHaveBeenCalledWith(7));
+  });
+
+  test('borrar una cuota advierte que se borra la compra completa', async () => {
+    egresos.eliminarEgreso.mockResolvedValue();
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Borrar MERCADO LIBRE del 02/11/2026' }));
+    expect(screen.getByText(/con todas sus cuotas/)).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Borrar' }));
+    await waitFor(() => expect(egresos.eliminarEgreso).toHaveBeenCalledWith(101));
+  });
+
+  test('editar una cuota abre el formulario con el egreso completo', async () => {
+    egresos.obtenerEgreso.mockResolvedValue({
+      id: 101, medio: 'CREDITO', tarjeta: { id: 5, nombre: 'VISA' }, comercio: { id: 2, nombre: 'MERCADO LIBRE' },
+      fecha: '2026-09-02', monto: '120000.00', cuotas: 12, cuotaInicial: 1, nota: 'ventilador',
+    });
+    api.listarTarjetas.mockResolvedValue([{ id: 5, nombre: 'VISA', habilitado: true }]);
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Editar MERCADO LIBRE del 02/11/2026' }));
+    expect(egresos.obtenerEgreso).toHaveBeenCalledWith(101);
+    // El formulario muestra el TOTAL de la compra, no el monto de la cuota
+    expect(await screen.findByDisplayValue('120000.00')).toBeInTheDocument();
+  });
+
+  test('si falla la carga muestra el motivo', async () => {
+    api.detalleDeResumen.mockRejectedValue(errorApi('NO_ENCONTRADO', 'Resumen no encontrado'));
+    montar();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Resumen no encontrado');
+  });
+});

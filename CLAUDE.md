@@ -160,6 +160,14 @@ gastos_web/
 - Nombres de mes en pantalla: usar `first-letter:uppercase`, no `capitalize` (que escribe «De» con mayúscula).
 - La edición de gastos de **crédito** ya está soportada por el formulario, pero se enlaza desde el detalle de tarjeta (sprint 14).
 
+## Dashboard y detalle (sprint 14, tareas 14.1 y 14.2)
+
+- **Dashboard** (`/`, `pages/Inicio.jsx`): una sola llamada, `GET /dashboard?mes=` (`api/dashboard.js`). Muestra el encabezado (ingresos, egresos, balance), una card por tarjeta con **«A abonar este mes»** (resumen que vence en el mes; botón Pagar) y **«Se consume este mes»** (resumen que cierra en el mes), la card de Débito/Efectivo y la alerta de compras en cuotas sin resumen. Navega por mes; si se cambia de mes con una respuesta en vuelo, se descarta la vieja.
+- **Pagar** (`components/FormularioPago.jsx`, `api/pagos.js`): alta y edición de pagos de resumen dentro de un `<Dialogo>`. Precarga el saldo que resta. El pago va **siempre a un resumen** (`resumenId`); el importe es positivo y se envía como texto.
+- **Detalle** (`/tarjetas/:id/detalle/:resumenId`, `pages/DetalleTarjeta.jsx`): filas del resumen (`PAGO_UNICO`, `CUOTA` n de N, `PAGO`), totales y flechas para recorrer los resúmenes de la tarjeta. Se llega desde el dashboard y desde la lista de resúmenes. Editar una cuota abre el formulario con el **egreso completo** (`obtenerEgreso`), no con el monto de la cuota; borrar una cuota borra la compra con todas sus cuotas (el diálogo lo advierte). Los pagos se pueden registrar a mano, editar y borrar.
+- `esPositivo` (`utils/dinero.js`) decide el signo de un importe mirando el texto, sin pasar por `Number`.
+- Pendiente del sprint: 14.3 (exportar el detalle a PDF).
+
 ## Comandos (desde `backend/`)
 
 ```bash

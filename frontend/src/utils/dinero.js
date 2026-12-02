@@ -17,6 +17,9 @@ export function formatearPesos(importe) {
   return numero.startsWith('-') ? `-$ ${numero.slice(1)}` : `$ ${numero}`;
 }
 
+// ¿El importe de la API ('12.50') es mayor que cero? Se decide mirando el texto, sin pasar por Number.
+export const esPositivo = (importe) => /^\d+(\.\d+)?$/.test(String(importe ?? '').trim()) && /[1-9]/.test(String(importe));
+
 // Lo que escribe la persona en un campo de monto → texto para la API ('1234.5'), o null si no es válido.
 // Acepta coma o punto decimal, hasta 2 decimales y signo menos (devoluciones). No acepta separador de miles.
 export function parsearMonto(texto) {

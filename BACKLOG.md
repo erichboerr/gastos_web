@@ -101,8 +101,8 @@
 
 ### Sprint 14 — Dashboard y detalle
 
-- [ ] **14.1 Dashboard.** Cards por tarjeta, sección de contado, encabezado, botón Pagar y alerta de compras sin resumen.
-- [ ] **14.2 Detalle de tarjeta y pagos.** Tabla del mes, alta de pago manual.
+- [x] **14.1 Dashboard.** Cards por tarjeta, sección de contado, encabezado, botón Pagar y alerta de compras sin resumen.
+- [x] **14.2 Detalle de tarjeta y pagos.** Tabla del mes, alta de pago manual.
 - [ ] **14.3 Exportar detalle a PDF.** Misma información que el PDF de Java (título, mes, resumen y tabla).
 
 ### Sprint 15 — Ingresos y estadística

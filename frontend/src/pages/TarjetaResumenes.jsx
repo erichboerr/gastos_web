@@ -1,7 +1,7 @@
 // Resúmenes de una tarjeta: alta, edición y borrado. Cada resumen es un período de consumo:
 // empieza el día siguiente al cierre del anterior y termina en su fecha de cierre (lo calcula el backend).
 // Las cuotas se asignan al resumen por MES, así que al crear o corregir uno se reasignan solas.
-import { ArrowLeft, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import * as api from '../api/tarjetas.js';
@@ -108,6 +108,13 @@ export default function TarjetaResumenes() {
               </p>
             </div>
             <div className="flex gap-2">
+              <Link
+                to={`/tarjetas/${id}/detalle/${r.id}`}
+                aria-label={`Detalle del resumen de ${nombreDeMes(r.mes)}`}
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-linea bg-superficie px-3.5 text-sm font-semibold hover:bg-papel"
+              >
+                <FileText className="size-4" aria-hidden="true" />Detalle
+              </Link>
               <Boton variante="secundario" chico onClick={() => setEditando(r)} aria-label={`Editar resumen de ${nombreDeMes(r.mes)}`}>
                 <Pencil className="size-4" aria-hidden="true" />Editar
               </Boton>

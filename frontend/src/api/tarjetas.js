@@ -15,3 +15,8 @@ export const crearResumen = async (datos) => (await cliente.post('/resumenes', d
 export const modificarResumen = async (id, cambios) => (await cliente.patch(`/resumenes/${id}`, cambios)).data.resumen;
 export const eliminarResumen = async (id) => { await cliente.delete(`/resumenes/${id}`); };
 export const obtenerTarjeta = async (id) => (await cliente.get(`/tarjetas/${id}`)).data.tarjeta;
+
+// Detalle de un resumen: { tarjeta, resumen, filas, totales }. Cada fila trae `tipo`:
+// PAGO_UNICO, CUOTA (nroCuota de totalCuotas) o PAGO.
+export const detalleDeResumen = async (tarjetaId, resumenId) =>
+  (await cliente.get(`/tarjetas/${tarjetaId}/detalle`, { params: { resumenId } })).data;
