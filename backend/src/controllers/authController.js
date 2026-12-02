@@ -15,10 +15,12 @@ const opcionesCookie = () => ({
   path: RUTA_COOKIE,
 });
 
+// Cookie DE SESIÓN: sin `maxAge` ni `expires`, el navegador la borra al cerrarse, así que al volver a abrirlo
+// hay que iniciar sesión de nuevo. Mientras el navegador siga abierto, recargar la página o abrir otra
+// pestaña recupera la sesión sola. El límite de vida del token (REFRESH_DIAS) lo controla el servidor:
+// se guarda en la base (tokenService) y se verifica en cada renovación.
 function ponerCookie(res, refreshToken) {
-  res.cookie(COOKIE, refreshToken, {
-    ...opcionesCookie(), maxAge: config.auth.refreshDias * 24 * 60 * 60 * 1000,
-  });
+  res.cookie(COOKIE, refreshToken, opcionesCookie());
 }
 
 // Lee la cookie sin depender de cookie-parser (es una sola)

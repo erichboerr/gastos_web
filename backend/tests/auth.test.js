@@ -52,6 +52,8 @@ describe('POST /api/auth/login', () => {
     assert.match(attrs, /httponly/);
     assert.match(attrs, /samesite=strict/);
     assert.match(attrs, /path=\/api\/auth/);
+    // Cookie de sesión: sin vencimiento propio, el navegador la borra al cerrarse
+    assert.doesNotMatch(attrs, /max-age|expires/);
   });
 
   test('en la base se guarda el hash del refresh token, no el token', async () => {
@@ -124,6 +126,8 @@ describe('POST /api/auth/refresh y /logout', () => {
     assert.ok(res.cuerpo.accessToken);
     const c2 = cookieDe(res);
     assert.notEqual(c2.valor, c1.valor);
+    // La cookie renovada también es de sesión (si no, la renovación volvería a hacerla persistente)
+    assert.doesNotMatch(c2.atributos.join(';').toLowerCase(), /max-age|expires/);
 
     const filas = await RefreshToken.findAll({ order: [['expiresAt', 'ASC']] });
     assert.equal(filas.length, 2);
