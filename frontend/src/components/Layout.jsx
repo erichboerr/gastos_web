@@ -42,9 +42,9 @@ export function Layout() {
   };
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
+    <div className="marco-app min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
       {/* Columna lateral (pantallas grandes) */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-linea bg-superficie p-4 md:flex">
+      <aside className="no-imprimir sticky top-0 hidden h-dvh flex-col border-r border-linea bg-superficie p-4 md:flex">
         <p className="px-3 pb-5 pt-2 font-display text-2xl font-semibold tracking-tight">gastos</p>
         <nav aria-label="Principal" className="flex flex-1 flex-col gap-1">
           {[...PRINCIPALES, ...secundarias].map(({ a, texto, Icono, fin }) => (
@@ -71,7 +71,7 @@ export function Layout() {
       {/* Barra inferior (celular) */}
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-10 flex border-t border-linea bg-superficie pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="no-imprimir fixed inset-x-0 bottom-0 z-10 flex border-t border-linea bg-superficie pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {PRINCIPALES.map(({ a, texto, corto, Icono, fin }) => (
           <NavLink key={a} to={a} end={fin} className={claseBarra}>

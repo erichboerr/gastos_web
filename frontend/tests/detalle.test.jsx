@@ -57,7 +57,8 @@ describe('detalle de tarjeta', () => {
     montar();
     expect(await screen.findByRole('heading', { name: 'Detalle de VISA' })).toBeInTheDocument();
     expect(api.detalleDeResumen).toHaveBeenCalledWith('5', '11');
-    expect(screen.getByText(/Consumos del 26\/10\/2026 al 25\/11\/2026 · vence el 05\/12\/2026/)).toBeInTheDocument();
+    // El período aparece en pantalla y en el encabezado que solo sale impreso
+    expect(screen.getAllByText(/Consumos del 26\/10\/2026 al 25\/11\/2026 · vence el 05\/12\/2026/)).toHaveLength(2);
 
     const totales = screen.getByLabelText('Totales del resumen');
     expect(totales).toHaveTextContent('$ 21.000,00');
@@ -69,6 +70,28 @@ describe('detalle de tarjeta', () => {
     expect(screen.getByText('Devolución')).toBeInTheDocument();
     expect(screen.getByText('-$ 1.000,00')).toBeInTheDocument();
     expect(screen.getByText(/ventilador/)).toBeInTheDocument();
+  });
+
+  test('«Imprimir / PDF» abre la impresión del navegador', async () => {
+    const imprimir = vi.spyOn(window, 'print').mockImplementation(() => {});
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: /Imprimir \/ PDF/ }));
+    expect(imprimir).toHaveBeenCalledTimes(1);
+    imprimir.mockRestore();
+  });
+
+  test('el encabezado impreso lleva tarjeta, mes y período; los controles se excluyen del papel', async () => {
+    montar();
+    const titulo = await screen.findByRole('heading', { name: 'Resumen de VISA (Galicia)' });
+    const documento = titulo.closest('header');
+    expect(documento).toHaveClass('solo-imprimir');
+    expect(documento).toHaveTextContent('noviembre de 2026');
+    expect(documento).toHaveTextContent('vence el 05/12/2026');
+    // Navegación entre resúmenes y botones de cada fila no salen en papel
+    expect(screen.getByRole('button', { name: 'Resumen anterior' }).closest('.no-imprimir')).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Editar Pago del 01/12/2026' }).closest('.no-imprimir')).not.toBeNull();
+    expect(screen.getByRole('button', { name: /Registrar pago/ }).closest('.no-imprimir')).not.toBeNull();
   });
 
   test('las flechas recorren los resúmenes de la tarjeta', async () => {

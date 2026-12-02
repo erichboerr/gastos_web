@@ -5,8 +5,10 @@
 //   · Cada fila de crédito se puede editar o borrar. Editar abre el formulario con el egreso COMPLETO
 //     (total y cuotas), no con el monto de la cuota; borrar elimina la compra con todas sus cuotas.
 //   · Los pagos se pueden registrar a mano, editar y borrar.
+//   · «Imprimir / PDF» (14.3) usa window.print(): el navegador genera el PDF («Guardar como PDF»). Lo que no va en
+//     papel (navegación, botones) lleva `no-imprimir`; el título del documento va en `solo-imprimir`.
 // Los importes llegan como texto con 2 decimales: se muestran con formatearPesos, nunca con Number.
-import { ArrowLeft, ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Pencil, Plus, Printer, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { obtenerEgreso, eliminarEgreso } from '../api/egresos.js';
@@ -18,7 +20,7 @@ import FormularioPago from '../components/FormularioPago.jsx';
 import { Aviso, Boton, Encabezado, Marca } from '../components/ui.jsx';
 import { esPositivo, formatearPesos } from '../utils/dinero.js';
 import { mensajeDeError } from '../utils/errores.js';
-import { formatearFecha, nombreDeMes } from '../utils/fechas.js';
+import { formatearFecha, hoy, nombreDeMes } from '../utils/fechas.js';
 
 // Etiqueta del tipo de fila: "Pago único", "Cuota 3 de 12" o "Pago"
 function EtiquetaTipo({ fila }) {
@@ -89,21 +91,40 @@ export default function DetalleTarjeta() {
 
   return (
     <>
-      <Link to={`/tarjetas/${id}`} className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primario">
+      <Link to={`/tarjetas/${id}`} className="no-imprimir mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primario">
         <ArrowLeft className="size-4" aria-hidden="true" />Resúmenes de la tarjeta
       </Link>
-      <Encabezado titulo={detalle ? `Detalle de ${detalle.tarjeta.nombre}` : 'Detalle de tarjeta'}>
-        {resumen && (
-          <Boton chico onClick={() => setPago(null)}><Plus className="size-4" aria-hidden="true" />Registrar pago</Boton>
-        )}
-      </Encabezado>
+      <div className="no-imprimir">
+        <Encabezado titulo={detalle ? `Detalle de ${detalle.tarjeta.nombre}` : 'Detalle de tarjeta'}>
+          {resumen && (
+            <>
+              <Boton chico variante="secundario" onClick={() => window.print()}>
+                <Printer className="size-4" aria-hidden="true" />Imprimir / PDF
+              </Boton>
+              <Boton chico onClick={() => setPago(null)}><Plus className="size-4" aria-hidden="true" />Registrar pago</Boton>
+            </>
+          )}
+        </Encabezado>
+      </div>
 
       {error && <div className="mb-4"><Aviso>{error}</Aviso></div>}
       {!detalle && !error && <p role="status" className="text-tinta-suave">Cargando detalle…</p>}
 
       {resumen && (
         <>
-          <div className="mb-4 flex items-center justify-between gap-2">
+          {/* Título del documento: solo sale en papel / PDF (en pantalla ya está el encabezado y la navegación) */}
+          <header className="solo-imprimir mb-4 border-b-2 border-double border-linea pb-3">
+            <p className="text-sm text-tinta-suave">gastos · Impreso el {formatearFecha(hoy())}</p>
+            <h1 className="font-display text-2xl font-semibold">
+              Resumen de {detalle.tarjeta.nombre}{detalle.tarjeta.marca ? ` (${detalle.tarjeta.marca})` : ''}
+            </h1>
+            <p className="text-lg first-letter:uppercase">{nombreDeMes(resumen.mes)}</p>
+            <p className="text-sm">
+              Consumos del {formatearFecha(resumen.fechaDesde)} al {formatearFecha(resumen.fechaCierre)} · vence el {formatearFecha(resumen.fechaVencimiento)}
+            </p>
+          </header>
+
+          <div className="no-imprimir mb-4 flex items-center justify-between gap-2">
             <Boton variante="secundario" chico aria-label="Resumen anterior" disabled={!masViejo} onClick={() => irA(masViejo)}>
               <ChevronLeft className="size-4" aria-hidden="true" />
             </Boton>
@@ -151,6 +172,7 @@ export default function DetalleTarjeta() {
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`cifras mr-1 text-lg font-semibold ${f.tipo === 'PAGO' ? 'text-ok' : ''}`}>{formatearPesos(f.monto)}</span>
+                    <div className="no-imprimir flex gap-2">
                     <Boton
                       variante="secundario"
                       chico
@@ -167,6 +189,7 @@ export default function DetalleTarjeta() {
                     >
                       <Trash2 className="size-4" aria-hidden="true" />
                     </Boton>
+                    </div>
                   </div>
                 </li>
               );

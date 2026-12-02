@@ -81,6 +81,55 @@ body {
   outline-offset: 2px;
 }
 
+/* Impresión / «Guardar como PDF» (detalle de tarjeta, sprint 14.3).
+   El navegador genera el PDF: acá solo se deja la página limpia, en claro y sin controles. */
+.solo-imprimir {
+  display: none;
+}
+
+@media print {
+  /* Siempre en claro y sobre blanco, aunque el equipo esté en modo oscuro */
+  :root {
+    --papel: #fff;
+    --superficie: #fff;
+    --tinta: #000;
+    --tinta-suave: #333;
+    --linea: #999;
+    --primario: #000;
+    --primario-fuerte: #000;
+    --alerta: #000;
+    --ok: #000;
+  }
+
+  /* Oculta navegación, botones y todo lo que no sea contenido */
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .solo-imprimir {
+    display: block;
+  }
+
+  /* El marco de la app es una grilla con columna lateral: en papel va a una sola columna */
+  .marco-app {
+    display: block !important;
+  }
+
+  .marco-app > main {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Una fila no se parte entre dos hojas */
+  li {
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 15mm;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
