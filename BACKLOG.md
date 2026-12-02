@@ -107,8 +107,8 @@
 
 ### Sprint 15 — Ingresos y estadística
 
-- [ ] **15.1 Ingresos.**
-- [ ] **15.2 Resumen anual y Por categoría**, con gráficos simples.
+- [x] **15.1 Ingresos.**
+- [x] **15.2 Resumen anual y Por categoría**, con gráficos simples.
 
 ---
 

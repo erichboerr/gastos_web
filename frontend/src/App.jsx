@@ -10,11 +10,12 @@ import Catalogo from './pages/Catalogo.jsx';
 import Contado from './pages/Contado.jsx';
 import DetalleTarjeta from './pages/DetalleTarjeta.jsx';
 import CambiarPassword from './pages/CambiarPassword.jsx';
+import Estadisticas from './pages/Estadisticas.jsx';
+import Ingresos from './pages/Ingresos.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Login from './pages/Login.jsx';
 import Mas from './pages/Mas.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
-import Pendiente from './pages/Pendiente.jsx';
 import TarjetaResumenes from './pages/TarjetaResumenes.jsx';
 import Tarjetas from './pages/Tarjetas.jsx';
 import Usuarios from './pages/Usuarios.jsx';
@@ -32,8 +33,8 @@ export default function App() {
           <Route path="/tarjetas" element={<Tarjetas />} />
           <Route path="/tarjetas/:id" element={<TarjetaResumenes />} />
           <Route path="/tarjetas/:id/detalle/:resumenId" element={<DetalleTarjeta />} />
-          <Route path="/ingresos" element={<Pendiente titulo="Ingresos" sprint={15} texto="Sueldos y otros ingresos, mes a mes." />} />
-          <Route path="/estadisticas" element={<Pendiente titulo="Estadísticas" sprint={15} texto="Resumen anual y gasto por categoría." />} />
+          <Route path="/ingresos" element={<Ingresos />} />
+          <Route path="/estadisticas" element={<Estadisticas />} />
           <Route path="/mas" element={<Mas />} />
         </Route>
       </Route>

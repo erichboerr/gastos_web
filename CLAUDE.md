@@ -168,6 +168,15 @@ gastos_web/
 - `esPositivo` (`utils/dinero.js`) decide el signo de un importe mirando el texto, sin pasar por `Number`.
 - **Exportar a PDF (14.3):** botón «Imprimir / PDF» en el detalle, con `window.print()`; el PDF lo genera el navegador («Guardar como PDF») y no hay dependencias. Los estilos de impresión están en `index.css` (`@media print`): fuerzan colores claros, pasan el marco a una columna y ocultan lo marcado con `no-imprimir`; lo marcado con `solo-imprimir` (título con tarjeta, mes y período) solo se ve en papel. Todo botón o navegación nueva de una pantalla imprimible debe llevar `no-imprimir`.
 
+## Ingresos y estadísticas (sprint 15)
+
+- **Ingresos** (`/ingresos`, `pages/Ingresos.jsx`, `api/ingresos.js`): lista por mes calendario con el total del mes; alta, edición y borrado. En un mes distinto del actual, el alta propone el día 1 de ese mes (para que el ingreso quede en la lista que se está viendo). **`components/FormularioIngreso.jsx`:** el tipo es texto libre con los ya usados como botones de sugerencia (los 6 más frecuentes, `GET /ingresos/tipos`); si las sugerencias no llegan, el formulario funciona igual. El backend normaliza el tipo a mayúsculas.
+- **Estadísticas** (`/estadisticas`, `pages/Estadisticas.jsx`, `api/estadisticas.js`): dos pestañas (Resumen anual y Por categoría) con selector de año y filtro de tarjeta (incluye las de baja). Cada pestaña pide solo lo suyo y **la respuesta guarda a qué pestaña pertenece**: así, al cambiar de pestaña no se dibuja la nueva con datos de la vieja.
+  - *Resumen anual:* totales, gráfico por mes, tabla de 12 meses con fila de total, y totales por tarjeta (solo con «Todas»). Con una tarjeta elegida no hay contado (el backend lo devuelve `null`).
+  - *Por categoría:* una fila por categoría con total, porcentaje, reparto crédito/contado y un gráfico «Mes a mes» desplegable; aviso de cuotas sin resumen (no suman a ningún mes).
+- **`components/GraficoBarras.jsx`:** gráfico de barras propio, sin librería de gráficos. Recibe `series` y `filas` con importes en texto: los pasa a número **solo para la altura de las barras**; lo que se muestra sale de `formatearPesos`. Cada columna es un `role="img"` con su descripción completa y hay leyenda con nombres (el color no es la única pista). Los negativos no dibujan barra.
+- Se eliminó `pages/Pendiente.jsx` (pantalla provisoria): ya no queda ninguna sección sin construir.
+
 ## Comandos (desde `backend/`)
 
 ```bash
