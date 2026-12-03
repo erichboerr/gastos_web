@@ -4,6 +4,7 @@ import bcrypt from 'bcrypt';
 import { config } from '../config/env.js';
 import { sequelize } from '../db/sequelize.js';
 import { Usuario } from '../models/index.js';
+import { auditar } from '../utils/auditoria.js';
 import { datosInvalidos, noAutenticado } from '../utils/errores.js';
 import {
   firmarAccessToken, emitirRefreshToken, buscarPorPlano, revocarTodos,
@@ -33,19 +34,29 @@ async function abrirSesion(usuario, transaction) {
   };
 }
 
-export async function login(username, password) {
+// `contexto` ({ ip }) es solo para la auditoría
+export async function login(username, password, contexto = {}) {
   const usuario = await Usuario.scope('conPassword').findOne({ where: { username } });
   const coincide = await bcrypt.compare(password, usuario?.passwordHash ?? HASH_RELLENO);
 
   // Mismo error para usuario inexistente, inactivo o contraseña mala: no se revela cuál fue
+  // (al cliente; en el log de auditoría sí queda el motivo). Si el usuario no existe NO se registra lo que se
+  // escribió: a veces la gente pega la contraseña en el campo de usuario y no debe quedar en ningún archivo.
   if (!usuario || !usuario.activo || !coincide) {
+    auditar('LOGIN_FALLIDO', {
+      ip: contexto.ip,
+      username: usuario?.username ?? 'desconocido',
+      motivo: !usuario ? 'usuario_inexistente' : !usuario.activo ? 'usuario_inactivo' : 'clave_incorrecta',
+    });
     throw noAutenticado('Usuario o contraseña incorrectos', 'CREDENCIALES_INVALIDAS');
   }
   const { refreshRow, ...sesion } = await abrirSesion(usuario);
+  auditar('LOGIN_OK', { ip: contexto.ip, usuarioId: usuario.id, username: usuario.username });
   return sesion;
 }
 
-export async function refrescar(tokenPlano) {
+// `contexto` ({ ip }) es solo para la auditoría
+export async function refrescar(tokenPlano, contexto = {}) {
   const invalido = () => noAutenticado('Sesión no válida', 'REFRESH_INVALIDO');
   if (!tokenPlano) throw invalido();
 
@@ -59,7 +70,7 @@ export async function refrescar(tokenPlano) {
     // Reutilización de un token ya rotado: puede ser un robo. Se cierran todas las sesiones del usuario
     if (fila.revokedAt) {
       await revocarTodos(fila.usuarioId, t);
-      return { error: invalido() };
+      return { error: invalido(), reutilizadoPor: fila.usuarioId };
     }
     if (fila.expiresAt <= new Date()) return { error: invalido() };
 
@@ -73,6 +84,10 @@ export async function refrescar(tokenPlano) {
     return { sesion: publica };
   });
 
+  // Se audita fuera de la transacción: es lo único que tiene que quedar registrado aunque se rechace la renovación
+  if (resultado.reutilizadoPor) {
+    auditar('SESIONES_CERRADAS_POR_REUTILIZACION', { ip: contexto.ip, usuarioId: resultado.reutilizadoPor });
+  }
   if (resultado.error) throw resultado.error;
   return resultado.sesion;
 }
@@ -84,7 +99,8 @@ export async function logout(tokenPlano) {
   if (fila && !fila.revokedAt) await fila.update({ revokedAt: new Date() });
 }
 
-export async function cambiarPassword(usuarioId, passwordActual, passwordNueva) {
+// `contexto` ({ ip }) es solo para la auditoría
+export async function cambiarPassword(usuarioId, passwordActual, passwordNueva, contexto = {}) {
   const usuario = await Usuario.scope('conPassword').findByPk(usuarioId);
   if (!(await bcrypt.compare(passwordActual, usuario.passwordHash))) {
     // 400 y no 401: un 401 haría que el frontend intente renovar la sesión en vez de mostrar el error
@@ -98,10 +114,12 @@ export async function cambiarPassword(usuarioId, passwordActual, passwordNueva) 
 
   // Todo junto: nueva contraseña, fin de la obligación de cambiarla, cierre de las demás sesiones
   // (por si alguien más la conocía) y una sesión nueva para que el usuario siga adentro
-  return sequelize.transaction(async (t) => {
+  const sesion = await sequelize.transaction(async (t) => {
     await usuario.update({ passwordHash: hash, debeCambiarPassword: false }, { transaction: t });
     await revocarTodos(usuario.id, t);
-    const { refreshRow, ...sesion } = await abrirSesion(usuario, t);
-    return sesion;
+    const { refreshRow, ...nueva } = await abrirSesion(usuario, t);
+    return nueva;
   });
+  auditar('PASSWORD_CAMBIADA', { ip: contexto.ip, usuarioId: usuario.id, username: usuario.username });
+  return sesion;
 }

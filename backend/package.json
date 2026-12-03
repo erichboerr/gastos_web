@@ -14,7 +14,8 @@
     "migrar:revertir": "node src/db/migrar.js down",
     "migrar:reset": "node src/db/migrar.js reset",
     "seed:admin": "node src/scripts/seedAdmin.js",
-    "test": "node --import ./tests/setup.js --test --test-concurrency=1 \"tests/**/*.test.js\""
+    "test": "node --import ./tests/setup.js --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "lint": "eslint ."
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -39,5 +40,10 @@
   "allowScripts": {
     "bcrypt@6.0.0": true,
     "unrs-resolver@1.12.2": true
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
   }
 }

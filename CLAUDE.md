@@ -192,6 +192,13 @@ gastos_web/
 - **Frontend:** `/respaldos` (`pages/Respaldos.jsx`, solo ADMIN, en la columna lateral y en «Más»). «Hacer backup ahora» avisa con un toast; «Restaurar» pide confirmación y explica el reemplazo. Toast reutilizable: `ToastProvider` (en `main.jsx`) y `useToast().mostrar(texto, 'ok' | 'error')`, con `role="status"` y autodescarte a los 4 s.
 - **Tests:** `respaldosArchivos.test.js` (sin base, ejecutor falso) y `respaldos.test.js` (con `pg_dump`/`pg_restore` reales: requieren las herramientas cliente de PostgreSQL).
 
+## Endurecimiento (sprint 17)
+
+- **Linter:** ESLint 9 en `backend/` y `frontend/` (`npm run lint`, debe quedar sin errores antes de cada commit). Se fijó en la versión 9 porque `eslint-plugin-react` todavía no soporta la 10. Sin Prettier a propósito (reformatearía todo el código). En el frontend está desactivada **solo** la regla `react-hooks/set-state-in-effect` (marca el patrón «cargar datos al abrir la pantalla»); las demás reglas de hooks siguen activas. Se permite no usar variables con `_` y omitir campos al desestructurar.
+- **Auditoría** (`utils/auditoria.js`, `auditar(evento, datos)`): una línea `AUDITORIA EVENTO clave=valor` en el log por login correcto/fallido/bloqueado, cierre de sesiones por reutilización de token, cambio de contraseña, alta/baja/reactivación/blanqueo de usuarios, backup manual y restauración. Solo se aceptan los campos de `CAMPOS_PERMITIDOS` (nunca contraseñas, tokens ni hashes) y los valores se limpian (sin saltos de línea). En un login fallido de un usuario inexistente **no** se registra lo escrito (`username=desconocido`), por si alguien pegó su contraseña en ese campo. Los eventos de usuarios y respaldos se registran en el **controlador**, después de que el servicio tuvo éxito. Un evento nuevo se agrega primero a `EVENTOS`. Los tests reemplazan `destino.escribir` para leer lo registrado.
+- **Avisos de configuración** (`config/advertencias.js`, función pura que usa `server.js` al arrancar): en producción advierte `COOKIE_SECURE=false`, `TRUST_PROXY=false`, `BCRYPT_RONDAS` < 10, usuario de base `postgres` y `BACKUP_AUTOMATICO=false`. **Solo advierte, no frena el arranque**: sin HTTPS, `COOKIE_SECURE=true` haría que el navegador descarte la cookie de sesión.
+- **Pendiente para el servidor (sprint 18):** HTTPS (certificado local), Nginx con límites y cabeceras de seguridad (helmet solo cubre la API), usuario de PostgreSQL con permisos mínimos (necesita ser dueño de la base para que `pg_restore --clean` funcione), copia de los backups a otro equipo y PM2 con log rotado (la auditoría sale por la consola).
+
 ## Comandos (desde `backend/`)
 
 ```bash
@@ -200,6 +207,7 @@ npm run migrar            # aplica migraciones pendientes
 npm run migrar:revertir   # revierte la última
 npm run seed:admin        # crea el primer ADMIN (idempotente)
 npm test                  # tests contra gastos_web_test
+npm run lint              # ESLint (también existe en frontend/)
 ```
 
 ## Documentación en Markdown

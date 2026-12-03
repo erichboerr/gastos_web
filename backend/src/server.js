@@ -1,9 +1,13 @@
 // Punto de entrada: verifica la base, abre el puerto y cierra limpio al recibir una señal.
+import { advertenciasDeConfiguracion } from './config/advertencias.js';
 import { config } from './config/env.js';
 import { logger } from './config/logger.js';
 import { sequelize } from './db/sequelize.js';
 import { crearApp } from './app.js';
 import { detenerProgramador, iniciarProgramador } from './services/programadorRespaldos.js';
+
+// En producción, avisa de configuraciones inseguras o descuidadas (solo advierte: no frena el arranque)
+for (const aviso of advertenciasDeConfiguracion(config)) logger.warn(`CONFIGURACIÓN: ${aviso}`);
 
 try {
   await sequelize.authenticate();

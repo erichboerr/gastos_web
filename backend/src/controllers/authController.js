@@ -38,11 +38,11 @@ function responderSesion(res, { usuario, accessToken, refreshToken }) {
 
 export async function login(req, res) {
   const { username, password } = req.body;
-  responderSesion(res, await authService.login(username, password));
+  responderSesion(res, await authService.login(username, password, { ip: req.ip }));
 }
 
 export async function refrescar(req, res) {
-  responderSesion(res, await authService.refrescar(leerCookie(req)));
+  responderSesion(res, await authService.refrescar(leerCookie(req), { ip: req.ip }));
 }
 
 export async function logout(req, res) {
@@ -53,7 +53,7 @@ export async function logout(req, res) {
 
 export async function cambiarPassword(req, res) {
   const { passwordActual, passwordNueva } = req.body;
-  responderSesion(res, await authService.cambiarPassword(req.usuario.id, passwordActual, passwordNueva));
+  responderSesion(res, await authService.cambiarPassword(req.usuario.id, passwordActual, passwordNueva, { ip: req.ip }));
 }
 
 // Datos del usuario de la sesión (el frontend lo usa al cargar la app)

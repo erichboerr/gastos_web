@@ -11,6 +11,7 @@ import * as ctrl from '../controllers/authController.js';
 import { autenticar } from '../middlewares/autenticar.js';
 import { validar } from '../middlewares/validar.js';
 import { cambiarPasswordSchema, loginSchema } from '../validators/authValidator.js';
+import { auditar } from '../utils/auditoria.js';
 import { demasiadosIntentos } from '../utils/errores.js';
 
 // Express 5 envía solo al errorHandler los errores de los controladores async: no hace falta try/catch
@@ -26,8 +27,10 @@ export function crearAuthRouter({ loginMaxFallos = config.auth.loginMaxFallos } 
     skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
-    handler: (req, res, next) =>
-      next(demasiadosIntentos('Demasiados intentos fallidos. Probá de nuevo en unos minutos.')),
+    handler: (req, res, next) => {
+      auditar('LOGIN_BLOQUEADO', { ip: req.ip }); // quedó registrado desde qué IP se superó el límite
+      next(demasiadosIntentos('Demasiados intentos fallidos. Probá de nuevo en unos minutos.'));
+    },
   });
 
   router.post('/login', limitarLogin, validar(loginSchema), ctrl.login);

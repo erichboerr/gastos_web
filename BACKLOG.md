@@ -120,17 +120,25 @@
 - [x] **16.2 Pantalla «Respaldos» (solo ADMIN).** Botón «Hacer backup» que lo ejecuta y avisa con un toast; lista de los archivos de la carpeta para elegir cuál restaurar, con confirmación. Componente de toast reutilizable.
 - [x] **16.3 Pruebas y documentación.** Tests de rotación, pisado del mismo día, nombres inválidos, permisos y restauración real; `CLAUDE.md`, `.env.example` y `.gitignore`.
 
-### Sprint 17 — Servidor del hogar
+### Sprint 17 — Endurecimiento previo al despliegue
 
-- [ ] **17.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
-- [ ] **17.2 Despliegue.** Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`) solo si se quiere instalar como PWA.
-- [ ] **17.3 Copia de los backups a otro equipo.** El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups a otro equipo, porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
+Surge de la auditoría de seguridad e higiene. Todo se prueba en localhost, para llegar al servidor con el código listo. Lo que solo se puede verificar en el servidor (HTTPS, Nginx, firewall, usuario de base) queda en el sprint 18.
 
-### Sprint 18 — Cierre del proyecto
+- [x] **17.1 Linter (ESLint).** En backend y frontend, con las reglas recomendadas; se corrige lo que marque y `npm run lint` queda documentado. Sin Prettier por ahora (reformatearía todo el código y ensuciaría el historial).
+- [x] **17.2 Auditoría de eventos.** Registrar en el log: login correcto y fallido, cierre de sesiones por reutilización de token, cambio de contraseña, alta/desactivación/reactivación/blanqueo de usuarios y restauración de backups. Nunca contraseñas, tokens ni hashes.
+- [x] **17.3 Aviso de configuración insegura.** Al arrancar en producción, advertir en el log si `COOKIE_SECURE` o `TRUST_PROXY` están en `false`. Solo advierte (no frena el arranque): sin HTTPS, `COOKIE_SECURE=true` rompería el login.
 
-- [ ] **18.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
-- [ ] **18.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
-- [ ] **18.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
+### Sprint 18 — Servidor del hogar
+
+- [ ] **18.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
+- [ ] **18.2 Despliegue.** Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`) solo si se quiere instalar como PWA.
+- [ ] **18.3 Copia de los backups a otro equipo.** El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups a otro equipo, porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
+
+### Sprint 19 — Cierre del proyecto
+
+- [ ] **19.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
+- [ ] **19.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
+- [ ] **19.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
 
 ---
 
