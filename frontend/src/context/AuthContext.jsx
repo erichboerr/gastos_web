@@ -53,5 +53,5 @@ export function AuthProvider({ children }) {
     () => ({ usuario, cargando, errorRed, iniciarSesion, cerrarSesion, cambiarPassword }),
     [usuario, cargando, errorRed, iniciarSesion, cerrarSesion, cambiarPassword],
   );
-  return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;
+  return <AuthContext value={valor}>{children}</AuthContext>;
 }

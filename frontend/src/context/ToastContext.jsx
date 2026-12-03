@@ -35,7 +35,7 @@ export function ToastProvider({ children }) {
   const valor = useMemo(() => ({ mostrar }), [mostrar]);
 
   return (
-    <ToastContext.Provider value={valor}>
+    <ToastContext value={valor}>
       {children}
       {/* Región "viva": el lector de pantalla anuncia cada aviso al aparecer. Arriba en el celular para no
           chocar con la barra inferior; no se imprime. */}
@@ -57,6 +57,6 @@ export function ToastProvider({ children }) {
           </p>
         ))}
       </div>
-    </ToastContext.Provider>
+    </ToastContext>
   );
 }

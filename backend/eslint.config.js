@@ -1,4 +1,4 @@
-// Configuración de ESLint del backend (formato "flat config" de ESLint 9).
+// Configuración de ESLint del backend (formato "flat config", ESLint 10).
 // Reglas recomendadas de ESLint + entorno Node. No hay formateador: solo se buscan errores reales
 // (variables sin usar, referencias inexistentes, código inalcanzable...).
 import js from '@eslint/js';
