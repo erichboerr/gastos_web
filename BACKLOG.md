@@ -120,7 +120,7 @@
 - [x] **16.2 Pantalla «Respaldos» (solo ADMIN).** Botón «Hacer backup» que lo ejecuta y avisa con un toast; lista de los archivos de la carpeta para elegir cuál restaurar, con confirmación. Componente de toast reutilizable.
 - [x] **16.3 Pruebas y documentación.** Tests de rotación, pisado del mismo día, nombres inválidos, permisos y restauración real; `CLAUDE.md`, `.env.example` y `.gitignore`.
 
-### Sprint 17 — Endurecimiento previo al despliegue
+### Sprint 17 — Endurecimiento previo al despliegue (aprobado el 03/12/2026)
 
 Surge de la auditoría de seguridad e higiene. Todo se prueba en localhost, para llegar al servidor con el código listo. Lo que solo se puede verificar en el servidor (HTTPS, Nginx, firewall, usuario de base) queda en el sprint 18.
 

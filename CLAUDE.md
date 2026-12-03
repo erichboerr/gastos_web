@@ -45,6 +45,7 @@ gastos_web/
 │   │   ├── scripts/    semilla del ADMIN
 │   │   └── utils/
 │   └── tests/
+├── deploy/             guías y archivos para el servidor del hogar (sprint 18)
 └── frontend/
 ```
 
@@ -198,6 +199,12 @@ gastos_web/
 - **Auditoría** (`utils/auditoria.js`, `auditar(evento, datos)`): una línea `AUDITORIA EVENTO clave=valor` en el log por login correcto/fallido/bloqueado, cierre de sesiones por reutilización de token, cambio de contraseña, alta/baja/reactivación/blanqueo de usuarios, backup manual y restauración. Solo se aceptan los campos de `CAMPOS_PERMITIDOS` (nunca contraseñas, tokens ni hashes) y los valores se limpian (sin saltos de línea). En un login fallido de un usuario inexistente **no** se registra lo escrito (`username=desconocido`), por si alguien pegó su contraseña en ese campo. Los eventos de usuarios y respaldos se registran en el **controlador**, después de que el servicio tuvo éxito. Un evento nuevo se agrega primero a `EVENTOS`. Los tests reemplazan `destino.escribir` para leer lo registrado.
 - **Avisos de configuración** (`config/advertencias.js`, función pura que usa `server.js` al arrancar): en producción advierte `COOKIE_SECURE=false`, `TRUST_PROXY=false`, `BCRYPT_RONDAS` < 10, usuario de base `postgres` y `BACKUP_AUTOMATICO=false`. **Solo advierte, no frena el arranque**: sin HTTPS, `COOKIE_SECURE=true` haría que el navegador descarte la cookie de sesión.
 - **Pendiente para el servidor (sprint 18):** HTTPS (certificado local), Nginx con límites y cabeceras de seguridad (helmet solo cubre la API), usuario de PostgreSQL con permisos mínimos (necesita ser dueño de la base para que `pg_restore --clean` funcione), copia de los backups a otro equipo y PM2 con log rotado (la auditoría sale por la consola).
+
+## Servidor del hogar (sprint 18)
+
+- **Equipo:** mini PC Asus PB60 (i3, 4 GB de RAM, SSD de 256 GB) con Ubuntu Server 26.04.1, IP fija `192.168.1.50`, acceso como `gastos.local` (mDNS con `avahi`). Sin salida a internet salvo una ventana mensual de actualización.
+- **Guía de instalación:** `deploy/GUIA_SERVIDOR.md` (parte 1, tarea 18.1: instalación, SSH con clave, `ufw`, `chrony`, PostgreSQL en `localhost`). Los archivos de despliegue (Nginx, PM2, `.env` de producción) van en `deploy/`.
+- Se quiere **HTTPS con certificado local** (`mkcert`); con él `COOKIE_SECURE=true`.
 
 ## Comandos (desde `backend/`)
 
