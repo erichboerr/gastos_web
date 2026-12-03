@@ -153,8 +153,20 @@ describe('comercios', () => {
     assert.equal(res.cuerpo.codigo, 'COMERCIO_DE_BAJA');
   });
 
-  test('exige una categoría existente: sin ella, inexistente o con tipo inválido → 400', async () => {
-    assert.equal((await api('POST', '/api/comercios', { nombre: 'X' }, tokenLorena)).estado, 400);
+  test('la categoría es opcional: un usuario común crea el comercio «Sin categoría» y el ADMIN se la asigna después', async () => {
+    for (const cuerpo of [{ nombre: 'KIOSCO NUEVO' }, { nombre: 'LIBRERÍA NUEVA', categoriaId: null }]) {
+      const res = await api('POST', '/api/comercios', cuerpo, tokenLorena);
+      assert.equal(res.estado, 201);
+      assert.equal(res.cuerpo.creado, true);
+      assert.equal(res.cuerpo.comercio.categoria, null);
+    }
+    const id = (await api('POST', '/api/comercios', { nombre: 'KIOSCO 2' }, tokenLorena)).cuerpo.comercio.id;
+    assert.equal((await api('PATCH', `/api/comercios/${id}`, { categoriaId: cat.id }, tokenLorena)).estado, 403); // común: no edita
+    const ok = await api('PATCH', `/api/comercios/${id}`, { categoriaId: cat.id }, tokenAdmin);
+    assert.deepEqual(ok.cuerpo.comercio.categoria, { id: cat.id, nombre: 'SUPERMERCADO' });
+  });
+
+  test('si se elige una categoría debe existir y ser válida: inexistente o con tipo inválido → 400', async () => {
     assert.equal((await crear('X', 99999)).estado, 400);
     assert.equal((await crear('X', 'abc')).estado, 400);
     assert.equal((await crear('', cat.id)).estado, 400);

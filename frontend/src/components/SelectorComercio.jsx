@@ -95,7 +95,8 @@ export default function SelectorComercio({ valor, onCambio, etiqueta = 'Comercio
     setGuardando(true);
     try {
       // Si el nombre ya existía, el backend devuelve el existente (creado: false): se usa ese
-      const { comercio } = await api.crearComercio(creando, Number(categoriaId));
+      // Sin categoría elegida ('') se envía null: el comercio queda «Sin categoría» y el ADMIN se la asigna después
+      const { comercio } = await api.crearComercio(creando, categoriaId ? Number(categoriaId) : null);
       elegir(comercio);
     } catch (err) {
       setErrorAlta(mensajeDeError(err));
@@ -130,16 +131,16 @@ export default function SelectorComercio({ valor, onCambio, etiqueta = 'Comercio
       <div className="space-y-3 rounded-lg border border-linea bg-superficie p-4">
         <p className="font-semibold">Nuevo comercio: {creando}</p>
         {errorAlta && <Aviso>{errorAlta}</Aviso>}
-        <Selector etiqueta="Categoría" value={categoriaId} onChange={(e) => setCategoriaId(e.target.value)}>
-          <option value="" disabled>Elegí una categoría</option>
+        <Selector etiqueta="Categoría (opcional)" value={categoriaId} onChange={(e) => setCategoriaId(e.target.value)}>
+          <option value="">Sin categoría</option>
           {categorias.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
         </Selector>
-        {categorias.length === 0 && !errorAlta && (
-          <p className="text-sm text-tinta-suave">Todavía no hay categorías. Pedile al administrador que cree alguna.</p>
-        )}
+        <p className="text-sm text-tinta-suave">
+          Si no está la categoría que buscás, creá el comercio sin categoría: el administrador se la asigna después.
+        </p>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Boton variante="secundario" chico onClick={() => setCreando(null)}>Cancelar</Boton>
-          <Boton chico onClick={crear} cargando={guardando} disabled={!categoriaId}>Crear comercio</Boton>
+          <Boton chico onClick={crear} cargando={guardando}>Crear comercio</Boton>
         </div>
       </div>
     );

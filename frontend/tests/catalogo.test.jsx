@@ -100,9 +100,25 @@ describe('selector de comercio', () => {
     render(<Contenedor alCambiar={alCambiar} />);
     await u.type(screen.getByRole('combobox'), 'farmacia del  pueblo');
     await u.click(await screen.findByRole('option', { name: /Crear «FARMACIA DEL PUEBLO»/ }));
-    await u.selectOptions(await screen.findByLabelText('Categoría'), '2');
+    await u.selectOptions(await screen.findByLabelText('Categoría (opcional)'), '2');
     await u.click(screen.getByRole('button', { name: 'Crear comercio' }));
     expect(api.crearComercio).toHaveBeenCalledWith('FARMACIA DEL PUEBLO', 2);
+    await waitFor(() => expect(alCambiar).toHaveBeenCalledWith(nuevo));
+  });
+
+  test('crea al vuelo SIN categoría: el botón está habilitado y se envía null', async () => {
+    const nuevo = { id: 12, nombre: 'KIOSCO NUEVO', habilitado: true, categoria: null };
+    api.listarComercios.mockResolvedValue([]);
+    api.crearComercio.mockResolvedValue({ comercio: nuevo, creado: true });
+    const alCambiar = vi.fn();
+    const u = userEvent.setup();
+    render(<Contenedor alCambiar={alCambiar} />);
+    await u.type(screen.getByRole('combobox'), 'kiosco nuevo');
+    await u.click(await screen.findByRole('option', { name: /Crear «KIOSCO NUEVO»/ }));
+    expect(await screen.findByLabelText('Categoría (opcional)')).toHaveValue('');
+    expect(screen.getByText(/el administrador se la asigna después/)).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Crear comercio' }));
+    expect(api.crearComercio).toHaveBeenCalledWith('KIOSCO NUEVO', null);
     await waitFor(() => expect(alCambiar).toHaveBeenCalledWith(nuevo));
   });
 

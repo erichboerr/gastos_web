@@ -17,7 +17,8 @@ export const listarComercios = async ({ q = '', incluirBajas = false } = {}) => 
 };
 
 // Devuelve { comercio, creado }: si el nombre ya existía, `creado` es false y viene el existente
-export const crearComercio = async (nombre, categoriaId) =>
+// `categoriaId` es opcional (null = «Sin categoría»; el ADMIN la asigna después)
+export const crearComercio = async (nombre, categoriaId = null) =>
   (await cliente.post('/comercios', { nombre, categoriaId })).data;
 export const modificarComercio = async (id, cambios) => (await cliente.patch(`/comercios/${id}`, cambios)).data.comercio;
 export const darDeBajaComercio = async (id) => (await cliente.post(`/comercios/${id}/baja`)).data.comercio;

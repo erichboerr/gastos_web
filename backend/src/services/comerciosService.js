@@ -47,14 +47,15 @@ export async function listar({ q, incluirBajas }, esAdmin) {
 
 // Alta por cualquier usuario. Si el nombre ya existe NO se duplica ni se toca su categoría:
 // se devuelve el existente (así, "cargar al vuelo" desde un egreso nunca falla por repetido).
+// La categoría es opcional: sin ella el comercio queda «Sin categoría» hasta que el ADMIN se la asigne.
 // Devuelve { comercio, creado }.
-export async function crearOReutilizar({ nombre, categoriaId }) {
+export async function crearOReutilizar({ nombre, categoriaId = null }) {
   const nombreNormal = normalizarNombre(nombre);
 
   const existente = await Comercio.findOne({ where: { nombre: nombreNormal }, include: INCLUIR_CATEGORIA });
   if (existente) return reutilizar(existente);
 
-  await exigirCategoria(categoriaId);
+  if (categoriaId !== null) await exigirCategoria(categoriaId); // solo si se eligió una: debe existir
   try {
     const nuevo = await Comercio.create({ nombre: nombreNormal, categoriaId });
     return { comercio: vista(await cargar(nuevo.id)), creado: true };

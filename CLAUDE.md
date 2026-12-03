@@ -77,7 +77,7 @@ gastos_web/
 ## Catálogo compartido (sprint 4)
 
 - **Categorías** (`/api/categorias`): todos leen; solo el ADMIN crea, renombra y borra (no se borra una con comercios).
-- **Comercios** (`/api/comercios`): cualquier usuario crea, **eligiendo una categoría existente**; si el nombre ya existe se devuelve el existente (200) sin tocar su categoría. Solo el ADMIN cambia nombre o categoría, da de baja, reactiva y borra (no se borra uno con egresos).
+- **Comercios** (`/api/comercios`): cualquier usuario crea, con categoría **opcional** (si elige una, debe existir; si no está la que necesita —solo el ADMIN crea categorías— el comercio queda «Sin categoría» y el ADMIN se la asigna después desde `/catalogo`); si el nombre ya existe se devuelve el existente (200) sin tocar su categoría. Solo el ADMIN cambia nombre o categoría, da de baja, reactiva y borra (no se borra uno con egresos).
 - Los nombres se guardan **normalizados** (mayúsculas, sin espacios de más, con acentos y Ñ): usar siempre `normalizarNombre` de `utils/texto.js`.
 - Un comercio de baja no se puede reutilizar (409 `COMERCIO_DE_BAJA`) y no aparece en el listado de usuarios comunes.
 - `GET /api/comercios?q=texto` sirve para el autocompletado del formulario de egreso.
@@ -148,7 +148,7 @@ gastos_web/
 
 - **Usuarios** (`/usuarios`, solo ADMIN, `pages/Usuarios.jsx`): alta, desactivar, reactivar y blanquear. La contraseña temporal se muestra **una sola vez** en un diálogo con botón Copiar (`utils/portapapeles.js`: en `http://IP` no hay `navigator.clipboard`, por eso usa un `textarea` de respaldo dentro del `<dialog>` activo). Sobre uno mismo no hay acciones.
 - **Catálogo** (`/catalogo`, solo ADMIN, `pages/Catalogo.jsx`): pestañas Comercios (búsqueda, ver bajas, editar nombre y categoría, baja/reactivar, borrar) y Categorías (alta, renombrar, borrar). Un comercio con egresos o una categoría en uso no se borran: se muestra el motivo del backend.
-- **`components/SelectorComercio.jsx`:** combobox reutilizable para el formulario de egreso (sprint 13). Busca con `GET /comercios?q=`, y si no hay coincidencia exacta (normalizada igual que el backend) ofrece "Crear «NOMBRE»", pide una categoría existente y crea. Si el backend responde `creado: false`, usa el existente. Props: `valor`, `onCambio`, `etiqueta`, `error`, `demora`.
+- **`components/SelectorComercio.jsx`:** combobox reutilizable para el formulario de egreso (sprint 13). Busca con `GET /comercios?q=`, y si no hay coincidencia exacta (normalizada igual que el backend) ofrece "Crear «NOMBRE»", permite elegir una categoría existente o dejarlo «Sin categoría» y crea. Si el backend responde `creado: false`, usa el existente. Props: `valor`, `onCambio`, `etiqueta`, `error`, `demora`.
 - **Diálogos:** `components/Dialogo.jsx` usa `<dialog>` nativo (`Dialogo` y `Confirmar`). jsdom no implementa `showModal`: el polyfill está en `tests/setup.js`.
 - Accesos: "Catálogo" y "Usuarios" aparecen solo para el ADMIN en la columna lateral y en "Más".
 

@@ -8,10 +8,11 @@ export const categoriaSchema = Joi.object({
   nombre: nombre.required(),
 });
 
-// Alta de comercio: nombre y categoría obligatorios (la estadística depende de la categoría)
+// Alta de comercio: el nombre es obligatorio; la categoría es OPCIONAL (un usuario común puede no encontrar la que
+// necesita y no puede crearla: el comercio queda «Sin categoría» y el ADMIN se la asigna después)
 export const crearComercioSchema = Joi.object({
   nombre: nombre.required(),
-  categoriaId: categoriaId.required(),
+  categoriaId: categoriaId.allow(null),
 });
 
 // Modificación (solo ADMIN): al menos uno de los dos campos
