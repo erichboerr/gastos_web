@@ -90,8 +90,8 @@ function ResumenAnual({ datos }) {
               {conContado && <th scope="colgroup" colSpan={3} className="px-3 pt-3 text-center font-medium">Débito/Efectivo</th>}
             </tr>
             <tr>
-              {[conCredito, conContado].filter(Boolean).flatMap((_, i) => ['Consumo', 'Pago', 'Deuda'].map((t) => (
-                <th key={`${i}-${t}`} scope="col" className="p-3 text-right font-medium">{t}</th>
+              {[conCredito && 'credito', conContado && 'contado'].filter(Boolean).flatMap((grupo) => ['Consumo', 'Pago', 'Deuda'].map((t) => (
+                <th key={`${grupo}-${t}`} scope="col" className="p-3 text-right font-medium">{t}</th>
               )))}
             </tr>
           </thead>
@@ -199,7 +199,7 @@ const PESTANAS = [
 
 export default function Estadisticas() {
   const [pestana, setPestana] = useState('anual');
-  const [anio, setAnio] = useState(Number(mesActual().slice(0, 4)));
+  const [anio, setAnio] = useState(() => Number(mesActual().slice(0, 4)));
   const [tarjetaId, setTarjetaId] = useState(''); // '' = todas
   const [tarjetas, setTarjetas] = useState([]);
   // La respuesta guarda a qué pestaña pertenece: al cambiar de pestaña no se puede dibujar la nueva con datos de la vieja

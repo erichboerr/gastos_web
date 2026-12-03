@@ -26,7 +26,7 @@ function Totales({ totales }) {
 }
 
 export default function Contado() {
-  const [mes, setMes] = useState(mesActual());
+  const [mes, setMes] = useState(mesActual);
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(null);
   const [editando, setEditando] = useState(undefined); // undefined = cerrado, null = alta, objeto = edición

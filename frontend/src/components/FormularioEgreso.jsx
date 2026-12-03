@@ -42,7 +42,7 @@ export default function FormularioEgreso({ egreso = null, medioInicial = 'CREDIT
   const [tarjetas, setTarjetas] = useState([]);
   const [tarjetaId, setTarjetaId] = useState(egreso?.tarjeta?.id ? String(egreso.tarjeta.id) : String(tarjetaInicial));
   const [comercio, setComercio] = useState(egreso?.comercio ?? null);
-  const [fecha, setFecha] = useState(egreso?.fecha ?? hoy());
+  const [fecha, setFecha] = useState(() => egreso?.fecha ?? hoy());
   const [monto, setMonto] = useState(egreso?.monto ?? '');
   const [cuotas, setCuotas] = useState(String(egreso?.cuotas ?? 1));
   const [enCurso, setEnCurso] = useState((egreso?.cuotaInicial ?? 1) > 1);

@@ -13,7 +13,7 @@ import { Aviso, Boton, Campo } from './ui.jsx';
 
 export default function FormularioPago({ resumenId, pago = null, montoSugerido = '', onCerrar, onGuardado }) {
   const [monto, setMonto] = useState(pago?.monto ?? montoSugerido);
-  const [fecha, setFecha] = useState(pago?.fecha ?? hoy());
+  const [fecha, setFecha] = useState(() => pago?.fecha ?? hoy());
   const [nota, setNota] = useState(pago?.nota ?? '');
   const [errores, setErrores] = useState({});
   const [error, setError] = useState(null);
