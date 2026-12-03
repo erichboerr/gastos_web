@@ -18,7 +18,7 @@ export async function copiarTexto(texto) {
   area.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
   contenedor.appendChild(area);
   area.select();
-  let copiado = false;
+  let copiado; // se asigna en el try o en el catch
   try {
     copiado = document.execCommand('copy');
   } catch {

@@ -12,7 +12,7 @@ import { mensajeDeError } from '../utils/errores.js';
 import { formatearFecha, hoy, mesActual, nombreDeMes, sumarMeses } from '../utils/fechas.js';
 
 export default function Ingresos() {
-  const [mes, setMes] = useState(mesActual());
+  const [mes, setMes] = useState(mesActual);
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(null);
   const [editando, setEditando] = useState(undefined); // undefined = cerrado, null = alta, objeto = edición

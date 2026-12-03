@@ -145,7 +145,7 @@ function CardContado({ contado, mes }) {
 
 export default function Inicio() {
   const { usuario } = useAuth();
-  const [mes, setMes] = useState(mesActual());
+  const [mes, setMes] = useState(mesActual);
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(null);
   const [version, setVersion] = useState(0); // sube para volver a pedir el dashboard (tras un pago)
