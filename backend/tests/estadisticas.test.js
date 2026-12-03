@@ -124,7 +124,8 @@ describe('10.2 resumen anual', () => {
     await credito({ fecha: '2026-10-12', monto: 1000 });
     await credito({ fecha: '2026-11-12', monto: 400 });
     await api('POST', '/api/pagos', { resumenId: r1.id, fecha: '2026-11-01', monto: '250.50' });
-    await contado({ fecha: '2026-03-10', monto: 70 });
+    const pagado = (await contado({ fecha: '2026-03-10', monto: 70 })).cuerpo.egreso;
+    await api('POST', `/api/egresos/${pagado.id}/pagar`, { fechaPago: '2026-04-02' }); // pagado después: igual cuenta en marzo
     await contado({ fecha: '2026-03-20', monto: '30.25' });
     await contado({ fecha: '2025-12-31', monto: 999 }); // otro año
 
@@ -133,8 +134,9 @@ describe('10.2 resumen anual', () => {
     assert.deepEqual(d.meses[9].credito, { consumo: '1000.00', pago: '250.50', deuda: '749.50' }); // octubre
     assert.deepEqual(d.meses[10].credito, { consumo: '400.00', pago: '0.00', deuda: '400.00' });   // noviembre
     assert.deepEqual(d.meses[0].credito, { consumo: '0.00', pago: '0.00', deuda: '0.00' });
-    assert.equal(d.meses[2].contado, '100.25');
-    assert.equal(d.totales.contado, '100.25');
+    assert.deepEqual(d.meses[2].contado, { consumo: '100.25', pago: '70.00', deuda: '30.25' }); // marzo
+    assert.deepEqual(d.meses[3].contado, { consumo: '0.00', pago: '0.00', deuda: '0.00' });
+    assert.deepEqual(d.totales.contado, { consumo: '100.25', pago: '70.00', deuda: '30.25' });
     assert.deepEqual(d.totales.credito, { consumo: '1400.00', pago: '250.50', deuda: '1149.50' });
     assert.equal(d.tarjetas.length, 1);
     assert.equal(d.tarjetas[0].meses[9].consumo, '1000.00');
@@ -156,7 +158,23 @@ describe('10.2 resumen anual', () => {
     assert.equal((await get(`/api/estadisticas/resumen-anual?anio=2026&tarjetaId=${visa.id}`, tokenErich)).estado, 404);
     const todas = (await get('/api/estadisticas/resumen-anual?anio=2026')).cuerpo;
     assert.equal(todas.totales.credito.consumo, '107.00');
-    assert.equal(todas.totales.contado, '50.00');
+    assert.deepEqual(todas.totales.contado, { consumo: '50.00', pago: '0.00', deuda: '50.00' });
+  });
+
+  test('con medio=CONTADO solo Débito/Efectivo: sin crédito ni tarjetas, y no se combina con tarjetaId', async () => {
+    await resumen('2026-10-20', '2026-11-05');
+    await credito({ monto: 100 });
+    const g = (await contado({ monto: 80 })).cuerpo.egreso;
+    await api('POST', `/api/egresos/${g.id}/pagar`, {});
+    const d = (await get('/api/estadisticas/resumen-anual?anio=2026&medio=CONTADO')).cuerpo;
+    assert.equal(d.medio, 'CONTADO');
+    assert.equal(d.totales.credito, null);
+    assert.equal(d.meses[9].credito, null);
+    assert.deepEqual(d.tarjetas, []);
+    assert.deepEqual(d.totales.contado, { consumo: '80.00', pago: '80.00', deuda: '0.00' });
+    assert.equal((await get(`/api/estadisticas/resumen-anual?anio=2026&medio=CONTADO&tarjetaId=${visa.id}`)).estado, 400);
+    assert.equal((await get('/api/estadisticas/resumen-anual?anio=2026&medio=OTRO')).estado, 400);
+    assert.equal((await get('/api/estadisticas/resumen-anual?anio=2026')).cuerpo.medio, null);
   });
 
   test('año inválido o faltante es 400; sin sesión 401; otro usuario ve todo en cero', async () => {
@@ -225,6 +243,17 @@ describe('10.3 estadística por categoría', () => {
     const d = (await get(`/api/estadisticas/por-categoria?anio=2026&tarjetaId=${otra.id}`)).cuerpo;
     assert.equal(d.total, '40.00');
     assert.equal((await get(`/api/estadisticas/por-categoria?anio=2026&tarjetaId=${otra.id}`, tokenErich)).estado, 404);
+  });
+
+  test('con medio=CONTADO solo cuenta el Débito/Efectivo, sin cuotas sin resumen', async () => {
+    await resumen('2026-10-20', '2026-11-05');
+    await credito({ monto: 100 });
+    await contado({ monto: 500 });
+    const d = (await get('/api/estadisticas/por-categoria?anio=2026&medio=CONTADO')).cuerpo;
+    assert.equal(d.medio, 'CONTADO');
+    assert.equal(d.total, '500.00');
+    assert.equal(d.categorias[0].credito, '0.00');
+    assert.deepEqual(d.cuotasSinResumen, { cantidad: 0, monto: '0.00' });
   });
 
   test('las devoluciones restan; el año se toma del mes del resumen; las cuotas sin resumen se informan', async () => {

@@ -27,6 +27,7 @@ Reemplaza a una app de escritorio Java que se apaga cuando esta web funcione.
 - **Frontend:** React, Vite, Tailwind CSS, React Router DOM, Axios, lucide-react.
 - **Tests:** runner nativo de Node (`node:test`), contra la base `gastos_web_test`.
 - Nginx y PM2 son **solo de producción**: no van en el flujo de desarrollo.
+- **`backend/package.json` no se toca a la ligera:** el commit `995f27b` agregó `overrides` (`uuid ^14`, por vulnerabilidades moderadas) y `allowScripts` (`bcrypt`, `unrs-resolver`). Respetarlos al instalar o actualizar dependencias (`npm ci`, no regenerar el `package-lock.json` desde cero).
 
 ## Estructura
 
@@ -126,8 +127,8 @@ gastos_web/
 ## Detalle y estadísticas (sprint 10)
 
 - **Detalle** (`GET /api/tarjetas/:id/detalle?mes=AAAA-MM` o `?resumenId=`; se pide uno de los dos): filas del resumen que **cierra** en ese mes (o del resumen indicado, que es el que usa el dashboard para "a abonar"). Cada fila trae `tipo`: `PAGO_UNICO`, `CUOTA` (`nroCuota` de `totalCuotas`, "n de N") o `PAGO`; ordenadas por fecha. `totales` = consumos, pagos y saldo. Sin resumen en ese mes: `resumen: null` y sin filas.
-- **Resumen anual** (`GET /api/estadisticas/resumen-anual?anio=&tarjetaId=`): por mes y tarjeta, consumo, pago y deuda de crédito del resumen cuyo **cierre** cae en ese mes (igual que Java), y el contado por mes calendario. Con `tarjetaId` el contado es `null` (no pertenece a ninguna tarjeta).
-- **Por categoría** (`GET /api/estadisticas/por-categoria?anio=&tarjetaId=`): contado por mes calendario de su `fecha` y crédito **por cuota, en el mes (`mes`) del resumen al que está imputada**; así $120.000 en 12 cuotas pesan $10.000 por mes. Agrupa por categoría del comercio ("Sin categoría" si no tiene), con `porcentaje`, `credito`/`contado` y `meses[12]` para gráficos. Las devoluciones restan. Las cuotas sin resumen no suman a ningún mes y se informan en `cuotasSinResumen`.
+- **Resumen anual** (`GET /api/estadisticas/resumen-anual?anio=&tarjetaId=` o `&medio=CONTADO`): por mes y tarjeta, consumo, pago y deuda de crédito del resumen cuyo **cierre** cae en ese mes (igual que Java), y **también consumo, pago y deuda del contado** por mes calendario de su `fecha` (pago = lo ya pagado, `fecha_pago` no nulo). Con `tarjetaId` el contado es `null` (no pertenece a ninguna tarjeta); con `medio=CONTADO` es el crédito el que es `null` y no hay tarjetas. `tarjetaId` y `medio` no se combinan (400).
+- **Por categoría** (`GET /api/estadisticas/por-categoria?anio=&tarjetaId=` o `&medio=CONTADO`, que cuenta solo Débito/Efectivo): contado por mes calendario de su `fecha` y crédito **por cuota, en el mes (`mes`) del resumen al que está imputada**; así $120.000 en 12 cuotas pesan $10.000 por mes. Agrupa por categoría del comercio ("Sin categoría" si no tiene), con `porcentaje`, `credito`/`contado` y `meses[12]` para gráficos. Las devoluciones restan. Las cuotas sin resumen no suman a ningún mes y se informan en `cuotasSinResumen`.
 - Resumen anual y por categoría usan criterios de mes distintos a propósito: el anual replica a Java (mes de cierre) y la estadística usa el mes del resumen (para Mercado Pago, el consumo de noviembre cuenta en noviembre aunque cierre el 5/12).
 - Servicios: `detalleService.js` y `estadisticasService.js`. El resumen que cierra en un mes sale de `resumenQueCierraEn` (`periodosService.js`).
 
@@ -175,6 +176,8 @@ gastos_web/
   - *Resumen anual:* totales, gráfico por mes, tabla de 12 meses con fila de total, y totales por tarjeta (solo con «Todas»). Con una tarjeta elegida no hay contado (el backend lo devuelve `null`).
   - *Por categoría:* una fila por categoría con total, porcentaje, reparto crédito/contado y un gráfico «Mes a mes» desplegable; aviso de cuotas sin resumen (no suman a ningún mes).
 - **`components/GraficoBarras.jsx`:** gráfico de barras propio, sin librería de gráficos. Recibe `series` y `filas` con importes en texto: los pasa a número **solo para la altura de las barras**; lo que se muestra sale de `formatearPesos`. Cada columna es un `role="img"` con su descripción completa y hay leyenda con nombres (el color no es la única pista). Los negativos no dibujan barra.
+- **Filtro «Tarjeta»** (ambas pestañas): «Todas», «Débito/Efectivo» (`api.FILTRO_CONTADO`, se envía como `medio=CONTADO`) y cada tarjeta. En el resumen anual la tabla agrupa columnas «Crédito» y «Débito/Efectivo» (consumo, pago, deuda) según lo que trae la respuesta (`totales.credito`/`totales.contado` en `null` = no corresponde).
+- **Eje vertical de los gráficos:** `GraficoBarras` dibuja marcas y líneas de guía con `utils/escala.js` (`escalaEje`: pasos de 1, 2 o 5 × 10^n, a lo sumo 6 tramos; 10.000 en 10.000 para datos de decenas de miles, 20.000 en 20.000 para ~100.000...). Los rótulos salen de `rotuloEje`, no de `Number` sobre importes.
 - Se eliminó `pages/Pendiente.jsx` (pantalla provisoria): ya no queda ninguna sección sin construir.
 
 ## Respaldos (sprint 16)

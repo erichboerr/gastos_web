@@ -14,24 +14,28 @@ const anio = Number(mesActual().slice(0, 4));
 const errorApi = (mensaje) => Object.assign(new Error(mensaje), { response: { data: { error: mensaje } } });
 const mesISO = (i) => `${anio}-${String(i + 1).padStart(2, '0')}-01`;
 
-// Resumen anual: enero con consumo y contado, febrero con un pago; el resto en cero
-const anual = ({ tarjetaId = null, contado = true } = {}) => ({
+// Resumen anual: enero con consumo y contado, febrero con un pago; el resto en cero.
+// `contado: false` = con una tarjeta elegida (sin contado); `soloContado: true` = filtro Débito/Efectivo (sin crédito).
+const CERO = { consumo: '0.00', pago: '0.00', deuda: '0.00' };
+const anual = ({ tarjetaId = null, contado = true, soloContado = false } = {}) => ({
   anio,
   tarjetaId,
+  medio: soloContado ? 'CONTADO' : null,
   meses: Array.from({ length: 12 }, (_, i) => ({
     mes: mesISO(i),
-    credito: i === 0
-      ? { consumo: '100000.00', pago: '0.00', deuda: '100000.00' }
-      : i === 1 ? { consumo: '50000.00', pago: '30000.00', deuda: '20000.00' } : { consumo: '0.00', pago: '0.00', deuda: '0.00' },
-    contado: contado ? (i === 0 ? '20000.00' : '0.00') : null,
+    credito: soloContado ? null : (
+      i === 0
+        ? { consumo: '100000.00', pago: '0.00', deuda: '100000.00' }
+        : i === 1 ? { consumo: '50000.00', pago: '30000.00', deuda: '20000.00' } : CERO),
+    contado: contado ? (i === 0 ? { consumo: '20000.00', pago: '15000.00', deuda: '5000.00' } : CERO) : null,
   })),
   totales: {
-    credito: { consumo: '150000.00', pago: '30000.00', deuda: '120000.00' },
-    contado: contado ? '20000.00' : null,
+    credito: soloContado ? null : { consumo: '150000.00', pago: '30000.00', deuda: '120000.00' },
+    contado: contado ? { consumo: '20000.00', pago: '15000.00', deuda: '5000.00' } : null,
   },
-  tarjetas: [
+  tarjetas: soloContado ? [] : [
     { id: 5, nombre: 'VISA', habilitada: true, meses: [], total: { consumo: '150000.00', pago: '30000.00', deuda: '120000.00' } },
-    { id: 6, nombre: 'MASTER', habilitada: false, meses: [], total: { consumo: '0.00', pago: '0.00', deuda: '0.00' } },
+    { id: 6, nombre: 'MASTER', habilitada: false, meses: [], total: CERO },
   ],
 });
 
@@ -66,26 +70,30 @@ describe('estadísticas — resumen anual', () => {
     expect(totales).toHaveTextContent('$ 150.000,00');
     expect(totales).toHaveTextContent('$ 30.000,00');
     expect(totales).toHaveTextContent('$ 120.000,00');
-    expect(totales).toHaveTextContent('$ 20.000,00');
+    expect(totales).toHaveTextContent('$ 20.000,00'); // gasto de Débito/Efectivo
+    expect(totales).toHaveTextContent('$ 15.000,00'); // pagado de Débito/Efectivo
+    expect(totales).toHaveTextContent('$ 5.000,00'); // pendiente de Débito/Efectivo
   });
 
   test('la tabla trae los 12 meses y una fila de total, con la columna de Débito/Efectivo', async () => {
     render(<Estadisticas />);
     const tabla = await screen.findByRole('table', { name: `Detalle mensual de ${anio}` });
     expect(within(tabla).getByRole('columnheader', { name: 'Débito/Efectivo' })).toBeInTheDocument();
-    // 12 meses + fila de encabezado + fila de total
-    expect(within(tabla).getAllByRole('row')).toHaveLength(14);
+    // 12 meses + 2 filas de encabezado (grupos y columnas) + fila de total
+    expect(within(tabla).getAllByRole('row')).toHaveLength(15);
     const febrero = within(tabla).getByRole('row', { name: /febrero/ });
     expect(febrero).toHaveTextContent('$ 50.000,00');
     expect(febrero).toHaveTextContent('$ 30.000,00');
     expect(febrero).toHaveTextContent('$ 20.000,00');
+    // Débito/Efectivo también muestra su consumo, pago y deuda
+    expect(within(tabla).getByRole('row', { name: /enero/ })).toHaveTextContent('$ 15.000,00');
     expect(within(tabla).getByRole('row', { name: /^Total/ })).toHaveTextContent('$ 120.000,00');
   });
 
   test('el gráfico describe cada mes con sus importes', async () => {
     render(<Estadisticas />);
     await screen.findByRole('table');
-    expect(screen.getByRole('img', { name: 'ene: Crédito (consumo) $ 100.000,00, Débito/Efectivo $ 20.000,00' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'ene: Crédito (consumo) $ 100.000,00, Débito/Efectivo (consumo) $ 20.000,00' })).toBeInTheDocument();
     expect(screen.getAllByRole('img')).toHaveLength(12);
   });
 
@@ -105,6 +113,20 @@ describe('estadísticas — resumen anual', () => {
     await waitFor(() => expect(api.resumenAnual).toHaveBeenLastCalledWith(anio, '5'));
     await waitFor(() => expect(screen.queryByRole('columnheader', { name: 'Débito/Efectivo' })).not.toBeInTheDocument());
     expect(screen.queryByRole('region', { name: 'Totales por tarjeta' })).not.toBeInTheDocument();
+  });
+
+  test('el filtro incluye «Débito/Efectivo» y al elegirlo muestra solo ese medio, sin crédito ni «Por tarjeta»', async () => {
+    const u = userEvent.setup();
+    render(<Estadisticas />);
+    await screen.findByRole('table');
+    api.resumenAnual.mockResolvedValue(anual({ soloContado: true }));
+    await u.selectOptions(screen.getByLabelText('Tarjeta'), 'Débito/Efectivo');
+    await waitFor(() => expect(api.resumenAnual).toHaveBeenLastCalledWith(anio, 'contado'));
+    const tabla = await screen.findByRole('table', { name: `Detalle mensual de ${anio}` });
+    await waitFor(() => expect(within(tabla).queryByRole('columnheader', { name: 'Crédito' })).not.toBeInTheDocument());
+    expect(within(tabla).getByRole('columnheader', { name: 'Débito/Efectivo' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Totales por tarjeta' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Totales del año')).toHaveTextContent('$ 15.000,00');
   });
 
   test('las tarjetas de baja también están en el filtro', async () => {
@@ -154,6 +176,9 @@ describe('estadísticas — por categoría', () => {
   test('cada categoría tiene su gráfico mes a mes', async () => {
     await abrirCategorias();
     expect(screen.getByRole('img', { name: 'ene: Total del mes $ 91.000,00' })).toBeInTheDocument();
+    // Eje vertical con referencias redondas: máximo 109.000 → de 20.000 en 20.000 hasta 120.000
+    expect(screen.getAllByText('20.000').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('120.000').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Mes a mes')).toHaveLength(2);
   });
 

@@ -1,6 +1,7 @@
 // Estadísticas del año, en dos pestañas:
-//   · Resumen anual: por mes, consumo, pago y deuda de crédito (resumen que CIERRA en ese mes, como Java) y el gasto
-//     de contado del mes calendario. Filtro por tarjeta; con una tarjeta elegida el contado no se muestra.
+//   · Resumen anual: por mes, consumo, pago y deuda de crédito (resumen que CIERRA en ese mes, como Java) y, igual,
+//     del Débito/Efectivo del mes calendario (pago = lo ya pagado). Filtro: todas, una tarjeta (sin contado) o solo
+//     Débito/Efectivo (sin crédito).
 //   · Por categoría: contado + crédito, con el crédito repartido POR CUOTA en el mes de su resumen
 //     (120.000 en 12 cuotas pesan 10.000 por mes). Porcentaje sobre el total del año.
 // Cada pestaña pide solo lo suyo. Los importes llegan como texto con 2 decimales: se muestran con formatearPesos.
@@ -31,20 +32,42 @@ function Dato({ titulo, valor }) {
 }
 
 // ---- Resumen anual -----------------------------------------------------------------------------------
+// Celdas de consumo / pago / deuda de un bloque ({ consumo, pago, deuda }); lo usan las filas de la tabla y el total
+const Celdas = ({ bloque }) => (
+  <>
+    <td className="cifras p-3 text-right">{formatearPesos(bloque.consumo)}</td>
+    <td className="cifras p-3 text-right">{formatearPesos(bloque.pago)}</td>
+    <td className="cifras p-3 text-right">{formatearPesos(bloque.deuda)}</td>
+  </>
+);
+
 function ResumenAnual({ datos }) {
   const { meses, totales, tarjetas, tarjetaId } = datos;
+  // Según el filtro: «Todas» trae crédito y Débito/Efectivo; una tarjeta, solo crédito; «Débito/Efectivo», solo contado
+  const conCredito = totales.credito !== null;
   const conContado = totales.contado !== null;
 
-  const series = [{ clave: 'credito', nombre: 'Crédito (consumo)', color: 'bg-primario' }];
-  if (conContado) series.push({ clave: 'contado', nombre: 'Débito/Efectivo', color: 'bg-marcador' });
+  const series = [];
+  if (conCredito) series.push({ clave: 'credito', nombre: 'Crédito (consumo)', color: 'bg-primario' });
+  if (conContado) series.push({ clave: 'contado', nombre: 'Débito/Efectivo (consumo)', color: 'bg-marcador' });
 
   return (
     <div className="space-y-6">
-      <dl aria-label="Totales del año" className={`grid gap-3 rounded-xl border border-linea bg-superficie p-4 ${conContado ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
-        <Dato titulo="Consumo de crédito" valor={totales.credito.consumo} />
-        <Dato titulo="Pagos" valor={totales.credito.pago} />
-        <Dato titulo="Deuda" valor={totales.credito.deuda} />
-        {conContado && <Dato titulo="Débito/Efectivo" valor={totales.contado} />}
+      <dl aria-label="Totales del año" className="grid grid-cols-2 gap-3 rounded-xl border border-linea bg-superficie p-4 sm:grid-cols-3">
+        {conCredito && (
+          <>
+            <Dato titulo="Consumo de crédito" valor={totales.credito.consumo} />
+            <Dato titulo="Pagos de crédito" valor={totales.credito.pago} />
+            <Dato titulo="Deuda de crédito" valor={totales.credito.deuda} />
+          </>
+        )}
+        {conContado && (
+          <>
+            <Dato titulo="Gasto Débito/Efectivo" valor={totales.contado.consumo} />
+            <Dato titulo="Pagado Débito/Efectivo" valor={totales.contado.pago} />
+            <Dato titulo="Pendiente Débito/Efectivo" valor={totales.contado.deuda} />
+          </>
+        )}
       </dl>
 
       <GraficoBarras
@@ -52,7 +75,7 @@ function ResumenAnual({ datos }) {
         series={series}
         filas={meses.map((m) => ({
           etiqueta: abreviado(m.mes),
-          valores: { credito: m.credito.consumo, contado: m.contado ?? '0.00' },
+          valores: { credito: m.credito?.consumo ?? '0.00', contado: m.contado?.consumo ?? '0.00' },
         }))}
       />
 
@@ -62,31 +85,30 @@ function ResumenAnual({ datos }) {
           <caption className="sr-only">Detalle mensual de {datos.anio}</caption>
           <thead className="border-b border-linea text-tinta-suave">
             <tr>
-              <th scope="col" className="p-3 font-medium">Mes</th>
-              <th scope="col" className="p-3 text-right font-medium">Consumo</th>
-              <th scope="col" className="p-3 text-right font-medium">Pago</th>
-              <th scope="col" className="p-3 text-right font-medium">Deuda</th>
-              {conContado && <th scope="col" className="p-3 text-right font-medium">Débito/Efectivo</th>}
+              <th scope="col" rowSpan={2} className="p-3 font-medium">Mes</th>
+              {conCredito && <th scope="colgroup" colSpan={3} className="px-3 pt-3 text-center font-medium">Crédito</th>}
+              {conContado && <th scope="colgroup" colSpan={3} className="px-3 pt-3 text-center font-medium">Débito/Efectivo</th>}
+            </tr>
+            <tr>
+              {[conCredito, conContado].filter(Boolean).flatMap((_, i) => ['Consumo', 'Pago', 'Deuda'].map((t) => (
+                <th key={`${i}-${t}`} scope="col" className="p-3 text-right font-medium">{t}</th>
+              )))}
             </tr>
           </thead>
           <tbody className="divide-y divide-linea">
             {meses.map((m) => (
               <tr key={m.mes}>
                 <th scope="row" className="p-3 font-medium first-letter:uppercase">{nombreMes(m.mes)}</th>
-                <td className="cifras p-3 text-right">{formatearPesos(m.credito.consumo)}</td>
-                <td className="cifras p-3 text-right">{formatearPesos(m.credito.pago)}</td>
-                <td className="cifras p-3 text-right">{formatearPesos(m.credito.deuda)}</td>
-                {conContado && <td className="cifras p-3 text-right">{formatearPesos(m.contado)}</td>}
+                {conCredito && <Celdas bloque={m.credito} />}
+                {conContado && <Celdas bloque={m.contado} />}
               </tr>
             ))}
           </tbody>
           <tfoot className="border-t-2 border-linea font-semibold">
             <tr>
               <th scope="row" className="p-3">Total</th>
-              <td className="cifras p-3 text-right">{formatearPesos(totales.credito.consumo)}</td>
-              <td className="cifras p-3 text-right">{formatearPesos(totales.credito.pago)}</td>
-              <td className="cifras p-3 text-right">{formatearPesos(totales.credito.deuda)}</td>
-              {conContado && <td className="cifras p-3 text-right">{formatearPesos(totales.contado)}</td>}
+              {conCredito && <Celdas bloque={totales.credito} />}
+              {conContado && <Celdas bloque={totales.contado} />}
             </tr>
           </tfoot>
         </table>
@@ -121,6 +143,7 @@ function PorCategoria({ datos }) {
       {tarjetaId !== null && (
         <Aviso tipo="info">Con una tarjeta elegida solo cuenta el crédito de esa tarjeta (el Débito/Efectivo no pertenece a ninguna).</Aviso>
       )}
+      {datos.medio === 'CONTADO' && <Aviso tipo="info">Solo cuenta el Débito/Efectivo (sin compras con tarjeta).</Aviso>}
       {cuotasSinResumen.cantidad > 0 && (
         <Aviso tipo="info">
           Hay {cuotasSinResumen.cantidad} {cuotasSinResumen.cantidad === 1 ? 'cuota' : 'cuotas'} sin resumen por {formatearPesos(cuotasSinResumen.monto)}:
@@ -240,6 +263,7 @@ export default function Estadisticas() {
         </div>
         <Selector etiqueta="Tarjeta" value={tarjetaId} onChange={(e) => setTarjetaId(e.target.value)}>
           <option value="">Todas</option>
+          <option value={api.FILTRO_CONTADO}>Débito/Efectivo</option>
           {tarjetas.map((t) => (
             <option key={t.id} value={t.id}>{t.nombre}{t.habilitado === false ? ' (de baja)' : ''}</option>
           ))}

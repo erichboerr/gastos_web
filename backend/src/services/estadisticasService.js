@@ -12,47 +12,58 @@ const doce = (valor) => Array.from({ length: 12 }, () => valor);
 const mesDe = (anio, i) => `${anio}-${String(i + 1).padStart(2, '0')}-01`;
 
 // ---------------------------------------------------------------------------------------------
-// Resumen anual. Para cada mes se toma el resumen cuyo CIERRE cae en ese mes (igual que Java).
-// Crédito: consumo, pago y deuda (= consumo − pago) por tarjeta y mes. Contado: gasto por mes calendario.
-// Con `tarjetaId` solo se muestra esa tarjeta y el contado no se incluye (no pertenece a ninguna tarjeta).
+// Resumen anual. Dos mundos, los dos con consumo, pago y deuda (= consumo − pago):
+//   · Crédito: para cada mes se toma el resumen cuyo CIERRE cae en ese mes (igual que Java); el pago es el de ese resumen.
+//   · Débito/Efectivo (contado): por mes calendario de la `fecha` del gasto; pago = lo ya pagado (`fecha_pago`).
+// Filtros: sin nada = crédito + contado; `tarjetaId` = solo esa tarjeta (contado null); `medio: 'CONTADO'` = solo
+// Débito/Efectivo (crédito null, sin tarjetas). `tarjetaId` y `medio` no se combinan (lo exige el validador).
 // ---------------------------------------------------------------------------------------------
-export async function resumenAnual(usuarioId, { anio, tarjetaId }) {
+export async function resumenAnual(usuarioId, { anio, tarjetaId, medio }) {
   if (tarjetaId !== undefined) await buscarPropia(tarjetaId, usuarioId); // 404 si no es suya
+  const soloContado = medio === 'CONTADO';
+  const conCredito = !soloContado;
+  const conContado = tarjetaId === undefined; // con una tarjeta elegida el contado no corresponde
   const p = { usuarioId, tarjetaId: tarjetaId ?? null, ...rango(anio) };
 
   const [tarjetas, filas, contadoFilas] = await Promise.all([
-    Tarjeta.findAll({
+    conCredito ? Tarjeta.findAll({
       where: { usuarioId, ...(tarjetaId !== undefined && { id: tarjetaId }) },
       attributes: ['id', 'nombre', 'habilitado'],
       order: [[sequelize.fn('lower', sequelize.col('nombre')), 'ASC']],
-    }),
-    consultar(
+    }) : [],
+    conCredito ? consultar(
       `SELECT v.tarjeta_id, EXTRACT(MONTH FROM v.fecha_cierre)::int AS mes, s.consumos, s.pagos
          FROM v_resumen v
          JOIN v_resumen_saldo s ON s.resumen_id = v.id
          JOIN tarjeta t ON t.id = v.tarjeta_id
         WHERE t.usuario_id = :usuarioId AND (:tarjetaId::int IS NULL OR v.tarjeta_id = :tarjetaId)
-          AND v.fecha_cierre >= :desde AND v.fecha_cierre < :hasta`, p),
-    tarjetaId !== undefined ? [] : consultar(
-      `SELECT EXTRACT(MONTH FROM fecha)::int AS mes, SUM(monto) AS total FROM egreso
+          AND v.fecha_cierre >= :desde AND v.fecha_cierre < :hasta`, p) : [],
+    conContado ? consultar(
+      `SELECT EXTRACT(MONTH FROM fecha)::int AS mes, SUM(monto) AS total,
+              COALESCE(SUM(monto) FILTER (WHERE fecha_pago IS NOT NULL), 0) AS pagado
+         FROM egreso
         WHERE usuario_id = :usuarioId AND medio = 'CONTADO' AND fecha >= :desde AND fecha < :hasta
-        GROUP BY 1`, p),
+        GROUP BY 1`, p) : [],
   ]);
 
-  // Acumuladores en centavos: porTarjeta[id][mes] = { consumo, pago }
+  // Acumuladores en centavos: acum[id][mes] = { consumo, pago }
   const acum = new Map(tarjetas.map((t) => [t.id, doce(null).map(() => ({ consumo: 0n, pago: 0n }))]));
   for (const f of filas) {
     const celda = acum.get(f.tarjeta_id)[f.mes - 1];
     celda.consumo += aCentavos(f.consumos);
     celda.pago += aCentavos(f.pagos);
   }
-  const contado = doce(0n);
-  for (const f of contadoFilas) contado[f.mes - 1] += aCentavos(f.total);
+  // Contado por mes: el consumo es el total gastado y el pago lo ya pagado
+  const contado = doce(null).map(() => ({ consumo: 0n, pago: 0n }));
+  for (const f of contadoFilas) {
+    contado[f.mes - 1].consumo += aCentavos(f.total);
+    contado[f.mes - 1].pago += aCentavos(f.pagado);
+  }
 
   const fmt = ({ consumo, pago }) => ({
     consumo: deCentavos(consumo), pago: deCentavos(pago), deuda: deCentavos(consumo - pago),
   });
-  const total = (celdas) => celdas.reduce(
+  const sumar = (celdas) => celdas.reduce(
     (a, c) => ({ consumo: a.consumo + c.consumo, pago: a.pago + c.pago }), { consumo: 0n, pago: 0n });
 
   // Una tarjeta de baja solo aparece si tuvo movimiento en el año (o si se la pidió expresamente)
@@ -65,27 +76,32 @@ export async function resumenAnual(usuarioId, { anio, tarjetaId }) {
       credito.consumo += acum.get(t.id)[i].consumo;
       credito.pago += acum.get(t.id)[i].pago;
     }
-    return { mes: mesDe(anio, i), credito: fmt(credito), contado: tarjetaId !== undefined ? null : deCentavos(contado[i]) };
+    return {
+      mes: mesDe(anio, i),
+      credito: conCredito ? fmt(credito) : null,
+      contado: conContado ? fmt(contado[i]) : null,
+    };
   });
   const totalCredito = visibles.reduce((a, t) => {
-    const x = total(acum.get(t.id));
+    const x = sumar(acum.get(t.id));
     return { consumo: a.consumo + x.consumo, pago: a.pago + x.pago };
   }, { consumo: 0n, pago: 0n });
 
   return {
     anio,
     tarjetaId: tarjetaId ?? null,
+    medio: soloContado ? 'CONTADO' : null,
     meses,
     totales: {
-      credito: fmt(totalCredito),
-      contado: tarjetaId !== undefined ? null : deCentavos(contado.reduce((a, c) => a + c, 0n)),
+      credito: conCredito ? fmt(totalCredito) : null,
+      contado: conContado ? fmt(sumar(contado)) : null,
     },
     tarjetas: visibles.map((t) => ({
       id: t.id,
       nombre: t.nombre,
       habilitada: t.habilitado,
       meses: acum.get(t.id).map((c, i) => ({ mes: mesDe(anio, i), ...fmt(c) })),
-      total: fmt(total(acum.get(t.id))),
+      total: fmt(sumar(acum.get(t.id))),
     })),
   };
 }
@@ -95,14 +111,15 @@ export async function resumenAnual(usuarioId, { anio, tarjetaId }) {
 //   · contado: en el mes calendario de su fecha
 //   · crédito: por CUOTA, en el mes del resumen al que está imputada (120.000 en 12 cuotas = 10.000 por mes)
 // Se agrupa por la categoría del comercio ("Sin categoría" si no tiene). Con `tarjetaId` solo cuenta el
-// crédito de esa tarjeta. Las cuotas sin resumen no suman a ningún mes: se informan aparte.
+// crédito de esa tarjeta; con `medio: 'CONTADO'`, solo el Débito/Efectivo. Las cuotas sin resumen no suman a ningún mes: se informan aparte.
 // ---------------------------------------------------------------------------------------------
-export async function porCategoria(usuarioId, { anio, tarjetaId }) {
+export async function porCategoria(usuarioId, { anio, tarjetaId, medio }) {
   if (tarjetaId !== undefined) await buscarPropia(tarjetaId, usuarioId);
+  const soloContado = medio === 'CONTADO'; // solo Débito/Efectivo: no hay crédito ni cuotas pendientes que mostrar
   const p = { usuarioId, tarjetaId: tarjetaId ?? null, ...rango(anio) };
 
   const [credito, contado, [pendientes]] = await Promise.all([
-    consultar(
+    soloContado ? [] : consultar(
       `SELECT cat.id AS categoria_id, cat.nombre AS categoria, EXTRACT(MONTH FROM r.mes)::int AS mes,
               SUM(c.monto) AS total
          FROM cuota c
@@ -122,7 +139,7 @@ export async function porCategoria(usuarioId, { anio, tarjetaId }) {
          LEFT JOIN categoria cat ON cat.id = co.categoria_id
         WHERE e.usuario_id = :usuarioId AND e.medio = 'CONTADO' AND e.fecha >= :desde AND e.fecha < :hasta
         GROUP BY 1, 2, 3`, p),
-    consultar(
+    soloContado ? [{ cantidad: 0, monto: '0' }] : consultar(
       `SELECT COUNT(*) AS cantidad, COALESCE(SUM(c.monto), 0) AS monto
          FROM cuota c JOIN egreso e ON e.id = c.egreso_id
         WHERE e.usuario_id = :usuarioId AND c.resumen_id IS NULL
@@ -154,6 +171,7 @@ export async function porCategoria(usuarioId, { anio, tarjetaId }) {
   return {
     anio,
     tarjetaId: tarjetaId ?? null,
+    medio: soloContado ? 'CONTADO' : null,
     total: deCentavos(granTotal),
     categorias: lista.map((c) => ({
       categoriaId: c.categoriaId,
