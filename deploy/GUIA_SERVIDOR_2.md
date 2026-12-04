@@ -62,7 +62,8 @@ sudo npm install -g pm2
 ```bash
 # Carpeta de la aplicación, del usuario que corre PM2
 sudo mkdir -p /opt/gastos_web && sudo chown erich:erich /opt/gastos_web
-git clone --branch dev https://github.com/erichboerr/gastos_web.git /opt/gastos_web
+# Siempre se clona main: es la rama probada. El trabajo en curso vive en dev y no llega al servidor hasta pasar a main
+git clone --branch main https://github.com/erichboerr/gastos_web.git /opt/gastos_web
 
 # Logs y backups fuera de la aplicación
 sudo mkdir -p /var/log/gastos_web /var/backups/gastos_web
@@ -170,6 +171,7 @@ Desde tu PC y el celular:
 - **El login no mantiene la sesión:** revisá que entrás por `https://` (con `COOKIE_SECURE=true` el navegador descarta la cookie por HTTP).
 - **La consola del navegador muestra errores de «Content Security Policy»:** pasame el mensaje exacto; se ajusta la cabecera en `nginx-gastos.conf`.
 - **`npm ci` falla compilando bcrypt:** confirmá que instalaste `build-essential` y `python3`.
-- **Actualizar la aplicación más adelante:** `git pull` en `/opt/gastos_web`, `npm ci --omit=dev` y `npm run migrar` en `backend/`, `pm2 restart gastos-api`, y copiar de nuevo `dist` desde tu PC.
+- **Actualizar la aplicación más adelante:** primero se prueba en `dev` y se pasa a `main` (en tu PC: `git checkout main`, `git merge --no-ff dev`, `git tag vX.Y.Z`, `git push origin main --tags`). Después, en el servidor: `git pull` en `/opt/gastos_web`, `npm ci --omit=dev` y `npm run migrar` en `backend/`, `pm2 restart gastos-api`, y copiar de nuevo `dist` desde tu PC (compilado desde `main`).
+- **Volver a una versión anterior:** en el servidor, `git checkout vX.Y.Z` (la etiqueta anterior), `npm ci --omit=dev` y `pm2 restart gastos-api`. Si esa versión hubiera cambiado la base, restaurá antes el backup desde la pantalla «Respaldos».
 
 Cualquier duda o pantalla que no coincida con esta guía: consultá antes de seguir.

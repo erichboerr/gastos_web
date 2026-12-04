@@ -18,7 +18,7 @@ Reemplaza a una app de escritorio Java que se apaga cuando esta web funcione.
 2. No se empieza un sprint nuevo hasta que Erich apruebe el anterior.
 3. Al terminar una tarea se marca `[x]` en `BACKLOG.md`.
 4. Si hay una decisión ambigua, se consulta antes. Lo ya confirmado en el PRD se aplica sin volver a preguntar.
-5. Rama de trabajo: **`dev`**, nunca `main`, salvo que Erich pida otra cosa.
+5. Rama de trabajo: **`dev`**. `main` es solo lo probado y desplegable: se actualiza con un `merge` de `dev` cuando Erich lo pide y nunca se trabaja directo sobre ella. El servidor clona `main`. Cada versión que pasa a `main` lleva una etiqueta (`v1.0.0`, `v1.0.1`...) para poder volver atrás.
 6. Mensajes de commit claros y accionables, historial limpio.
 
 ## Stack
@@ -204,6 +204,7 @@ gastos_web/
 
 - **Equipo:** mini PC Asus PB60 (i3, 4 GB de RAM, SSD de 256 GB) con Ubuntu Server 26.04.1, IP fija `192.168.1.50`, acceso como `gastos.local` (mDNS con `avahi`). Sin salida a internet salvo una ventana mensual de actualización.
 - **Guía de instalación:** `deploy/GUIA_SERVIDOR.md` (parte 1, tarea 18.1: instalación, SSH con clave, `ufw`, `chrony`, PostgreSQL en `localhost`). Parte 2 (tarea 18.2) en `deploy/GUIA_SERVIDOR_2.md`, con `nginx-gastos.conf`, `ecosystem.config.cjs` (PM2, una sola instancia por el programador de backups), `logrotate-gastos` y `env.produccion.example`. El frontend se compila en la PC y se copia `dist/` por `scp`; el servidor solo corre el backend. `index.html` se sirve sin caché para evitar un frontend viejo en el navegador.
+- **Ramas:** el servidor corre `main` (`git clone --branch main`); se trabaja y prueba en `dev`. Para publicar: `git checkout main && git merge --no-ff dev && git tag vX.Y.Z && git push origin main --tags`. Para actualizar el servidor: `git pull` (en `main`) y los pasos de «Actualizar la aplicación» de la guía 2.
 - **Copia de backups:** a mano, desde la PC de Erich, con `deploy/copiar-backups.ps1` (scp por SSH; la PC conserva todos los backups). El servidor no sube nada a la nube.
 - **HTTPS con certificado local** (`mkcert`, generado en la PC de Erich y copiado al servidor; la CA se instala en cada dispositivo); con él `COOKIE_SECURE=true`.
 
