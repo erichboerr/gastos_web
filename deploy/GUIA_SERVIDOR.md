@@ -10,7 +10,7 @@ nombre `gastos.local` y PostgreSQL listo. La aplicación (Nginx, PM2, HTTPS) se 
 |---|---|
 | IP fija | `192.168.1.50` (fuera del rango DHCP, que arranca en la `.100`) |
 | Subred | `192.168.1.0/24` |
-| Puerta de enlace | la IP de tu router (normalmente `192.168.1.1`: confirmala) |
+| Puerta de enlace | `192.168.1.1` (el router; máscara `255.255.255.0`) |
 | Nombre del equipo | `gastos` → se accede como `gastos.local` |
 | Usuario administrador | `erich` (podés elegir otro; reemplazalo en los comandos) |
 
@@ -31,7 +31,7 @@ nombre `gastos.local` y PostgreSQL listo. La aplicación (Nginx, PM2, HTTPS) se 
 |---|---|
 | Idioma y teclado | Español y la distribución de tu teclado |
 | Tipo de instalación | **Ubuntu Server** (la versión completa, no la «minimized») |
-| Red | Editá la interfaz cableada → *Edit IPv4* → **Manual**: subred `192.168.1.0/24`, dirección `192.168.1.50`, puerta de enlace la de tu router, DNS `1.1.1.1` (o la IP del router) |
+| Red | Editá la interfaz cableada → *Edit IPv4* → **Manual**: subred `192.168.1.0/24`, dirección `192.168.1.50`, puerta de enlace `192.168.1.1`, DNS `1.1.1.1` (o la IP del router) |
 | Proxy y mirror | Dejar lo que viene por defecto |
 | Disco | **Use an entire disk** con LVM. El instalador crea el volumen lógico con la mitad del disco: después se agranda (paso 3.1) |
 | Perfil | Nombre del servidor: `gastos`. Usuario: `erich`. Contraseña larga (la usás hasta pasar a clave SSH) |
