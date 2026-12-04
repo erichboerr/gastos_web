@@ -145,8 +145,11 @@ CREATE TABLE egreso (
   tarjeta_id  INT,                                  -- solo CREDITO
   comercio_id INT           NOT NULL REFERENCES comercio(id), -- siempre: alimenta la estadística
   fecha       DATE          NOT NULL,
-  monto       NUMERIC(12,2) NOT NULL CHECK (monto > 0),
+  -- En CREDITO el monto puede ser negativo (devolución o reintegro, migración 002); en CONTADO siempre > 0
+  monto       NUMERIC(12,2) NOT NULL CHECK (monto <> 0 AND (medio = 'CREDITO' OR monto > 0)),
   cuotas      SMALLINT      NOT NULL DEFAULT 1 CHECK (cuotas >= 1),
+  -- Primera cuota que se carga (1 salvo compras ya en curso; migración 003)
+  cuota_inicial SMALLINT    NOT NULL DEFAULT 1 CHECK (cuota_inicial >= 1 AND cuota_inicial <= cuotas),
   fecha_pago  DATE,                                 -- solo CONTADO: NULL = pendiente de pago
   nota        VARCHAR(255),                         -- "VENTILADOR", "CARNICERIA"
   created_at  TIMESTAMPTZ   NOT NULL DEFAULT now(),
@@ -170,7 +173,7 @@ CREATE TABLE cuota (
   id         INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   egreso_id  INT           NOT NULL REFERENCES egreso(id) ON DELETE CASCADE,
   nro_cuota  SMALLINT      NOT NULL,
-  monto      NUMERIC(12,2) NOT NULL CHECK (monto > 0),
+  monto      NUMERIC(12,2) NOT NULL CHECK (monto <> 0),   -- negativo = devolución (migración 002)
   resumen_id INT REFERENCES resumen(id),
   UNIQUE (egreso_id, nro_cuota)
 );
@@ -187,7 +190,10 @@ CREATE TABLE pago (
   resumen_id INT           NOT NULL REFERENCES resumen(id),  -- siempre se paga un resumen concreto
   fecha      DATE          NOT NULL,
   monto      NUMERIC(12,2) NOT NULL CHECK (monto > 0),
-  nota       VARCHAR(255)
+  nota       VARCHAR(255),
+  -- Migración 004: el pago solo puede apuntar a un resumen de su misma tarjeta
+  -- (requiere UNIQUE (id, tarjeta_id) en resumen)
+  FOREIGN KEY (resumen_id, tarjeta_id) REFERENCES resumen (id, tarjeta_id)
 );
 
 -- Consumos, pagos y saldo de cada resumen: el dashboard es un SELECT sobre esta vista,

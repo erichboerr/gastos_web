@@ -1,3 +1,5 @@
 node_modules/
 .env
 *.log
+# Respaldos generados por la aplicación (pg_dump)
+backups/

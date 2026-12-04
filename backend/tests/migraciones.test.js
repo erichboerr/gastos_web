@@ -43,11 +43,19 @@ test('reset deja todas las tablas y vistas creadas', async () => {
   }
 });
 
-test('revertir borra todo y volver a aplicar lo recrea', async () => {
+test('revertir deshace las migraciones de a una, en orden inverso, y volver a aplicar las recrea', async () => {
+  // Orden inverso: la última aplicada es la primera en revertirse
+  assert.equal(await revertirUltima(), '004_pago_misma_tarjeta');
+  assert.equal(await revertirUltima(), '003_cuota_inicial');
+  assert.equal(await revertirUltima(), '002_montos_negativos_en_credito');
+  assert.ok((await tablasExistentes()).includes('usuario')); // la 001 todavía está
   assert.equal(await revertirUltima(), '001_esquema_inicial');
   const tras = await tablasExistentes();
   assert.ok(!tras.includes('usuario') && !tras.includes('v_resumen'));
-  assert.deepEqual(await migrarArriba(), ['001_esquema_inicial']);
+  assert.equal(await revertirUltima(), null); // nada más para revertir
+
+  assert.deepEqual(await migrarArriba(),
+    ['001_esquema_inicial', '002_montos_negativos_en_credito', '003_cuota_inicial', '004_pago_misma_tarjeta']);
   assert.ok((await tablasExistentes()).includes('egreso'));
 });
 
