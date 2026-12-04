@@ -13,6 +13,7 @@ import { ingresosRouter } from './ingresos.js';
 import { dashboardRouter } from './dashboard.js';
 import { estadisticasRouter } from './estadisticas.js';
 import { respaldosRouter } from './respaldos.js';
+import { etiquetasRouter } from './etiquetas.js';
 
 export const apiRouter = Router();
 
@@ -29,3 +30,4 @@ apiRouter.use('/ingresos', ingresosRouter);
 apiRouter.use('/dashboard', dashboardRouter);
 apiRouter.use('/estadisticas', estadisticasRouter);
 apiRouter.use('/respaldos', respaldosRouter);
+apiRouter.use('/etiquetas', etiquetasRouter);

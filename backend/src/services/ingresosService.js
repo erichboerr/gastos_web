@@ -2,24 +2,33 @@
 // sesión: un ingreso ajeno responde 404, también para el ADMIN.
 import { Op } from 'sequelize';
 import { sequelize } from '../db/sequelize.js';
-import { Ingreso } from '../models/index.js';
+import { Etiqueta, Ingreso } from '../models/index.js';
 import { aCentavos, deCentavos } from '../utils/cuotas.js';
 import { noEncontrado } from '../utils/errores.js';
 import { mesDeFecha, sumarMeses } from '../utils/fechas.js';
 import { normalizarNombre } from '../utils/texto.js';
+import { exigirUsable as exigirEtiquetaUsable } from './etiquetasService.js';
 
-const vista = (i) => ({ id: i.id, fecha: i.fecha, tipo: i.tipo, monto: i.monto });
+// Etiqueta del ingreso (ej.: «LUCÍA»), o null si no tiene
+const INCLUIR_ETIQUETA = [{ model: Etiqueta, as: 'etiqueta', attributes: ['id', 'nombre', 'color'] }];
+
+const vista = (i) => ({
+  id: i.id, fecha: i.fecha, tipo: i.tipo, monto: i.monto, etiqueta: i.etiqueta,
+});
 
 async function buscarOFallar(id, usuarioId) {
-  const ingreso = await Ingreso.findOne({ where: { id, usuarioId } });
+  const ingreso = await Ingreso.findOne({ where: { id, usuarioId }, include: INCLUIR_ETIQUETA });
   if (!ingreso) throw noEncontrado('Ingreso no encontrado');
   return ingreso;
 }
 
 // El tipo se guarda normalizado (mayúsculas, sin espacios de más), igual que el resto de los textos
-export async function crear(usuarioId, { fecha, tipo, monto }) {
-  const ingreso = await Ingreso.create({ usuarioId, fecha, tipo: normalizarNombre(tipo), monto });
-  return vista(await ingreso.reload());
+export async function crear(usuarioId, { fecha, tipo, monto, etiquetaId }) {
+  await exigirEtiquetaUsable(etiquetaId, usuarioId);
+  const ingreso = await Ingreso.create({
+    usuarioId, fecha, tipo: normalizarNombre(tipo), monto, etiquetaId: etiquetaId ?? null,
+  });
+  return vista(await buscarOFallar(ingreso.id, usuarioId));
 }
 
 export async function obtener(id, usuarioId) {
@@ -28,11 +37,15 @@ export async function obtener(id, usuarioId) {
 
 export async function modificar(id, usuarioId, cambios) {
   const ingreso = await buscarOFallar(id, usuarioId);
+  // Solo se valida la etiqueta si cambia: se puede quitar con null o corregir un ingreso viejo
+  if (cambios.etiquetaId !== undefined && cambios.etiquetaId !== ingreso.etiquetaId) {
+    await exigirEtiquetaUsable(cambios.etiquetaId, usuarioId);
+  }
   await ingreso.update({
     ...cambios,
     ...(cambios.tipo !== undefined && { tipo: normalizarNombre(cambios.tipo) }),
   });
-  return vista(await ingreso.reload());
+  return vista(await buscarOFallar(id, usuarioId));
 }
 
 export async function eliminar(id, usuarioId) {
@@ -46,6 +59,7 @@ export async function listarMes(usuarioId, { mes }) {
   const hasta = `${sumarMeses(mesDeFecha(mes), 1)}-01`; // exclusivo
   const ingresos = await Ingreso.findAll({
     where: { usuarioId, fecha: { [Op.gte]: desde, [Op.lt]: hasta } },
+    include: INCLUIR_ETIQUETA,
     order: [['fecha', 'ASC'], ['id', 'ASC']],
   });
   const total = ingresos.reduce((acum, i) => acum + aCentavos(i.monto), 0n);

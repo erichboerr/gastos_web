@@ -3,17 +3,19 @@
 // Toda consulta se filtra por el usuario de la sesión: un egreso ajeno responde 404.
 // Alta y edición corren en UNA transacción: el egreso, sus cuotas y la imputación quedan juntos o no quedan.
 import { sequelize } from '../db/sequelize.js';
-import { Comercio, Cuota, Egreso, Resumen, Tarjeta } from '../models/index.js';
+import { Comercio, Cuota, Egreso, Etiqueta, Resumen, Tarjeta } from '../models/index.js';
 import { generarCuotas } from '../utils/cuotas.js';
 import { conflicto, datosInvalidos, noEncontrado } from '../utils/errores.js';
 import { exigirComercioHabilitado } from './comerciosService.js';
 import * as contado from './contadoService.js';
 import { crearCuotasDeEgreso } from './cuotasService.js';
+import { exigirUsable as exigirEtiquetaUsable } from './etiquetasService.js';
 import { buscarPropia } from './tarjetasService.js';
 
 const INCLUIR_BASE = [
   { model: Tarjeta, as: 'tarjeta', attributes: ['id', 'nombre'] },
   { model: Comercio, as: 'comercio', attributes: ['id', 'nombre'] },
+  { model: Etiqueta, as: 'etiqueta', attributes: ['id', 'nombre', 'color'] },
 ];
 
 // Egreso con todas sus cuotas y el resumen de cada una (una sola consulta)
@@ -38,6 +40,7 @@ function vista(egreso) {
     medio: egreso.medio,
     tarjeta: egreso.tarjeta,
     comercio: egreso.comercio,
+    etiqueta: egreso.etiqueta, // null si no tiene
     fecha: egreso.fecha,
     monto: egreso.monto,
     cuotas: egreso.cuotas,
@@ -81,15 +84,16 @@ function validarCuotas({ monto, cuotas, cuotaInicial }) {
 
 export async function crear(usuarioId, datos) {
   if (datos.medio === 'CONTADO') return contado.crear(usuarioId, datos);
-  const { tarjetaId, comercioId, fecha, monto, cuotas, cuotaInicial, nota } = datos;
+  const { tarjetaId, comercioId, fecha, monto, cuotas, cuotaInicial, nota, etiquetaId } = datos;
   await exigirTarjetaHabilitada(tarjetaId, usuarioId);
   await exigirComercioHabilitado(comercioId);
+  await exigirEtiquetaUsable(etiquetaId, usuarioId);
   validarCuotas({ monto, cuotas, cuotaInicial });
 
   const id = await sequelize.transaction(async (t) => {
     const egreso = await Egreso.create({
       usuarioId, medio: 'CREDITO', tarjetaId, comercioId, fecha, monto, cuotas, cuotaInicial,
-      nota: nota || null,
+      nota: nota || null, etiquetaId: etiquetaId ?? null,
     }, { transaction: t });
     await crearCuotasDeEgreso(egreso, { transaction: t });
     return egreso.id;
@@ -114,6 +118,10 @@ export async function modificar(id, usuarioId, cambios) {
   }
   if (cambios.comercioId !== undefined && cambios.comercioId !== actual.comercioId) {
     await exigirComercioHabilitado(cambios.comercioId);
+  }
+  // Igual con la etiqueta: solo se valida si cambia (poder quitarla con null o corregir una compra vieja)
+  if (cambios.etiquetaId !== undefined && cambios.etiquetaId !== actual.etiquetaId) {
+    await exigirEtiquetaUsable(cambios.etiquetaId, usuarioId);
   }
   const final = {
     monto: cambios.monto ?? actual.monto,
@@ -159,6 +167,7 @@ export async function sinResumen(usuarioId, { tarjetaId } = {}) {
     id: e.id,
     tarjeta: e.tarjeta,
     comercio: e.comercio,
+    etiqueta: e.etiqueta,
     fecha: e.fecha,
     monto: e.monto,
     cuotas: e.cuotas,
