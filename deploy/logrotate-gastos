@@ -1,0 +1,12 @@
+# Rotación de los logs de la API (se copia a /etc/logrotate.d/gastos_web).
+# Incluye las líneas de AUDITORIA: se guardan 8 semanas comprimidas.
+/var/log/gastos_web/*.log {
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    # copytruncate evita tener que reiniciar PM2 para que reabra el archivo
+    copytruncate
+}

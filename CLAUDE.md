@@ -203,8 +203,8 @@ gastos_web/
 ## Servidor del hogar (sprint 18)
 
 - **Equipo:** mini PC Asus PB60 (i3, 4 GB de RAM, SSD de 256 GB) con Ubuntu Server 26.04.1, IP fija `192.168.1.50`, acceso como `gastos.local` (mDNS con `avahi`). Sin salida a internet salvo una ventana mensual de actualización.
-- **Guía de instalación:** `deploy/GUIA_SERVIDOR.md` (parte 1, tarea 18.1: instalación, SSH con clave, `ufw`, `chrony`, PostgreSQL en `localhost`). Los archivos de despliegue (Nginx, PM2, `.env` de producción) van en `deploy/`.
-- Se quiere **HTTPS con certificado local** (`mkcert`); con él `COOKIE_SECURE=true`.
+- **Guía de instalación:** `deploy/GUIA_SERVIDOR.md` (parte 1, tarea 18.1: instalación, SSH con clave, `ufw`, `chrony`, PostgreSQL en `localhost`). Parte 2 (tarea 18.2) en `deploy/GUIA_SERVIDOR_2.md`, con `nginx-gastos.conf`, `ecosystem.config.cjs` (PM2, una sola instancia por el programador de backups), `logrotate-gastos` y `env.produccion.example`. El frontend se compila en la PC y se copia `dist/` por `scp`; el servidor solo corre el backend. `index.html` se sirve sin caché para evitar un frontend viejo en el navegador.
+- **HTTPS con certificado local** (`mkcert`, generado en la PC de Erich y copiado al servidor; la CA se instala en cada dispositivo); con él `COOKIE_SECURE=true`.
 
 ## Comandos (desde `backend/`)
 
