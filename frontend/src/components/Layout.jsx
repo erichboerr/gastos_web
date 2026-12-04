@@ -10,6 +10,7 @@ import {
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
+import { BotonTema } from './BotonTema.jsx';
 
 // Secciones principales (van en la barra del celular)
 const PRINCIPALES = [
@@ -127,6 +128,10 @@ export function Layout() {
       </aside>
 
       <main className="mx-auto w-full max-w-4xl px-4 pb-28 pt-6 md:px-8 md:pb-10 md:pt-10">
+        {/* Interruptor de tema, arriba a la derecha */}
+        <div className="no-imprimir -mt-2 mb-2 flex justify-end md:-mt-4">
+          <BotonTema />
+        </div>
         <Outlet />
       </main>
 

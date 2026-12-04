@@ -4,8 +4,11 @@
 @import "@fontsource-variable/hanken-grotesk";
 @import "tailwindcss";
 
-/* Colores como variables: el modo oscuro solo redefine estos valores */
+/* Colores como variables: el modo oscuro solo redefine estos valores.
+   Tema: sin elección guardada manda el del sistema (prefers-color-scheme); el botón del marco fija
+   `data-tema="claro"` u `data-tema="oscuro"` en <html> y eso gana sobre el sistema. */
 :root {
+  color-scheme: light; /* controles nativos (fechas, barras de desplazamiento) acordes al tema */
   --papel: #f2f5f3;        /* fondo de la app: gris verdoso frío */
   --superficie: #ffffff;   /* tarjetas y formularios */
   --tinta: #15222c;        /* texto principal: azul tinta, no negro puro */
@@ -19,8 +22,10 @@
   --ok: #1d7a4b;
 }
 
+/* Oscuro por el sistema, salvo que se haya elegido «claro» a mano */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
     --papel: #0f1a21;
     --superficie: #17252e;
     --tinta: #e6edf0;
@@ -33,6 +38,22 @@
     --alerta: #ef7f76;
     --ok: #62c58f;
   }
+}
+
+/* Oscuro elegido a mano (mismos valores que el bloque anterior) */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --papel: #0f1a21;
+  --superficie: #17252e;
+  --tinta: #e6edf0;
+  --tinta-suave: #9aabb5;
+  --linea: #2b3d48;
+  --primario: #3fb3a6;
+  --primario-fuerte: #5cc6ba;
+  --sobre-primario: #0b1a1f;
+  --marcador: #e8b44a;
+  --alerta: #ef7f76;
+  --ok: #62c58f;
 }
 
 @theme inline {
