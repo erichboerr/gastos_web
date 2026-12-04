@@ -132,7 +132,7 @@ Surge de la auditoría de seguridad e higiene. Todo se prueba en localhost, para
 
 - [ ] **18.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
 - [~] **18.2 Despliegue.** _(archivos y guía listos en `deploy/`; falta probarlos en el servidor)_ Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`), decidido por Erich; también habilita instalar como PWA.
-- [ ] **18.3 Copia de los backups a otro equipo.** El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups a otro equipo, porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
+- [~] **18.3 Copia de los backups a otro equipo.** _(Erich eligió copiarlos a su PC a mano con `deploy/copiar-backups.ps1`; falta la prueba de restauración documentada)_ El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups a otro equipo, porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
 
 ### Sprint 19 — Cierre del proyecto
 
