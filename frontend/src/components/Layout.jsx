@@ -8,7 +8,7 @@ import {
   PanelLeftOpen, Scale, Tags, Users,
 } from 'lucide-react';
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth.js';
 import { BotonTema } from './BotonTema.jsx';
 
@@ -59,6 +59,8 @@ const claseBarra = ({ isActive }) =>
 export function Layout() {
   const { usuario, cerrarSesion } = useAuth();
   const navegar = useNavigate();
+  // El inicio es más ancho: sus cards van de a dos por fila desde tablet; el resto mantiene su ancho de lectura
+  const enInicio = useLocation().pathname === '/';
   const secundarias = SECUNDARIAS.filter((s) => !s.soloAdmin || usuario.rol === 'ADMIN');
   const [contraida, setContraida] = useState(leerContraida);
   const rail = claseRail(contraida);
@@ -128,7 +130,7 @@ export function Layout() {
         </div>
       </aside>
 
-      <main className="mx-auto w-full max-w-4xl px-4 pb-28 pt-6 md:px-8 md:pb-10 md:pt-10">
+      <main className={`mx-auto w-full px-4 pb-28 pt-6 md:px-8 md:pb-10 md:pt-10 ${enInicio ? 'max-w-6xl' : 'max-w-4xl'}`}>
         {/* Interruptor de tema, arriba a la derecha */}
         <div className="no-imprimir -mt-2 mb-2 flex justify-end md:-mt-4">
           <BotonTema />
