@@ -202,11 +202,12 @@ describe('cuenta corriente (saldos)', () => {
 
   beforeEach(async () => {
     lucia = (await nueva()).cuerpo.etiqueta;
-    // Resumen de octubre: vence 5/11. Resumen de noviembre: vence 5/12. No hay resumen de diciembre.
+    // Resumen de octubre (mes 10, vence 5/11) y de noviembre (mes 11, vence 5/12). No hay resumen de diciembre.
+    // El crédito cuenta en el mes del resumen (consumo), NO en el del vencimiento: el de noviembre pesa en noviembre.
     await resumen('2026-10-20', '2026-11-05');
     await resumen('2026-11-20', '2026-12-05');
-    await credito({ fecha: '2026-10-10', monto: 1000, etiquetaId: lucia.id });            // vence 5/11
-    await credito({ fecha: '2026-11-10', monto: 600, cuotas: 2, etiquetaId: lucia.id }); // 300 vence 5/12; 300 sin resumen
+    await credito({ fecha: '2026-10-10', monto: 1000, etiquetaId: lucia.id });            // resumen de octubre
+    await credito({ fecha: '2026-11-10', monto: 600, cuotas: 2, etiquetaId: lucia.id }); // 300 en el resumen de noviembre; 300 sin resumen
     await credito({ fecha: '2026-10-11', monto: 999 });                                   // sin etiqueta: no cuenta
     await contado({ fecha: '2026-11-15', monto: 250, etiquetaId: lucia.id });
     await contado({ fecha: '2026-12-02', monto: 100, etiquetaId: lucia.id });
@@ -215,35 +216,38 @@ describe('cuenta corriente (saldos)', () => {
     await ingreso({ fecha: '2026-11-21', monto: 5000 });                                   // sin etiqueta: no cuenta
   });
 
-  test('noviembre: el crédito cuenta al vencer su resumen, el contado y los ingresos por su fecha', async () => {
+  test('noviembre: el crédito cuenta en el mes de su resumen (no al vencer), el contado y los ingresos por su fecha', async () => {
     const r = await saldos('2026-11');
     assert.equal(r.estado, 200);
     assert.equal(r.cuerpo.mes, '2026-11-01');
     const l = await deLucia('2026-11');
-    assert.deepEqual(l.mes, { credito: '1000.00', contado: '250.00', gastos: '1250.00', ingresos: '700.00', saldo: '550.00' });
-    // Hasta noviembre no hay nada anterior: el acumulado coincide con el mes
-    assert.deepEqual(l.acumulado, l.mes);
+    // El resumen de noviembre vence en diciembre, pero su consumo es de noviembre
+    assert.deepEqual(l.mes, { credito: '300.00', contado: '250.00', gastos: '550.00', ingresos: '700.00', saldo: '-150.00' });
+    // El acumulado arrastra octubre
+    assert.deepEqual(l.acumulado, {
+      credito: '1300.00', contado: '250.00', gastos: '1550.00', ingresos: '700.00', saldo: '850.00',
+    });
     assert.equal(l.cuotasSinResumen, 1);
   });
 
-  test('diciembre: el mes muestra lo de diciembre y el acumulado arrastra lo anterior', async () => {
+  test('diciembre: sin resumen de diciembre no hay crédito del mes, y el acumulado arrastra lo anterior', async () => {
     const l = await deLucia('2026-12');
-    assert.deepEqual(l.mes, { credito: '300.00', contado: '100.00', gastos: '400.00', ingresos: '50.00', saldo: '350.00' });
+    assert.deepEqual(l.mes, { credito: '0.00', contado: '100.00', gastos: '100.00', ingresos: '50.00', saldo: '50.00' });
     assert.deepEqual(l.acumulado, {
       credito: '1300.00', contado: '350.00', gastos: '1650.00', ingresos: '750.00', saldo: '900.00',
     });
   });
 
-  test('octubre: todavía no venció nada y no cuenta lo posterior', async () => {
+  test('octubre: cuenta el resumen de octubre y no lo posterior', async () => {
     const l = await deLucia('2026-10');
-    assert.deepEqual(l.mes, { credito: '0.00', contado: '0.00', gastos: '0.00', ingresos: '0.00', saldo: '0.00' });
+    assert.deepEqual(l.mes, { credito: '1000.00', contado: '0.00', gastos: '1000.00', ingresos: '0.00', saldo: '1000.00' });
     assert.deepEqual(l.acumulado, l.mes);
   });
 
   test('si la persona dio de más, el saldo es negativo (a favor de ella)', async () => {
     await ingreso({ fecha: '2026-11-25', monto: 1000, etiquetaId: lucia.id });
     const l = await deLucia('2026-11');
-    assert.equal(l.mes.saldo, '-450.00'); // 1250 − 1700
+    assert.equal(l.mes.saldo, '-1150.00'); // 550 − 1700
   });
 
   test('una etiqueta dada de baja desaparece si no tiene movimientos y se queda si los tiene', async () => {

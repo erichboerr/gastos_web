@@ -140,7 +140,7 @@ Extras del mismo pedido, ya hechos: botón de tema claro/oscuro (sol y luna) arr
 
 - [x] **19.1 Etiquetas en el backend.** Migración 005 (`etiqueta` propia de cada usuario, con nombre y color; `etiqueta_id` opcional en egresos e ingresos con clave foránea compuesta que impide usar una etiqueta ajena), CRUD con baja soft en `/api/etiquetas` y `etiquetaId` en altas y ediciones de crédito, contado e ingresos. Criterio: una etiqueta ajena responde 404, una de baja 409 `ETIQUETA_DE_BAJA`. _(Tests escritos; falta correrlos contra PostgreSQL.)_
 - [x] **19.2 Etiquetas en pantalla.** Selector opcional en los formularios de egreso e ingreso; filas resaltadas con chip de nombre en Débito/Efectivo, Ingresos y detalle de tarjeta (tema claro: fondo de color con letra oscura; tema oscuro: letra del color). Criterio: el color nunca es la única pista (siempre se lee el nombre).
-- [x] **19.3 Cuentas por etiqueta.** `GET /api/etiquetas/saldos?mes=` y pantalla `/etiquetas`: por etiqueta, gastos (crédito por el mes en que vence su resumen, contado por fecha) menos ingresos = lo que te debe, del mes y acumulado; aviso de cuotas sin resumen; alta, edición, color, baja y reactivación. Criterio: los saldos salen en una cantidad fija de consultas y se suman en centavos.
+- [x] **19.3 Cuentas por etiqueta.** `GET /api/etiquetas/saldos?mes=` y pantalla `/etiquetas`: por etiqueta, gastos (crédito por el mes del resumen donde se consumió, contado por fecha) menos ingresos = lo que te debe, del mes y acumulado; aviso de cuotas sin resumen; alta, edición, color, baja y reactivación. Criterio: los saldos salen en una cantidad fija de consultas y se suman en centavos.
 
 ### Sprint 20 — Cierre del proyecto
 

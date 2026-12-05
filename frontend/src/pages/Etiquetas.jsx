@@ -1,5 +1,5 @@
 // Cuentas por etiqueta (cuenta corriente): cuánto debe cada persona a fin de mes.
-//   · Gastos de la etiqueta (crédito por el mes en que VENCE su resumen, contado por su fecha) menos
+//   · Gastos de la etiqueta (crédito por el mes del resumen en que se CONSUMIÓ, contado por su fecha) menos
 //     los ingresos con la misma etiqueta (lo que ya te dio) = saldo.
 //     Saldo positivo → «te debe»; negativo → «saldo a favor» de esa persona.
 //   · Se muestra el saldo ACUMULADO (arrastra meses anteriores: es lo que realmente falta) y el del mes.
@@ -122,7 +122,7 @@ function CuentaEtiqueta({ e, mes, onEditar, onCambiarEstado }) {
 
       <dl className="space-y-1 border-t border-linea pt-3">
         <p className="pb-1 text-xs font-medium uppercase tracking-wide text-tinta-suave first-letter:uppercase">{nombreDeMes(mes)}</p>
-        <Linea rotulo="Crédito que vence" valor={e.mes.credito} />
+        <Linea rotulo="Crédito (consumo del mes)" valor={e.mes.credito} />
         <Linea rotulo="Débito/Efectivo" valor={e.mes.contado} />
         <Linea rotulo="Ingresos (lo que ya dio)" valor={e.mes.ingresos} />
         <div className="flex items-baseline justify-between gap-3 border-t border-linea pt-1">

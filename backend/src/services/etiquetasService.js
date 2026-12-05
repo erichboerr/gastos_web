@@ -101,8 +101,10 @@ function bloque({ credito, contado, ingresos }) {
 }
 
 // Saldos de todas las etiquetas del usuario para el mes M. Cantidad FIJA de consultas (4), sin importar
-// cuántas etiquetas haya. Criterios (los mismos que usa el dashboard para «Egresos»):
-//   · crédito:  cada cuota cuenta en el mes del VENCIMIENTO de su resumen (cuando se paga)
+// cuántas etiquetas haya. Criterios:
+//   · crédito:  cada cuota cuenta en el mes (`resumen.mes`) del resumen al que está imputada, es decir
+//               cuando se CONSUMIÓ (igual que la estadística por categoría), no cuando se paga el resumen:
+//               lo que una persona le debe al usuario nace al comprar, y el vencimiento solo mueve el efectivo
 //   · contado:  por su fecha
 //   · ingresos: por su fecha
 // `mes` es solo lo de M; `acumulado` suma todo hasta el fin de M (es la deuda real, arrastra meses anteriores).
@@ -116,8 +118,8 @@ export async function saldos(usuarioId, { mes }) {
     Etiqueta.findAll({ where: { usuarioId }, order: [[fn('lower', col('nombre')), 'ASC'], ['id', 'ASC']] }),
     consultar(
       `SELECT e.etiqueta_id,
-              SUM(c.monto) FILTER (WHERE r.fecha_vencimiento < :hasta) AS acumulado,
-              SUM(c.monto) FILTER (WHERE r.fecha_vencimiento >= :desde AND r.fecha_vencimiento < :hasta) AS mes,
+              SUM(c.monto) FILTER (WHERE r.mes < :hasta) AS acumulado,
+              SUM(c.monto) FILTER (WHERE r.mes >= :desde AND r.mes < :hasta) AS mes,
               COUNT(*) FILTER (WHERE c.resumen_id IS NULL) AS sin_resumen
          FROM egreso e
          JOIN cuota c ON c.egreso_id = e.id
