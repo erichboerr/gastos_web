@@ -5,7 +5,7 @@
 // elección se recuerda en este navegador.
 import {
   Banknote, ChartPie, CreditCard, DatabaseBackup, Ellipsis, HandCoins, House, KeyRound, LogOut, PanelLeftClose,
-  PanelLeftOpen, Tags, Users,
+  PanelLeftOpen, Scale, Tags, Users,
 } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
@@ -22,6 +22,7 @@ const PRINCIPALES = [
 // Secciones secundarias (en pantallas grandes van en la columna; en el celular, dentro de "Más")
 const SECUNDARIAS = [
   { a: '/estadisticas', texto: 'Estadísticas', Icono: ChartPie },
+  { a: '/etiquetas', texto: 'Cuentas por etiqueta', corto: 'Cuentas', Icono: Scale },
   { a: '/catalogo', texto: 'Catálogo', Icono: Tags, soloAdmin: true },
   { a: '/usuarios', texto: 'Usuarios', Icono: Users, soloAdmin: true },
   { a: '/respaldos', texto: 'Respaldos', Icono: DatabaseBackup, soloAdmin: true },

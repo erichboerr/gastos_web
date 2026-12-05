@@ -11,6 +11,7 @@ import Contado from './pages/Contado.jsx';
 import DetalleTarjeta from './pages/DetalleTarjeta.jsx';
 import CambiarPassword from './pages/CambiarPassword.jsx';
 import Estadisticas from './pages/Estadisticas.jsx';
+import Etiquetas from './pages/Etiquetas.jsx';
 import Ingresos from './pages/Ingresos.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Login from './pages/Login.jsx';
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/tarjetas/:id/detalle/:resumenId" element={<DetalleTarjeta />} />
           <Route path="/ingresos" element={<Ingresos />} />
           <Route path="/estadisticas" element={<Estadisticas />} />
+          <Route path="/etiquetas" element={<Etiquetas />} />
           <Route path="/mas" element={<Mas />} />
         </Route>
       </Route>

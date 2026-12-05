@@ -221,6 +221,8 @@ CREATE TABLE ingreso (
 CREATE INDEX idx_ingreso_usuario_fecha ON ingreso (usuario_id, fecha);
 ```
 
+**Etiquetas (migración 005, `backend/migrations/005_etiquetas.up.sql`):** tabla `etiqueta` propia de cada usuario (`nombre` CITEXT único por usuario, `color` entre azul, verde, ámbar, rojo y violeta, `habilitado` para la baja soft) y columna opcional `etiqueta_id` en `egreso` e `ingreso`. Igual que con las tarjetas, la referencia es una **clave foránea compuesta** `(etiqueta_id, usuario_id)`: la base impide que un movimiento use una etiqueta de otro usuario. Con `etiqueta_id` en NULL la clave no se evalúa.
+
 ---
 
 ## 4. Reglas que NO resuelve el esquema (van en la API)

@@ -2,10 +2,12 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import * as etiquetasApi from '../src/api/etiquetas.js';
 import * as api from '../src/api/ingresos.js';
 import Ingresos from '../src/pages/Ingresos.jsx';
 import { hoy, mesActual, sumarMeses } from '../src/utils/fechas.js';
 
+vi.mock('../src/api/etiquetas.js');
 vi.mock('../src/api/ingresos.js');
 
 const errorApi = (mensaje) => Object.assign(new Error(mensaje), { response: { data: { error: mensaje } } });
@@ -19,6 +21,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   api.listarIngresos.mockResolvedValue(mes([sueldo, extra], '1550000.50'));
   api.tiposDeIngreso.mockResolvedValue(['SUELDO', 'EXTRA']);
+  etiquetasApi.listarEtiquetas.mockResolvedValue([]);
 });
 
 describe('ingresos', () => {
@@ -65,7 +68,7 @@ describe('ingresos', () => {
     await u.type(within(dialogo).getByLabelText('Importe'), '25000,5');
     await u.click(within(dialogo).getByRole('button', { name: 'Guardar ingreso' }));
 
-    await waitFor(() => expect(api.crearIngreso).toHaveBeenCalledWith({ fecha: hoy(), tipo: 'EXTRA', monto: '25000.5' }));
+    await waitFor(() => expect(api.crearIngreso).toHaveBeenCalledWith({ fecha: hoy(), tipo: 'EXTRA', monto: '25000.5', etiquetaId: null }));
     // Tras guardar se vuelve a pedir el mes
     await waitFor(() => expect(api.listarIngresos).toHaveBeenCalledTimes(2));
   });
@@ -131,7 +134,7 @@ describe('ingresos', () => {
     await u.clear(importe);
     await u.type(importe, '1600000');
     await u.click(within(dialogo).getByRole('button', { name: 'Guardar cambios' }));
-    await waitFor(() => expect(api.modificarIngreso).toHaveBeenCalledWith(1, { fecha: sueldo.fecha, tipo: 'SUELDO', monto: '1600000' }));
+    await waitFor(() => expect(api.modificarIngreso).toHaveBeenCalledWith(1, { fecha: sueldo.fecha, tipo: 'SUELDO', monto: '1600000', etiquetaId: null }));
   });
 
   test('borrar pide confirmación y elimina el ingreso', async () => {

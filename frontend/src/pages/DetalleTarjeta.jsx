@@ -17,6 +17,7 @@ import * as api from '../api/tarjetas.js';
 import { Confirmar, Dialogo } from '../components/Dialogo.jsx';
 import FormularioEgreso from '../components/FormularioEgreso.jsx';
 import FormularioPago from '../components/FormularioPago.jsx';
+import EtiquetaChip from '../components/EtiquetaChip.jsx';
 import { Aviso, Boton, Encabezado, Marca } from '../components/ui.jsx';
 import { esPositivo, formatearPesos } from '../utils/dinero.js';
 import { mensajeDeError } from '../utils/errores.js';
@@ -161,17 +162,18 @@ export default function DetalleTarjeta() {
             {detalle.filas.map((f) => {
               const titulo = f.tipo === 'PAGO' ? 'Pago' : f.comercio.nombre;
               return (
-                <li key={f.tipo === 'PAGO' ? `p${f.pagoId}` : `e${f.egresoId}-${f.nroCuota}`} className="flex flex-wrap items-center justify-between gap-3 p-4">
+                <li key={f.tipo === 'PAGO' ? `p${f.pagoId}` : `e${f.egresoId}-${f.nroCuota}`} data-etiqueta={f.etiqueta?.color} className={`flex flex-wrap items-center justify-between gap-3 p-4 ${f.etiqueta ? 'fila-etiqueta' : ''}`}>
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold">{titulo}</span>
+                      <span className="texto-etiqueta font-semibold">{titulo}</span>
+                      <EtiquetaChip etiqueta={f.etiqueta} />
                       <EtiquetaTipo fila={f} />
                       {f.tipo !== 'PAGO' && f.monto.startsWith('-') && <Marca tono="primario">Devolución</Marca>}
                     </p>
                     <p className="text-sm text-tinta-suave">{formatearFecha(f.fecha)}{f.nota && ` · ${f.nota}`}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`cifras mr-1 text-lg font-semibold ${f.tipo === 'PAGO' ? 'text-ok' : ''}`}>{formatearPesos(f.monto)}</span>
+                    <span className={`cifras mr-1 text-lg font-semibold ${f.tipo === 'PAGO' ? 'text-ok' : 'texto-etiqueta'}`}>{formatearPesos(f.monto)}</span>
                     <div className="no-imprimir flex gap-2">
                     <Boton
                       variante="secundario"
