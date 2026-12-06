@@ -50,11 +50,23 @@ sudo apt install -y nginx git build-essential python3
 node -v
 ```
 
-Si `node -v` no existe o es menor que 20, instalá la versión LTS actual (el sitio oficial indica el comando para
-Ubuntu en nodejs.org → *Download* → *Linux* → *apt*). Luego PM2:
+Si `node -v` no existe o es menor que 20, instalá Node.js con el repositorio oficial de NodeSource (cada comando va
+en su propia línea; el servidor necesita internet en este momento):
+
+```bash
+sudo apt update
+sudo apt install -y curl ca-certificates
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt install -y nodejs
+node -v
+```
+
+El `24.x` es la versión LTS: si en [nodejs.org](https://nodejs.org) figura otra LTS más nueva, cambiá ese número. La
+aplicación pide 20 o superior. Luego PM2:
 
 ```bash
 sudo npm install -g pm2
+pm2 -v
 ```
 
 ## 3. Código y carpetas
