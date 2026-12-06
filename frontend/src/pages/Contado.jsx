@@ -4,6 +4,7 @@ import { Check, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, Undo2 } from 'l
 import { useCallback, useEffect, useState } from 'react';
 import * as api from '../api/egresos.js';
 import { Confirmar, Dialogo } from '../components/Dialogo.jsx';
+import EtiquetaChip from '../components/EtiquetaChip.jsx';
 import FormularioEgreso from '../components/FormularioEgreso.jsx';
 import { Aviso, Boton, Encabezado, Marca } from '../components/ui.jsx';
 import { formatearPesos } from '../utils/dinero.js';
@@ -84,10 +85,11 @@ export default function Contado() {
           )}
           <ul className="divide-y divide-linea rounded-xl border border-linea bg-superficie empty:hidden">
             {datos.egresos.map((e) => (
-              <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+              <li key={e.id} data-etiqueta={e.etiqueta?.color} className={`flex flex-wrap items-center justify-between gap-3 p-4 ${e.etiqueta ? 'fila-etiqueta' : ''}`}>
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">{e.comercio.nombre}</span>
+                    <span className="texto-etiqueta font-semibold">{e.comercio.nombre}</span>
+                    <EtiquetaChip etiqueta={e.etiqueta} />
                     {e.pagado ? <Marca tono="primario">Pagado</Marca> : <Marca tono="aviso">Pendiente</Marca>}
                   </p>
                   <p className="text-sm text-tinta-suave">
@@ -95,7 +97,7 @@ export default function Contado() {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="cifras mr-1 text-lg font-semibold">{formatearPesos(e.monto)}</span>
+                  <span className="cifras texto-etiqueta mr-1 text-lg font-semibold">{formatearPesos(e.monto)}</span>
                   <Boton
                     variante={e.pagado ? 'secundario' : 'primario'}
                     chico

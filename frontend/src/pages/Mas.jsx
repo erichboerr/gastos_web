@@ -1,5 +1,5 @@
 // "Más": lo que no entra en la barra inferior del celular (en pantallas grandes está en la columna lateral).
-import { ChartPie, DatabaseBackup, KeyRound, LogOut, Tags, Users } from 'lucide-react';
+import { ChartPie, DatabaseBackup, KeyRound, LogOut, Scale, Tags, Users } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Encabezado } from '../components/ui.jsx';
 import { useAuth } from '../context/useAuth.js';
@@ -21,6 +21,7 @@ export default function Mas() {
       <p className="mb-2 text-sm text-tinta-suave">Sesión de {usuario.nombre}</p>
       <nav aria-label="Más opciones">
         <Link to="/estadisticas" className={fila}><ChartPie className="size-5 text-primario" aria-hidden="true" />Estadísticas</Link>
+        <Link to="/etiquetas" className={fila}><Scale className="size-5 text-primario" aria-hidden="true" />Cuentas por etiqueta</Link>
         {usuario.rol === 'ADMIN' && (
           <>
             <Link to="/catalogo" className={fila}><Tags className="size-5 text-primario" aria-hidden="true" />Catálogo</Link>

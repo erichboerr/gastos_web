@@ -22,9 +22,11 @@ import { formatearFecha, mesActual, nombreDeMes, sumarMeses } from '../utils/fec
 const claseEnlace = 'inline-flex min-h-10 items-center gap-2 rounded-lg border border-linea bg-superficie px-3.5 text-sm font-semibold hover:bg-papel';
 
 // Una cifra con su título (consumos, pagos, resta...)
-function Dato({ titulo, valor, clase = '' }) {
+function Dato({ titulo, valor, clase = '', apilable = false }) {
   return (
-    <div>
+    // `apilable` (datos dentro de una card): en card angosta (md+) rótulo e importe van en una misma línea;
+    // si entran en columnas, uno sobre otro. El encabezado del mes no es apilable.
+    <div className={apilable ? 'md:flex md:items-baseline md:justify-between md:@md:block' : ''}>
       <dt className="text-sm text-tinta-suave">{titulo}</dt>
       <dd className={`cifras text-lg font-semibold ${clase}`}>{formatearPesos(valor)}</dd>
     </div>
@@ -53,7 +55,7 @@ function CardTarjeta({ tarjeta: t, mes, onPagar }) {
   const { aAbonar, consumoDelMes } = t;
   const mesTexto = nombreDeMes(mes);
   return (
-    <article aria-label={t.nombre} className="space-y-4 rounded-xl border border-linea bg-superficie p-4">
+    <article aria-label={t.nombre} className="@container h-full space-y-4 rounded-xl border border-linea bg-superficie p-4">
       <header className="flex flex-wrap items-center gap-2">
         <CreditCard className="size-5 shrink-0 text-primario" aria-hidden="true" />
         <h3 className="font-display text-xl font-semibold">{t.nombre}</h3>
@@ -66,10 +68,11 @@ function CardTarjeta({ tarjeta: t, mes, onPagar }) {
         <h4 className="text-sm font-semibold uppercase tracking-wide text-tinta-suave">A abonar este mes</h4>
         {aAbonar ? (
           <>
-            <dl className="grid grid-cols-3 gap-3">
-              <Dato titulo="Consumos" valor={aAbonar.consumos} />
-              <Dato titulo="Pagos" valor={aAbonar.pagos} clase="text-ok" />
-              <Dato titulo="Resta" valor={aAbonar.resta} clase={esPositivo(aAbonar.resta) ? 'text-alerta' : 'text-ok'} />
+            {/* Con dos cards por fila (md+) la card puede ser angosta: apila los datos si no entran en 3 columnas */}
+            <dl className="grid grid-cols-3 gap-3 md:grid-cols-1 md:@md:grid-cols-3">
+              <Dato apilable titulo="Consumos" valor={aAbonar.consumos} />
+              <Dato apilable titulo="Pagos" valor={aAbonar.pagos} clase="text-ok" />
+              <Dato apilable titulo="Resta" valor={aAbonar.resta} clase={esPositivo(aAbonar.resta) ? 'text-alerta' : 'text-ok'} />
             </dl>
             <p className="text-sm text-tinta-suave">
               Resumen de <span className="first-letter:uppercase">{nombreDeMes(aAbonar.mes)}</span> · vence el {formatearFecha(aAbonar.fechaVencimiento)}
@@ -117,7 +120,7 @@ function CardTarjeta({ tarjeta: t, mes, onPagar }) {
 // Débito/Efectivo del mes: cuánto hay, cuánto se pagó y cuánto falta
 function CardContado({ contado, mes }) {
   return (
-    <article aria-label="Débito/Efectivo" className="space-y-4 rounded-xl border border-linea bg-superficie p-4">
+    <article aria-label="Débito/Efectivo" className="@container h-full space-y-4 rounded-xl border border-linea bg-superficie p-4">
       <header className="flex items-center gap-2">
         <Wallet className="size-5 shrink-0 text-primario" aria-hidden="true" />
         <h3 className="font-display text-xl font-semibold">Débito/Efectivo</h3>
@@ -126,10 +129,10 @@ function CardContado({ contado, mes }) {
         <p className="text-sm text-tinta-suave">No hay gastos cargados en {nombreDeMes(mes)}.</p>
       ) : (
         <>
-          <dl className="grid grid-cols-3 gap-3">
-            <Dato titulo="Total" valor={contado.total} />
-            <Dato titulo="Pagado" valor={contado.pagado} clase="text-ok" />
-            <Dato titulo="Pendiente" valor={contado.pendiente} />
+          <dl className="grid grid-cols-3 gap-3 md:grid-cols-1 md:@md:grid-cols-3">
+            <Dato apilable titulo="Total" valor={contado.total} />
+            <Dato apilable titulo="Pagado" valor={contado.pagado} clase="text-ok" />
+            <Dato apilable titulo="Pendiente" valor={contado.pendiente} />
           </dl>
           <p className="text-sm text-tinta-suave">
             {contado.pendientes === 0
@@ -197,9 +200,9 @@ export default function Inicio() {
 
           <EncabezadoDelMes encabezado={datos.encabezado} />
 
-          <div className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2">
             {datos.tarjetas.length === 0 && (
-              <p className="text-tinta-suave">
+              <p className="text-tinta-suave md:col-span-2">
                 Todavía no tenés tarjetas con movimientos para mostrar. Creá una desde <Link to="/tarjetas" className="font-semibold underline">Tarjetas</Link>.
               </p>
             )}

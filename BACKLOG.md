@@ -134,11 +134,19 @@ Surge de la auditoría de seguridad e higiene. Todo se prueba en localhost, para
 - [~] **18.2 Despliegue.** _(archivos y guía listos en `deploy/`; falta probarlos en el servidor)_ Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`), decidido por Erich; también habilita instalar como PWA.
 - [~] **18.3 Copia de los backups a otro equipo.** _(Erich eligió copiarlos a su PC a mano con `deploy/copiar-backups.ps1`; falta la prueba de restauración documentada)_ El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups a otro equipo, porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
 
-### Sprint 19 — Cierre del proyecto
+### Sprint 19 — Etiquetas y cuentas por persona (pedido por Erich el 04/12/2026, para la v1.0.0)
 
-- [ ] **19.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
-- [ ] **19.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
-- [ ] **19.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
+Extras del mismo pedido, ya hechos: botón de tema claro/oscuro (sol y luna) arriba a la derecha y columna lateral contraíble.
+
+- [x] **19.1 Etiquetas en el backend.** Migración 005 (`etiqueta` propia de cada usuario, con nombre y color; `etiqueta_id` opcional en egresos e ingresos con clave foránea compuesta que impide usar una etiqueta ajena), CRUD con baja soft en `/api/etiquetas` y `etiquetaId` en altas y ediciones de crédito, contado e ingresos. Criterio: una etiqueta ajena responde 404, una de baja 409 `ETIQUETA_DE_BAJA`. _(Tests escritos; falta correrlos contra PostgreSQL.)_
+- [x] **19.2 Etiquetas en pantalla.** Selector opcional en los formularios de egreso e ingreso; filas resaltadas con chip de nombre en Débito/Efectivo, Ingresos y detalle de tarjeta (tema claro: fondo de color con letra oscura; tema oscuro: letra del color). Criterio: el color nunca es la única pista (siempre se lee el nombre).
+- [x] **19.3 Cuentas por etiqueta.** `GET /api/etiquetas/saldos?mes=` y pantalla `/etiquetas`: por etiqueta, gastos (crédito por el mes del resumen donde se consumió, contado por fecha) menos ingresos = lo que te debe, del mes y acumulado; aviso de cuotas sin resumen; alta, edición, color, baja y reactivación. Criterio: los saldos salen en una cantidad fija de consultas y se suman en centavos.
+
+### Sprint 20 — Cierre del proyecto
+
+- [ ] **20.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
+- [ ] **20.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
+- [ ] **20.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
 
 ---
 

@@ -20,6 +20,8 @@ export const Egreso = sequelize.define('egreso', {
   cuotaInicial: { type: DataTypes.SMALLINT, allowNull: false, defaultValue: 1 },
   fechaPago: { type: DataTypes.DATEONLY },
   nota: { type: DataTypes.STRING(255) },
+  // Etiqueta opcional (ej.: «LUCÍA»); siempre del mismo usuario (lo refuerza la clave compuesta de la base)
+  etiquetaId: { type: DataTypes.INTEGER },
   createdAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
   updatedAt: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },
 });

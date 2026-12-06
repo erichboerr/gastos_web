@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import * as api from '../api/ingresos.js';
 import { Confirmar, Dialogo } from '../components/Dialogo.jsx';
+import EtiquetaChip from '../components/EtiquetaChip.jsx';
 import FormularioIngreso from '../components/FormularioIngreso.jsx';
 import { Aviso, Boton, Encabezado } from '../components/ui.jsx';
 import { formatearPesos } from '../utils/dinero.js';
@@ -71,13 +72,16 @@ export default function Ingresos() {
           )}
           <ul className="divide-y divide-linea rounded-xl border border-linea bg-superficie empty:hidden">
             {datos.ingresos.map((i) => (
-              <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+              <li key={i.id} data-etiqueta={i.etiqueta?.color} className={`flex flex-wrap items-center justify-between gap-3 p-4 ${i.etiqueta ? 'fila-etiqueta' : ''}`}>
                 <div className="min-w-0">
-                  <p className="font-semibold">{i.tipo}</p>
+                  <p className="flex flex-wrap items-center gap-2">
+                    <span className="texto-etiqueta font-semibold">{i.tipo}</span>
+                    <EtiquetaChip etiqueta={i.etiqueta} />
+                  </p>
                   <p className="text-sm text-tinta-suave">{formatearFecha(i.fecha)}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="cifras mr-1 text-lg font-semibold">{formatearPesos(i.monto)}</span>
+                  <span className="cifras texto-etiqueta mr-1 text-lg font-semibold">{formatearPesos(i.monto)}</span>
                   <Boton variante="secundario" chico onClick={() => setEditando(i)} aria-label={`Editar ${i.tipo} del ${formatearFecha(i.fecha)}`}>
                     <Pencil className="size-4" aria-hidden="true" />
                   </Boton>

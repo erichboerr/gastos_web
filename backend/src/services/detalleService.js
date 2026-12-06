@@ -37,10 +37,12 @@ export async function detalleDeTarjeta(tarjetaId, usuarioId, { mes, resumenId })
   const [cuotas, pagos] = await Promise.all([
     consultar(
       `SELECT c.nro_cuota, c.monto, e.id AS egreso_id, e.fecha, e.cuotas, e.nota,
-              co.id AS comercio_id, co.nombre AS comercio
+              co.id AS comercio_id, co.nombre AS comercio,
+              et.id AS etiqueta_id, et.nombre AS etiqueta_nombre, et.color AS etiqueta_color
          FROM cuota c
          JOIN egreso e ON e.id = c.egreso_id
          JOIN comercio co ON co.id = e.comercio_id
+         LEFT JOIN etiqueta et ON et.id = e.etiqueta_id
         WHERE c.resumen_id = :resumenId`, { resumenId: resumen.id }),
     consultar(
       'SELECT id, fecha, monto, nota FROM pago WHERE resumen_id = :resumenId', { resumenId: resumen.id }),
@@ -51,6 +53,7 @@ export async function detalleDeTarjeta(tarjetaId, usuarioId, { mes, resumenId })
       tipo: c.cuotas === 1 ? 'PAGO_UNICO' : 'CUOTA',
       fecha: c.fecha,
       comercio: { id: c.comercio_id, nombre: c.comercio },
+      etiqueta: c.etiqueta_id ? { id: c.etiqueta_id, nombre: c.etiqueta_nombre, color: c.etiqueta_color } : null,
       nota: c.nota,
       monto: c.monto,
       nroCuota: c.nro_cuota,
@@ -63,6 +66,7 @@ export async function detalleDeTarjeta(tarjetaId, usuarioId, { mes, resumenId })
       tipo: 'PAGO',
       fecha: p.fecha,
       comercio: null,
+      etiqueta: null,
       nota: p.nota,
       monto: p.monto,
       nroCuota: null,

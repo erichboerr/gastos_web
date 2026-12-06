@@ -4,8 +4,11 @@
 @import "@fontsource-variable/hanken-grotesk";
 @import "tailwindcss";
 
-/* Colores como variables: el modo oscuro solo redefine estos valores */
+/* Colores como variables: el modo oscuro solo redefine estos valores.
+   Tema: sin elección guardada manda el del sistema (prefers-color-scheme); el botón del marco fija
+   `data-tema="claro"` u `data-tema="oscuro"` en <html> y eso gana sobre el sistema. */
 :root {
+  color-scheme: light; /* controles nativos (fechas, barras de desplazamiento) acordes al tema */
   --papel: #f2f5f3;        /* fondo de la app: gris verdoso frío */
   --superficie: #ffffff;   /* tarjetas y formularios */
   --tinta: #15222c;        /* texto principal: azul tinta, no negro puro */
@@ -19,8 +22,10 @@
   --ok: #1d7a4b;
 }
 
+/* Oscuro por el sistema, salvo que se haya elegido «claro» a mano */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
     --papel: #0f1a21;
     --superficie: #17252e;
     --tinta: #e6edf0;
@@ -33,6 +38,22 @@
     --alerta: #ef7f76;
     --ok: #62c58f;
   }
+}
+
+/* Oscuro elegido a mano (mismos valores que el bloque anterior) */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --papel: #0f1a21;
+  --superficie: #17252e;
+  --tinta: #e6edf0;
+  --tinta-suave: #9aabb5;
+  --linea: #2b3d48;
+  --primario: #3fb3a6;
+  --primario-fuerte: #5cc6ba;
+  --sobre-primario: #0b1a1f;
+  --marcador: #e8b44a;
+  --alerta: #ef7f76;
+  --ok: #62c58f;
 }
 
 @theme inline {
@@ -50,6 +71,48 @@
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-display: "Fraunces Variable", Georgia, serif;
 }
+
+/* Etiquetas de gastos e ingresos. Cada color define `--et` según el tema:
+   · claro: fondo de ese color suave con la letra de siempre (oscura);
+   · oscuro: sin fondo y la letra del color (tono más claro para que se lea).
+   El nombre de la etiqueta se escribe siempre en un chip, así que el color no es la única pista. */
+[data-etiqueta="azul"]    { --et: #2f6fdd; }
+[data-etiqueta="verde"]   { --et: #2e9a5b; }
+[data-etiqueta="ambar"]   { --et: #d99a1c; }
+[data-etiqueta="rojo"]    { --et: #d64b43; }
+[data-etiqueta="violeta"] { --et: #8a5bd6; }
+
+/* Fila resaltada (tema claro por defecto) */
+.fila-etiqueta[data-etiqueta] {
+  background: color-mix(in srgb, var(--et) 20%, var(--superficie));
+}
+/* Chip con el nombre: borde del color, fondo suave y letra de la tinta */
+.chip-etiqueta[data-etiqueta] {
+  border: 1px solid var(--et);
+  background: color-mix(in srgb, var(--et) 28%, var(--superficie));
+  color: var(--tinta);
+}
+
+/* Tema oscuro (por el sistema, salvo que se haya elegido «claro»): letra del color, sin fondo */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) [data-etiqueta="azul"]    { --et: #6aa5ff; }
+  :root:not([data-tema="claro"]) [data-etiqueta="verde"]   { --et: #5fd18c; }
+  :root:not([data-tema="claro"]) [data-etiqueta="ambar"]   { --et: #f0bd55; }
+  :root:not([data-tema="claro"]) [data-etiqueta="rojo"]    { --et: #ff8c84; }
+  :root:not([data-tema="claro"]) [data-etiqueta="violeta"] { --et: #b79bf2; }
+  :root:not([data-tema="claro"]) .fila-etiqueta[data-etiqueta] { background: transparent; }
+  :root:not([data-tema="claro"]) .fila-etiqueta[data-etiqueta] .texto-etiqueta { color: var(--et); }
+  :root:not([data-tema="claro"]) .chip-etiqueta[data-etiqueta] { background: transparent; color: var(--et); }
+}
+/* Tema oscuro elegido a mano (mismos valores que el bloque anterior) */
+:root[data-tema="oscuro"] [data-etiqueta="azul"]    { --et: #6aa5ff; }
+:root[data-tema="oscuro"] [data-etiqueta="verde"]   { --et: #5fd18c; }
+:root[data-tema="oscuro"] [data-etiqueta="ambar"]   { --et: #f0bd55; }
+:root[data-tema="oscuro"] [data-etiqueta="rojo"]    { --et: #ff8c84; }
+:root[data-tema="oscuro"] [data-etiqueta="violeta"] { --et: #b79bf2; }
+:root[data-tema="oscuro"] .fila-etiqueta[data-etiqueta] { background: transparent; }
+:root[data-tema="oscuro"] .fila-etiqueta[data-etiqueta] .texto-etiqueta { color: var(--et); }
+:root[data-tema="oscuro"] .chip-etiqueta[data-etiqueta] { background: transparent; color: var(--et); }
 
 html {
   background: var(--papel);
@@ -119,6 +182,11 @@ body {
     max-width: none;
     padding: 0;
   }
+
+  /* Etiquetas en papel: sin color de fondo ni letra pálida; el nombre en el chip alcanza (y sirve en blanco y negro) */
+  .fila-etiqueta[data-etiqueta] { background: transparent !important; }
+  .fila-etiqueta[data-etiqueta] .texto-etiqueta { color: #000 !important; }
+  .chip-etiqueta[data-etiqueta] { background: transparent !important; color: #000 !important; border-color: #000 !important; }
 
   /* Una fila no se parte entre dos hojas */
   li {

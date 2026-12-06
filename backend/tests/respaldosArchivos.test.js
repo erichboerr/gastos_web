@@ -176,6 +176,18 @@ describe('respaldos — restaurar y bloqueo', () => {
     assert.equal(args.at(-1), path.join(carpeta, 'gastos_web_2025-01-01.dump'));
   });
 
+  test('dos restauraciones en el mismo segundo no pisan la copia previa que se va a restaurar', async () => {
+    await poner('gastos_web_2025-01-01.dump', 'viejo');
+    // Se restaura y se «deshace» enseguida: la 2.ª copia previa no puede llamarse igual que la 1.ª
+    const primera = await svc.restaurar('gastos_web_2025-01-01.dump', { ejecutar: ejecutorFalso });
+    contenido = 'estado-despues-de-la-primera';
+    const segunda = await svc.restaurar(primera.copiaPrevia, { ejecutar: ejecutorFalso });
+    assert.notEqual(segunda.copiaPrevia, primera.copiaPrevia);
+    // La copia que se restauró conserva su contenido original (no la pisó la segunda)
+    assert.equal(await fs.readFile(path.join(carpeta, primera.copiaPrevia), 'utf8'), 'dump-1');
+    assert.equal(await fs.readFile(path.join(carpeta, segunda.copiaPrevia), 'utf8'), 'estado-despues-de-la-primera');
+  });
+
   test('un nombre que no está en la carpeta responde 404 y no ejecuta nada', async () => {
     await assert.rejects(svc.restaurar('gastos_web_2025-01-01.dump', { ejecutar: ejecutorFalso }), { estado: 404 });
     assert.equal(llamadas.length, 0);

@@ -3,7 +3,9 @@ import Joi from 'joi';
 import { fechaISO, mesISO, montoConSigno } from './comun.js';
 
 const nota = Joi.string().trim().max(255).allow('', null).label('nota');
-const id = (etiqueta) => Joi.number().integer().min(1).label(etiqueta);
+const id = (nombre) => Joi.number().integer().min(1).label(nombre);
+// Etiqueta opcional (ej.: «LUCÍA»); null = sin etiqueta. Que sea del usuario y esté habilitada lo valida el servicio.
+const etiquetaId = id('etiqueta').allow(null);
 
 const soloCredito = 'no corresponde a un gasto de contado';
 
@@ -25,6 +27,7 @@ export const crearEgresoSchema = Joi.object({
     is: 'CREDITO', then: Joi.number().integer().min(1).max(60).default(1), otherwise: Joi.forbidden(),
   }).label('cuota inicial').messages({ 'any.unknown': `{{#label}} ${soloCredito}` }),
   nota,
+  etiquetaId,
 });
 
 // Cualquier campo se puede cambiar. `medio` no: un crédito no se convierte en contado.
@@ -38,6 +41,7 @@ export const modificarEgresoSchema = Joi.object({
   cuotas: Joi.number().integer().min(1).max(60).label('cuotas'),
   cuotaInicial: Joi.number().integer().min(1).max(60).label('cuota inicial'),
   nota,
+  etiquetaId,
 }).min(1);
 
 // GET /api/egresos/sin-resumen?tarjetaId=1 (el filtro es opcional)

@@ -2,12 +2,13 @@
 //   · Tipo libre, con los ya usados como sugerencias (botones, cómodos en el celular). Se pueden editar:
 //     al escribir uno nuevo, queda disponible la próxima vez. El backend lo normaliza a mayúsculas.
 //   · El importe es siempre positivo y se envía como texto, nunca como número.
-// Para editar se pasa `ingreso` ({ id, fecha, tipo, monto }); `fechaInicial` es la fecha que propone el alta.
+// Etiqueta opcional (para llevar la cuenta de lo que alguien debe). Para editar se pasa `ingreso` ({ id, fecha, tipo, monto, etiqueta }); `fechaInicial` es la fecha que propone el alta.
 import { useEffect, useState } from 'react';
 import { crearIngreso, modificarIngreso, tiposDeIngreso } from '../api/ingresos.js';
 import { parsearMonto } from '../utils/dinero.js';
 import { mensajeDeError } from '../utils/errores.js';
 import { hoy } from '../utils/fechas.js';
+import SelectorEtiqueta from './SelectorEtiqueta.jsx';
 import { Aviso, Boton, Campo } from './ui.jsx';
 
 // Cuántas sugerencias se muestran como máximo (las más usadas)
@@ -17,6 +18,7 @@ export default function FormularioIngreso({ ingreso = null, fechaInicial = hoy()
   const [tipo, setTipo] = useState(ingreso?.tipo ?? '');
   const [monto, setMonto] = useState(ingreso?.monto ?? '');
   const [fecha, setFecha] = useState(ingreso?.fecha ?? fechaInicial);
+  const [etiquetaId, setEtiquetaId] = useState(ingreso?.etiqueta?.id ? String(ingreso.etiqueta.id) : '');
   const [sugeridos, setSugeridos] = useState([]);
   const [errores, setErrores] = useState({});
   const [error, setError] = useState(null);
@@ -48,7 +50,8 @@ export default function FormularioIngreso({ ingreso = null, fechaInicial = hoy()
 
     setEnviando(true);
     try {
-      const datos = { fecha, tipo: tipo.trim(), monto: montoTexto };
+      // etiquetaId null = sin etiqueta (al editar, quita la que tenía)
+      const datos = { fecha, tipo: tipo.trim(), monto: montoTexto, etiquetaId: etiquetaId ? Number(etiquetaId) : null };
       if (ingreso) await modificarIngreso(ingreso.id, datos);
       else await crearIngreso(datos);
       onGuardado();
@@ -100,6 +103,8 @@ export default function FormularioIngreso({ ingreso = null, fechaInicial = hoy()
         autoComplete="off"
       />
       <Campo etiqueta="Fecha" type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} error={errores.fecha} />
+
+      <SelectorEtiqueta valor={etiquetaId} onCambio={setEtiquetaId} actual={ingreso?.etiqueta ?? null} />
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <Boton variante="secundario" type="button" onClick={onCerrar}>Cancelar</Boton>

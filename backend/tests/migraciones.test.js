@@ -7,7 +7,7 @@ import { migrarArriba, revertirUltima, reset } from '../src/db/migrar.js';
 after(() => sequelize.close());
 
 const TABLAS = ['usuario', 'refresh_token', 'categoria', 'comercio', 'tarjeta', 'resumen',
-  'egreso', 'cuota', 'pago', 'ingreso'];
+  'egreso', 'cuota', 'pago', 'ingreso', 'etiqueta'];
 
 async function tablasExistentes() {
   // Se consulta pg_tables/pg_views: Sequelize trata cualquier "SELECT table_name FROM
@@ -45,6 +45,7 @@ test('reset deja todas las tablas y vistas creadas', async () => {
 
 test('revertir deshace las migraciones de a una, en orden inverso, y volver a aplicar las recrea', async () => {
   // Orden inverso: la última aplicada es la primera en revertirse
+  assert.equal(await revertirUltima(), '005_etiquetas');
   assert.equal(await revertirUltima(), '004_pago_misma_tarjeta');
   assert.equal(await revertirUltima(), '003_cuota_inicial');
   assert.equal(await revertirUltima(), '002_montos_negativos_en_credito');
@@ -55,7 +56,8 @@ test('revertir deshace las migraciones de a una, en orden inverso, y volver a ap
   assert.equal(await revertirUltima(), null); // nada más para revertir
 
   assert.deepEqual(await migrarArriba(),
-    ['001_esquema_inicial', '002_montos_negativos_en_credito', '003_cuota_inicial', '004_pago_misma_tarjeta']);
+    ['001_esquema_inicial', '002_montos_negativos_en_credito', '003_cuota_inicial', '004_pago_misma_tarjeta',
+      '005_etiquetas']);
   assert.ok((await tablasExistentes()).includes('egreso'));
 });
 

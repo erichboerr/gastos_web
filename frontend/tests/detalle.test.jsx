@@ -4,11 +4,13 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import * as egresos from '../src/api/egresos.js';
+import * as etiquetasApi from '../src/api/etiquetas.js';
 import * as pagos from '../src/api/pagos.js';
 import * as api from '../src/api/tarjetas.js';
 import DetalleTarjeta from '../src/pages/DetalleTarjeta.jsx';
 
 vi.mock('../src/api/catalogo.js');
+vi.mock('../src/api/etiquetas.js');
 vi.mock('../src/api/egresos.js');
 vi.mock('../src/api/pagos.js');
 vi.mock('../src/api/tarjetas.js');
@@ -50,6 +52,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   api.detalleDeResumen.mockResolvedValue(detalle11);
   api.listarResumenes.mockResolvedValue(resumenes);
+  etiquetasApi.listarEtiquetas.mockResolvedValue([]);
 });
 
 describe('detalle de tarjeta', () => {

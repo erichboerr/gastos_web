@@ -42,7 +42,7 @@ describe('alta, edición y borrado', () => {
     const r = await alta({ tipo: '  Sueldo   Lorena ', monto: '1500000.5' });
     assert.equal(r.estado, 201);
     assert.deepEqual(r.cuerpo.ingreso,
-      { id: r.cuerpo.ingreso.id, fecha: '2026-11-05', tipo: 'SUELDO LORENA', monto: '1500000.50' });
+      { id: r.cuerpo.ingreso.id, fecha: '2026-11-05', tipo: 'SUELDO LORENA', monto: '1500000.50', etiqueta: null });
   });
 
   test('validaciones: monto positivo, fecha real, tipo obligatorio', async () => {
@@ -58,7 +58,7 @@ describe('alta, edición y borrado', () => {
       token: tokenLorena, cuerpo: { tipo: 'extra', monto: 200, fecha: '2026-11-20' },
     });
     assert.equal(r.estado, 200);
-    assert.deepEqual(r.cuerpo.ingreso, { id, fecha: '2026-11-20', tipo: 'EXTRA', monto: '200.00' });
+    assert.deepEqual(r.cuerpo.ingreso, { id, fecha: '2026-11-20', tipo: 'EXTRA', monto: '200.00', etiqueta: null });
     assert.equal((await pedir(base, 'PATCH', `/api/ingresos/${id}`, { token: tokenLorena, cuerpo: {} })).estado, 400);
     assert.equal((await pedir(base, 'PATCH', `/api/ingresos/${id}`, { token: tokenLorena, cuerpo: { monto: -1 } })).estado, 400);
   });

@@ -12,6 +12,7 @@ import { formatearPesos, parsearMonto, repartirEnCuotas } from '../utils/dinero.
 import { mensajeDeError } from '../utils/errores.js';
 import { hoy } from '../utils/fechas.js';
 import SelectorComercio from './SelectorComercio.jsx';
+import SelectorEtiqueta from './SelectorEtiqueta.jsx';
 import { Aviso, Boton, Campo, Casilla, Selector } from './ui.jsx';
 
 // Botones tipo pestaña para elegir el medio
@@ -48,6 +49,7 @@ export default function FormularioEgreso({ egreso = null, medioInicial = 'CREDIT
   const [enCurso, setEnCurso] = useState((egreso?.cuotaInicial ?? 1) > 1);
   const [cuotaInicial, setCuotaInicial] = useState(String(egreso?.cuotaInicial ?? 1));
   const [nota, setNota] = useState(egreso?.nota ?? '');
+  const [etiquetaId, setEtiquetaId] = useState(egreso?.etiqueta?.id ? String(egreso.etiqueta.id) : '');
   const [errores, setErrores] = useState({});
   const [error, setError] = useState(null);
   const [enviando, setEnviando] = useState(false);
@@ -93,7 +95,11 @@ export default function FormularioEgreso({ egreso = null, medioInicial = 'CREDIT
     setErrores(e);
     if (Object.keys(e).length) return;
 
-    const datos = { comercioId: comercio.id, fecha, monto: montoTexto, nota: nota.trim() || null };
+    // etiquetaId null = sin etiqueta (al editar, quita la que tenía)
+    const datos = {
+      comercioId: comercio.id, fecha, monto: montoTexto, nota: nota.trim() || null,
+      etiquetaId: etiquetaId ? Number(etiquetaId) : null,
+    };
     if (esCredito) {
       datos.tarjetaId = Number(tarjetaId);
       datos.cuotas = nCuotas;
@@ -202,6 +208,8 @@ export default function FormularioEgreso({ egreso = null, medioInicial = 'CREDIT
           )}
         </>
       )}
+
+      <SelectorEtiqueta valor={etiquetaId} onCambio={setEtiquetaId} actual={egreso?.etiqueta ?? null} />
 
       <Campo etiqueta="Nota (opcional)" value={nota} onChange={(e) => setNota(e.target.value)} maxLength={255} autoComplete="off" />
 

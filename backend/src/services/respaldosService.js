@@ -193,9 +193,14 @@ export function crear({ ejecutar = execFileP } = {}) {
 export function restaurar(nombre, { ejecutar = execFileP } = {}) {
   return conBloqueo('RESTAURACION', async () => {
     // Solo se acepta un archivo que figure en la carpeta: así no hay forma de apuntar a otra ruta
-    if (!(await listar()).some((r) => r.nombre === nombre)) throw noEncontrado('Ese backup no existe en la carpeta');
+    const existentes = new Set((await listar()).map((r) => r.nombre));
+    if (!existentes.has(nombre)) throw noEncontrado('Ese backup no existe en la carpeta');
 
-    const copiaPrevia = await volcar(nombrePrevio(), ejecutar);
+    // El nombre de la copia previa llega hasta el segundo: si ya existe una (dos restauraciones seguidas,
+    // p. ej. «deshacer» enseguida), se corre un segundo para no pisar justo el archivo que se va a restaurar
+    let momento = new Date();
+    while (existentes.has(nombrePrevio(momento))) momento = new Date(momento.getTime() + 1000);
+    const copiaPrevia = await volcar(nombrePrevio(momento), ejecutar);
     await correrPg('pg_restore', [
       '--clean', '--if-exists',
       '--no-owner', '--no-privileges', '--no-comments',

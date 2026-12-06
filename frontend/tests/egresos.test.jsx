@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import * as catalogo from '../src/api/catalogo.js';
 import * as egresos from '../src/api/egresos.js';
+import * as etiquetasApi from '../src/api/etiquetas.js';
 import * as tarjetasApi from '../src/api/tarjetas.js';
 import FormularioEgreso from '../src/components/FormularioEgreso.jsx';
 import Contado from '../src/pages/Contado.jsx';
@@ -11,6 +12,7 @@ import { parsearMonto, repartirEnCuotas } from '../src/utils/dinero.js';
 import { mesActual, sumarMeses } from '../src/utils/fechas.js';
 
 vi.mock('../src/api/catalogo.js');
+vi.mock('../src/api/etiquetas.js');
 vi.mock('../src/api/egresos.js');
 vi.mock('../src/api/tarjetas.js');
 
@@ -21,6 +23,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   catalogo.listarComercios.mockResolvedValue([coto]);
   tarjetasApi.listarTarjetas.mockResolvedValue([visa]);
+  etiquetasApi.listarEtiquetas.mockResolvedValue([]);
 });
 
 describe('utilidades de monto', () => {
