@@ -50,11 +50,23 @@ sudo apt install -y nginx git build-essential python3
 node -v
 ```
 
-Si `node -v` no existe o es menor que 20, instalá la versión LTS actual (el sitio oficial indica el comando para
-Ubuntu en nodejs.org → *Download* → *Linux* → *apt*). Luego PM2:
+Si `node -v` no existe o es menor que 20, instalá Node.js con el repositorio oficial de NodeSource (cada comando va
+en su propia línea; el servidor necesita internet en este momento):
+
+```bash
+sudo apt update
+sudo apt install -y curl ca-certificates
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt install -y nodejs
+node -v
+```
+
+El `24.x` es la versión LTS: si en [nodejs.org](https://nodejs.org) figura otra LTS más nueva, cambiá ese número. La
+aplicación pide 20 o superior. Luego PM2:
 
 ```bash
 sudo npm install -g pm2
+pm2 -v
 ```
 
 ## 3. Código y carpetas
@@ -158,11 +170,13 @@ Desde tu PC y el celular:
 
 - [ ] `https://gastos.local` abre sin aviso de seguridad (en el celular, con la CA instalada).
 - [ ] `http://gastos.local` redirige a HTTPS.
+- [ ] `curl -skI https://localhost/` (en el servidor) muestra `Content-Security-Policy` y `X-Frame-Options`.
 - [ ] Se puede iniciar sesión con el ADMIN y pide cambiar la contraseña temporal.
 - [ ] Después de iniciar sesión, recargar la página mantiene la sesión.
 - [ ] En el servidor: `pm2 status` muestra `gastos-api` en `online` y `tail /var/log/gastos_web/api.log` no tiene `CONFIGURACIÓN:` (los avisos de la aplicación).
 - [ ] `sudo reboot` y, al volver, la aplicación responde sola (PM2 y Nginx arrancan con el equipo).
 - [ ] Pantalla «Respaldos» → «Hacer backup ahora» crea el archivo en `/var/backups/gastos_web`.
+- [ ] Ensayo de restauración (antes de cargar datos reales): crear un ingreso de prueba, «Restaurar» el backup anterior y comprobar que el ingreso desapareció.
 - [ ] Desde el celular, fuera del Wi-Fi del hogar, `https://192.168.1.50` no abre.
 
 ## Si algo sale mal
@@ -172,6 +186,7 @@ Desde tu PC y el celular:
 - **La consola del navegador muestra errores de «Content Security Policy»:** pasame el mensaje exacto; se ajusta la cabecera en `nginx-gastos.conf`.
 - **`npm ci` falla compilando bcrypt:** confirmá que instalaste `build-essential` y `python3`.
 - **Actualizar la aplicación más adelante:** primero se prueba en `dev` y se pasa a `main` (en tu PC: `git checkout main`, `git merge --no-ff dev`, `git tag vX.Y.Z`, `git push origin main --tags`). Después, en el servidor: `git pull` en `/opt/gastos_web`, `npm ci --omit=dev` y `npm run migrar` en `backend/`, `pm2 restart gastos-api`, y copiar de nuevo `dist` desde tu PC (compilado desde `main`).
-- **Volver a una versión anterior:** en el servidor, `git checkout vX.Y.Z` (la etiqueta anterior), `npm ci --omit=dev` y `pm2 restart gastos-api`. Si esa versión hubiera cambiado la base, restaurá antes el backup desde la pantalla «Respaldos».
+- **Volver a una versión anterior:** en el servidor, `git checkout vX.Y.Z` (la etiqueta anterior), `npm ci --omit=dev` y `pm2 restart gastos-api`. Si la versión nueva había cambiado la base, restaurá además el backup anterior a la actualización desde la pantalla «Respaldos». Se pierde lo cargado después de ese backup; queda guardado en la copia `antes-de-restaurar_*` (se conservan las últimas 3).
+- **Restaurar un backup anterior a una actualización pero seguir con la versión nueva:** después de restaurar corré `npm run migrar` en `backend/`.
 
 Cualquier duda o pantalla que no coincida con esta guía: consultá antes de seguir.

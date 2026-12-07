@@ -1,4 +1,4 @@
-// Respaldos de la base con pg_dump / pg_restore, para la pantalla «Respaldos» (solo ADMIN) y para el
+// Respaldos de la base con pg_dump / pg_restore / psql, para la pantalla «Respaldos» (solo ADMIN) y para el
 // programador automático de las 00:00.
 //
 // Reglas (sprint 16):
@@ -71,7 +71,7 @@ export async function conBloqueo(tipo, tarea) {
   }
 }
 
-// ---------------------------------------------------------------- pg_dump / pg_restore
+// ---------------------------------------------------------------- pg_dump / pg_restore / psql
 // Ruta del programa: dentro de PG_BIN_DIR si está configurada; si no, el nombre pelado (usa el PATH)
 const programa = (nombre) => path.join(config.respaldos.carpetaPg, nombre);
 
@@ -188,8 +188,31 @@ export function crear({ ejecutar = execFileP } = {}) {
   });
 }
 
+// Se ejecuta antes de cargar el backup: vacía la base por completo. `pg_restore --clean` no alcanza porque solo
+// borra lo que figura en el backup: una tabla creada por una migración posterior hacía fallar la restauración
+// (si dependía de otra) o quedaba huérfana. El esquema vuelve a quedar con su dueño original.
+const VACIAR_ESQUEMA = 'DROP SCHEMA public CASCADE; CREATE SCHEMA public; ALTER SCHEMA public OWNER TO pg_database_owner;';
+
+// Carga el archivo en la base. pg_restore solo lo convierte a SQL (en un temporal) y psql vacía el esquema y
+// aplica ese SQL en UNA transacción: si algo falla, la base queda como estaba.
+async function cargar(archivo, ejecutar) {
+  const sql = path.join(carpeta(), 'restauracion.sql.tmp'); // no cumple NOMBRE_VALIDO: nunca se lista
+  const accion = 'No se pudo restaurar el backup';
+  try {
+    await correrPg('pg_restore', ['--no-owner', '--no-privileges', '--no-comments', `--file=${sql}`, archivo], ejecutar, accion);
+    await correrPg('psql', [
+      '--no-psqlrc', '--quiet', '--single-transaction', '--set=ON_ERROR_STOP=1',
+      ...conexion(),
+      `--command=${VACIAR_ESQUEMA}`,
+      `--file=${sql}`,
+    ], ejecutar, accion);
+  } finally {
+    await fs.rm(sql, { force: true }); // contiene todos los datos en texto plano
+  }
+}
+
 // Restaura el backup `nombre` (debe estar en la carpeta). Pasos: validar → copia de seguridad de lo actual →
-// pg_restore en UNA transacción (si falla, la base queda como estaba) → rotar copias previas.
+// reemplazar la base en UNA transacción → rotar copias previas.
 export function restaurar(nombre, { ejecutar = execFileP } = {}) {
   return conBloqueo('RESTAURACION', async () => {
     // Solo se acepta un archivo que figure en la carpeta: así no hay forma de apuntar a otra ruta
@@ -201,13 +224,7 @@ export function restaurar(nombre, { ejecutar = execFileP } = {}) {
     let momento = new Date();
     while (existentes.has(nombrePrevio(momento))) momento = new Date(momento.getTime() + 1000);
     const copiaPrevia = await volcar(nombrePrevio(momento), ejecutar);
-    await correrPg('pg_restore', [
-      '--clean', '--if-exists',
-      '--no-owner', '--no-privileges', '--no-comments',
-      '--single-transaction',
-      ...conexion(),
-      path.join(carpeta(), nombre),
-    ], ejecutar, 'No se pudo restaurar el backup');
+    await cargar(path.join(carpeta(), nombre), ejecutar);
     await rotarSinFallar();
     return { restaurado: nombre, copiaPrevia: copiaPrevia.nombre };
   });
