@@ -1,5 +1,5 @@
 // Respaldos — lógica sin base de datos: nombres, pisado del día, rotación, catch-up al arrancar,
-// bloqueo, restauración y programador. El pg_dump / pg_restore se reemplaza por un ejecutor falso.
+// bloqueo, restauración y programador. pg_dump / pg_restore / psql se reemplazan por un ejecutor falso.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -164,16 +164,19 @@ describe('respaldos — arranque (equipo apagado a las 00:00)', () => {
 });
 
 describe('respaldos — restaurar y bloqueo', () => {
-  test('guarda una copia previa y después corre pg_restore transaccional sobre el archivo elegido', async () => {
+  test('guarda una copia previa y después vacía y carga la base en una sola transacción', async () => {
     await poner('gastos_web_2025-01-01.dump', 'viejo');
     const r = await svc.restaurar('gastos_web_2025-01-01.dump', { ejecutar: ejecutorFalso });
     assert.equal(r.restaurado, 'gastos_web_2025-01-01.dump');
     assert.match(r.copiaPrevia, /^antes-de-restaurar_/);
     assert.ok((await nombres()).includes(r.copiaPrevia));
-    assert.deepEqual(llamadas.map((l) => l.programa), ['pg_dump', 'pg_restore']);
-    const args = llamadas[1].args;
-    assert.ok(args.includes('--single-transaction') && args.includes('--clean') && args.includes('--if-exists'));
-    assert.equal(args.at(-1), path.join(carpeta, 'gastos_web_2025-01-01.dump'));
+    assert.deepEqual(llamadas.map((l) => l.programa), ['pg_dump', 'pg_restore', 'psql']);
+    assert.equal(llamadas[1].args.at(-1), path.join(carpeta, 'gastos_web_2025-01-01.dump'));
+    const args = llamadas[2].args;
+    assert.ok(args.includes('--single-transaction') && args.includes('--set=ON_ERROR_STOP=1'));
+    assert.ok(args.some((a) => a.startsWith('--command=DROP SCHEMA public CASCADE')));
+    // El SQL temporal tiene todos los datos: no puede quedar en la carpeta
+    assert.ok(!(await nombres()).some((n) => n.endsWith('.sql.tmp')));
   });
 
   test('dos restauraciones en el mismo segundo no pisan la copia previa que se va a restaurar', async () => {

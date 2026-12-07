@@ -1,4 +1,4 @@
-// Sprint 16: respaldos con pg_dump / pg_restore REALES contra gastos_web_test (requiere las herramientas
+// Sprint 16: respaldos con pg_dump / pg_restore / psql REALES contra gastos_web_test (requiere las herramientas
 // cliente de PostgreSQL en el PATH o en PG_BIN_DIR). La lógica de archivos está en respaldosArchivos.test.js.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -89,6 +89,16 @@ describe('restaurar', () => {
 
     const lista = (await listar()).cuerpo.respaldos;
     assert.ok(lista.some((x) => x.tipo === 'PREVIO'));
+  });
+
+  test('restaura un backup anterior a una migración: las tablas nuevas desaparecen', async () => {
+    await hacer();
+    // Simula una migración posterior al backup, con una tabla que depende de otra existente
+    await sequelize.query('CREATE TABLE tabla_posterior (usuario_id INT REFERENCES usuario(id))');
+    assert.equal((await restaurar(nombreDiario())).estado, 200);
+    const [[fila]] = await sequelize.query("SELECT to_regclass('tabla_posterior') AS tabla");
+    assert.equal(fila.tabla, null);
+    assert.equal(await Usuario.count(), 1);
   });
 
   test('el backup anterior a la restauración se puede volver a restaurar (deshacer)', async () => {

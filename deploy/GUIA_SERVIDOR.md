@@ -152,8 +152,8 @@ sudo -u postgres createuser --pwprompt gastos
 sudo -u postgres createdb --owner=gastos gastos_web
 ```
 
-El usuario `gastos` es **dueño** de la base: es lo que permite que `pg_restore --clean` (restaurar backups desde la
-pantalla «Respaldos») funcione. No hace falta crear `gastos_web_test`: los tests se corren en tu PC, no en el servidor.
+El usuario `gastos` es **dueño** de la base: es lo que permite restaurar backups desde la pantalla «Respaldos»
+(vacía el esquema `public` y lo vuelve a cargar con `psql`). No hace falta crear `gastos_web_test`: los tests se corren en tu PC, no en el servidor.
 
 ## 8. Lista de verificación
 
