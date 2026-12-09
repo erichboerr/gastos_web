@@ -81,8 +81,8 @@ export function Layout() {
   const ayuda = (texto) => (contraida ? texto : undefined);
 
   const salir = async () => {
+    navegar('/login', { replace: true, state: { desde: '/' } });
     await cerrarSesion();
-    navegar('/login', { replace: true });
   };
 
   return (

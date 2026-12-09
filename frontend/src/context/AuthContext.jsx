@@ -6,6 +6,20 @@ import { mensajeDeError } from '../utils/errores.js';
 
 export const AuthContext = createContext(null);
 
+const CLAVE_SESION_NAVEGADOR = 'gastos.sesionNavegador';
+
+function tieneMarcaDeSesion() {
+  try { return sessionStorage.getItem(CLAVE_SESION_NAVEGADOR) === 'si'; } catch { return false; }
+}
+
+function marcarSesion() {
+  try { sessionStorage.setItem(CLAVE_SESION_NAVEGADOR, 'si'); } catch { /* el login sigue funcionando sin almacenamiento */ }
+}
+
+function borrarMarcaSesion() {
+  try { sessionStorage.removeItem(CLAVE_SESION_NAVEGADOR); } catch { /* no impide cerrar sesión */ }
+}
+
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
   // true hasta saber si hay una sesión recuperable (evita mostrar el login un instante al recargar)
@@ -24,7 +38,10 @@ export function AuthProvider({ children }) {
 
     // Recupera la sesión con la cookie. Si hay dos llamadas seguidas (React StrictMode en desarrollo),
     // comparten la misma petición: renovar dos veces con el mismo refresh token cerraría la sesión.
-    api.restaurarSesion()
+    // sessionStorage se conserva al recargar, pero normalmente desaparece al cerrar el navegador.
+    // Sin la marca no se recupera la cookie: así se pide login sin cerrar otras pestañas.
+    const restauracion = tieneMarcaDeSesion() ? api.restaurarSesion() : Promise.resolve();
+    restauracion
       .catch((err) => { if (!err.response) setErrorRed(mensajeDeError(err)); })
       .finally(() => setCargando(false));
     return baja;
@@ -32,6 +49,7 @@ export function AuthProvider({ children }) {
 
   const iniciarSesion = useCallback(async (username, password) => {
     const u = await api.iniciarSesion(username, password);
+    marcarSesion();
     setErrorRed(null);
     setUsuario(u);
     return u;
@@ -41,6 +59,7 @@ export function AuthProvider({ children }) {
     try {
       await api.cerrarSesion();
     } finally {
+      borrarMarcaSesion();
       setUsuario(null);
     }
   }, []);
