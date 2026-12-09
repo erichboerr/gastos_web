@@ -117,7 +117,7 @@ export default function SelectorComercio({ valor, onCambio, etiqueta = 'Comercio
               <p className="truncate text-sm text-tinta-suave">{valor.categoria?.nombre ?? 'Sin categoría'}</p>
             )}
           </div>
-          <Boton variante="secundario" chico onClick={() => onCambio(null)} aria-label={`Cambiar ${etiqueta.toLowerCase()}`}>
+          <Boton type="button" variante="secundario" chico onClick={() => onCambio(null)} aria-label={`Cambiar ${etiqueta.toLowerCase()}`}>
             Cambiar
           </Boton>
         </div>
@@ -139,8 +139,8 @@ export default function SelectorComercio({ valor, onCambio, etiqueta = 'Comercio
           Si no está la categoría que buscás, creá el comercio sin categoría: el administrador se la asigna después.
         </p>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <Boton variante="secundario" chico onClick={() => setCreando(null)}>Cancelar</Boton>
-          <Boton chico onClick={crear} cargando={guardando}>Crear comercio</Boton>
+          <Boton type="button" variante="secundario" chico onClick={() => setCreando(null)}>Cancelar</Boton>
+          <Boton type="button" chico onClick={crear} cargando={guardando}>Crear comercio</Boton>
         </div>
       </div>
     );
