@@ -51,7 +51,7 @@ export function BotonTema() {
       aria-label="Tema oscuro"
       title={oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
       onClick={alternar}
-      className="no-imprimir relative inline-flex h-9 w-[4.5rem] items-center justify-between rounded-full border border-linea bg-superficie px-2.5"
+      className="no-imprimir relative inline-flex h-9 w-18 items-center justify-between rounded-full border border-linea bg-superficie px-2.5"
     >
       {/* Perilla que se desliza hacia el lado activo */}
       <span

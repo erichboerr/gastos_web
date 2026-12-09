@@ -81,7 +81,7 @@ function ResumenAnual({ datos }) {
 
       {/* Mismos datos del gráfico, en tabla (con scroll horizontal dentro de su caja en pantallas angostas) */}
       <div className="overflow-x-auto rounded-xl border border-linea bg-superficie">
-        <table className="w-full min-w-[34rem] text-left text-sm">
+        <table className="w-full min-w-136 text-left text-sm">
           <caption className="sr-only">Detalle mensual de {datos.anio}</caption>
           <thead className="border-b border-linea text-tinta-suave">
             <tr>
