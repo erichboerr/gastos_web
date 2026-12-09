@@ -39,8 +39,8 @@ export default function CambiarPassword() {
   };
 
   const salir = async () => {
+    navegar('/login', { replace: true, state: { desde: '/' } });
     await cerrarSesion();
-    navegar('/login', { replace: true });
   };
 
   return (

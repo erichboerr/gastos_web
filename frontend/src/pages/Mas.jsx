@@ -11,8 +11,8 @@ export default function Mas() {
   const navegar = useNavigate();
 
   const salir = async () => {
+    navegar('/login', { replace: true, state: { desde: '/' } });
     await cerrarSesion();
-    navegar('/login', { replace: true });
   };
 
   return (

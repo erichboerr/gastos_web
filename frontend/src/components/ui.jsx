@@ -39,6 +39,7 @@ export function Boton({ variante = 'primario', chico = false, cargando = false, 
   const tamano = chico ? 'min-h-10 px-3.5 text-sm' : 'min-h-12 px-5 text-base';
   return (
     <button
+      type="button"
       disabled={cargando || props.disabled}
       className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold
         transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${tamano} ${VARIANTES[variante]} ${className}`}
