@@ -27,10 +27,16 @@ const detalle11 = {
   tarjeta: { id: 5, nombre: 'VISA', marca: 'Galicia' },
   resumen: resumenes[1],
   filas: [
-    { tipo: 'PAGO_UNICO', fecha: '2026-10-30', comercio: { id: 1, nombre: 'COTO' }, nota: 'carnicería', monto: '12000.00', nroCuota: 1, totalCuotas: 1, egresoId: 100, pagoId: null },
-    { tipo: 'CUOTA', fecha: '2026-11-02', comercio: { id: 2, nombre: 'MERCADO LIBRE' }, nota: 'ventilador', monto: '10000.00', nroCuota: 3, totalCuotas: 12, egresoId: 101, pagoId: null },
-    { tipo: 'CUOTA', fecha: '2026-11-10', comercio: { id: 3, nombre: 'ZARA' }, nota: null, monto: '-1000.00', nroCuota: 1, totalCuotas: 2, egresoId: 102, pagoId: null },
-    { tipo: 'PAGO', fecha: '2026-12-01', comercio: null, nota: 'parcial', monto: '5000.00', nroCuota: null, totalCuotas: null, egresoId: null, pagoId: 7 },
+    { tipo: 'PAGO_UNICO', fecha: '2026-10-30', comercio: { id: 1, nombre: 'COTO' }, categoria: { id: 1, nombre: 'SUPERMERCADO' }, nota: 'carnicería', monto: '12000.00', nroCuota: 1, totalCuotas: 1, egresoId: 100, pagoId: null },
+    { tipo: 'CUOTA', fecha: '2026-11-02', comercio: { id: 2, nombre: 'MERCADO LIBRE' }, categoria: { id: 2, nombre: 'HOGAR' }, nota: 'ventilador', monto: '10000.00', nroCuota: 3, totalCuotas: 12, egresoId: 101, pagoId: null },
+    { tipo: 'CUOTA', fecha: '2026-11-10', comercio: { id: 3, nombre: 'ZARA' }, categoria: { id: null, nombre: 'Sin categoría' }, nota: null, monto: '-1000.00', nroCuota: 1, totalCuotas: 2, egresoId: 102, pagoId: null },
+    { tipo: 'PAGO', fecha: '2026-12-01', comercio: null, categoria: null, nota: 'parcial', monto: '5000.00', nroCuota: null, totalCuotas: null, egresoId: null, pagoId: 7 },
+  ],
+  // Consumo por categoría, de mayor a menor (la devolución de ZARA resta)
+  porCategoria: [
+    { categoriaId: 1, nombre: 'SUPERMERCADO', total: '12000.00', porcentaje: '57.14' },
+    { categoriaId: 2, nombre: 'HOGAR', total: '10000.00', porcentaje: '47.62' },
+    { categoriaId: null, nombre: 'Sin categoría', total: '-1000.00', porcentaje: '-4.76' },
   ],
   totales: { consumos: '21000.00', pagos: '5000.00', saldo: '16000.00' },
 };
@@ -192,5 +198,141 @@ describe('detalle de tarjeta', () => {
     api.detalleDeResumen.mockRejectedValue(errorApi('NO_ENCONTRADO', 'Resumen no encontrado'));
     montar();
     expect(await screen.findByRole('alert')).toHaveTextContent('Resumen no encontrado');
+  });
+});
+
+describe('filtro por categoría', () => {
+  // La lista de movimientos (el desglose de categorías es otra lista, con botones)
+  const lista = () => screen.getByRole('list', { name: 'Movimientos del resumen' });
+
+  test('arranca contraído: no ocupa lugar hasta que se despliega', async () => {
+    const u = userEvent.setup();
+    montar();
+    const boton = await screen.findByRole('button', { name: 'Por categoría' });
+    expect(boton).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: /SUPERMERCADO/ })).not.toBeInTheDocument();
+    // Contraído no filtra: se ven todas las filas y los totales completos
+    expect(screen.getByLabelText('Totales del resumen')).toHaveTextContent('$ 21.000,00');
+
+    await u.click(boton);
+    expect(boton).toHaveAttribute('aria-expanded', 'true');
+    // Desglose: nombre, importe y porcentaje de cada categoría (devolución incluida)
+    const supermercado = screen.getByRole('button', { name: /SUPERMERCADO/ });
+    expect(supermercado).toHaveTextContent('$ 12.000,00');
+    expect(supermercado).toHaveTextContent('57,14 %');
+    expect(screen.getByRole('button', { name: /^Sin categoría/ })).toHaveTextContent('-$ 1.000,00');
+  });
+
+  test('elegir una categoría filtra la lista y cambia los totales', async () => {
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Por categoría' }));
+    await u.click(screen.getByRole('button', { name: /HOGAR/ }));
+
+    // Solo queda la compra de HOGAR: ni las otras categorías ni el pago
+    expect(within(lista()).getByText('MERCADO LIBRE')).toBeInTheDocument();
+    expect(within(lista()).queryByText('COTO')).not.toBeInTheDocument();
+    expect(within(lista()).queryByText('ZARA')).not.toBeInTheDocument();
+    expect(within(lista()).queryByText('Pago')).not.toBeInTheDocument();
+
+    const totales = screen.getByLabelText('Totales del resumen');
+    expect(totales).toHaveTextContent('Consumos · HOGAR');
+    expect(totales).toHaveTextContent('$ 10.000,00');
+    // Pagos y saldo no aplican con filtro: no se muestran los importes del resumen completo
+    expect(totales).not.toHaveTextContent('$ 5.000,00');
+    expect(totales).not.toHaveTextContent('$ 16.000,00');
+    expect(totales).toHaveTextContent('no aplica con un filtro activo');
+  });
+
+  test('contraer el bloque mantiene el filtro, y la ✕ lo quita sin desplegar', async () => {
+    const u = userEvent.setup();
+    montar();
+    const boton = await screen.findByRole('button', { name: 'Por categoría' });
+    await u.click(boton);
+    await u.click(screen.getByRole('button', { name: /SUPERMERCADO/ }));
+    await u.click(boton); // se contrae
+
+    expect(boton).toHaveAttribute('aria-expanded', 'false');
+    expect(within(lista()).getByText('COTO')).toBeInTheDocument();
+    expect(within(lista()).queryByText('MERCADO LIBRE')).not.toBeInTheDocument();
+
+    // El filtro sigue visible en la barra aunque esté contraído
+    await u.click(screen.getByRole('button', { name: 'Quitar el filtro SUPERMERCADO' }));
+    expect(screen.queryByRole('button', { name: /Quitar el filtro/ })).not.toBeInTheDocument();
+    expect(within(lista()).getByText('MERCADO LIBRE')).toBeInTheDocument();
+    // El pago vuelve a la lista (el título «Pago» y la marca repiten el texto: se lo busca por su botón)
+    expect(within(lista()).getByRole('button', { name: 'Editar Pago del 01/12/2026' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Totales del resumen')).toHaveTextContent('$ 21.000,00');
+  });
+
+  test('tocar de nuevo la categoría elegida quita el filtro y «Sin categoría» también se puede elegir', async () => {
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Por categoría' }));
+    await u.click(screen.getByRole('button', { name: /^Sin categoría/ }));
+    expect(screen.getByRole('button', { name: /^Sin categoría/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(lista()).getByText('ZARA')).toBeInTheDocument();
+    expect(within(lista()).queryByText('COTO')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Totales del resumen')).toHaveTextContent('-$ 1.000,00');
+
+    await u.click(screen.getByRole('button', { name: /^Sin categoría/ }));
+    expect(screen.getByRole('button', { name: /^Sin categoría/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(within(lista()).getByText('COTO')).toBeInTheDocument();
+  });
+
+  test('al cambiar de resumen el filtro se limpia', async () => {
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Por categoría' }));
+    await u.click(screen.getByRole('button', { name: /HOGAR/ }));
+    expect(screen.getByRole('button', { name: 'Quitar el filtro HOGAR' })).toBeInTheDocument();
+
+    await u.click(screen.getByRole('button', { name: 'Resumen siguiente' }));
+    expect(screen.getByTestId('ruta')).toHaveTextContent('/tarjetas/5/detalle/12');
+    expect(await screen.findByRole('button', { name: 'Por categoría' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Quitar el filtro/ })).not.toBeInTheDocument();
+  });
+
+  test('si la categoría elegida desaparece tras recargar, la lista vuelve a mostrarse completa', async () => {
+    egresos.eliminarEgreso.mockResolvedValue();
+    const u = userEvent.setup();
+    montar();
+    await u.click(await screen.findByRole('button', { name: 'Por categoría' }));
+    await u.click(screen.getByRole('button', { name: /HOGAR/ }));
+
+    // Se borra la única compra de HOGAR: el backend ya no la trae en el desglose
+    api.detalleDeResumen.mockResolvedValue({
+      ...detalle11,
+      filas: detalle11.filas.filter((f) => f.egresoId !== 101),
+      porCategoria: detalle11.porCategoria.filter((c) => c.categoriaId !== 2),
+    });
+    await u.click(screen.getByRole('button', { name: 'Borrar MERCADO LIBRE del 02/11/2026' }));
+    await u.click(screen.getByRole('button', { name: 'Borrar' }));
+    await waitFor(() => expect(api.detalleDeResumen).toHaveBeenCalledTimes(2));
+
+    expect(await screen.findByText('COTO')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Quitar el filtro/ })).not.toBeInTheDocument();
+  });
+
+  test('en papel: el bloque no se imprime y el título aclara la categoría filtrada', async () => {
+    const u = userEvent.setup();
+    montar();
+    const boton = await screen.findByRole('button', { name: 'Por categoría' });
+    expect(boton.closest('section')).toHaveClass('no-imprimir');
+    const documento = screen.getByRole('heading', { name: 'Resumen de VISA (Galicia)' }).closest('header');
+    expect(documento).not.toHaveTextContent('Solo la categoría');
+
+    await u.click(boton);
+    await u.click(screen.getByRole('button', { name: /HOGAR/ }));
+    expect(documento).toHaveTextContent('Solo la categoría HOGAR');
+  });
+
+  test('sin consumos (solo pagos) no se dibuja el bloque', async () => {
+    api.detalleDeResumen.mockResolvedValue({
+      ...detalle11, filas: detalle11.filas.filter((f) => f.tipo === 'PAGO'), porCategoria: [],
+    });
+    montar();
+    await screen.findByRole('heading', { name: 'Detalle de VISA' });
+    expect(screen.queryByRole('button', { name: 'Por categoría' })).not.toBeInTheDocument();
   });
 });

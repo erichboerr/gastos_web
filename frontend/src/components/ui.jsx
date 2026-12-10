@@ -97,7 +97,7 @@ export function Selector({ etiqueta, error, children, ...props }) {
 export function Casilla({ etiqueta, ...props }) {
   return (
     <label className="flex min-h-10 cursor-pointer items-center gap-2.5 text-sm text-tinta">
-      <input type="checkbox" className="size-5 accent-[var(--primario)]" {...props} />
+      <input type="checkbox" className="size-5 accent-primario" {...props} />
       {etiqueta}
     </label>
   );

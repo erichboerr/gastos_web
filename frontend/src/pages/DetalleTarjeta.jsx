@@ -5,6 +5,9 @@
 //   · Cada fila de crédito se puede editar o borrar. Editar abre el formulario con el egreso COMPLETO
 //     (total y cuotas), no con el monto de la cuota; borrar elimina la compra con todas sus cuotas.
 //   · Los pagos se pueden registrar a mano, editar y borrar.
+//   · «Por categoría» (bloque plegable) desglosa el consumo del resumen; al elegir una categoría la lista se filtra
+//     y «Consumos» pasa a ser el de esa categoría (pagos y saldo no aplican: un pago no tiene categoría).
+//     El filtro se limpia al cambiar de resumen y, si la categoría ya no existe tras recargar, deja de aplicarse.
 //   · «Imprimir / PDF» (14.3) usa window.print(): el navegador genera el PDF («Guardar como PDF»). Lo que no va en
 //     papel (navegación, botones) lleva `no-imprimir`; el título del documento va en `solo-imprimir`.
 // Los importes llegan como texto con 2 decimales: se muestran con formatearPesos, nunca con Number.
@@ -18,6 +21,7 @@ import { Confirmar, Dialogo } from '../components/Dialogo.jsx';
 import FormularioEgreso from '../components/FormularioEgreso.jsx';
 import FormularioPago from '../components/FormularioPago.jsx';
 import EtiquetaChip from '../components/EtiquetaChip.jsx';
+import FiltroCategorias, { claveDeCategoria } from '../components/FiltroCategorias.jsx';
 import { Aviso, Boton, Encabezado, Marca } from '../components/ui.jsx';
 import { esPositivo, formatearPesos } from '../utils/dinero.js';
 import { mensajeDeError } from '../utils/errores.js';
@@ -40,6 +44,7 @@ export default function DetalleTarjeta() {
   const [editandoEgreso, setEditandoEgreso] = useState(null); // egreso completo en edición
   const [pago, setPago] = useState(undefined); // undefined = cerrado, null = alta, objeto = edición
   const [borrando, setBorrando] = useState(null); // fila a borrar
+  const [categoria, setCategoria] = useState(null); // clave de la categoría elegida como filtro (null = todas)
 
   const recargar = useCallback(() => setVersion((v) => v + 1), []);
 
@@ -57,8 +62,8 @@ export default function DetalleTarjeta() {
     return () => { vigente = false; };
   }, [id, resumenId, version]);
 
-  // Al cambiar de resumen se vuelve a la pantalla de carga
-  useEffect(() => { setDetalle(null); }, [resumenId]);
+  // Al cambiar de resumen se vuelve a la pantalla de carga y se limpia el filtro (las categorías pueden ser otras)
+  useEffect(() => { setDetalle(null); setCategoria(null); }, [resumenId]);
 
   // Vecinos del resumen actual en la lista (ordenada de más nuevo a más viejo)
   const posicion = resumenes.findIndex((r) => String(r.id) === String(resumenId));
@@ -89,6 +94,15 @@ export default function DetalleTarjeta() {
 
   const resumen = detalle?.resumen;
   const saldo = detalle?.totales.saldo;
+
+  // Filtro por categoría: `activa` es el desglose de la categoría elegida (o null). Si tras recargar la categoría
+  // ya no tiene consumos (se borró la compra), no se encuentra y la lista vuelve a mostrarse completa.
+  const categorias = detalle?.porCategoria ?? [];
+  const activa = categorias.find((c) => claveDeCategoria(c.categoriaId) === categoria) ?? null;
+  // Con filtro solo quedan las compras y cuotas de esa categoría (los pagos no tienen categoría)
+  const filas = !detalle ? [] : activa
+    ? detalle.filas.filter((f) => f.tipo !== 'PAGO' && claveDeCategoria(f.categoria.id) === categoria)
+    : detalle.filas;
 
   return (
     <>
@@ -123,6 +137,8 @@ export default function DetalleTarjeta() {
             <p className="text-sm">
               Consumos del {formatearFecha(resumen.fechaDesde)} al {formatearFecha(resumen.fechaCierre)} · vence el {formatearFecha(resumen.fechaVencimiento)}
             </p>
+            {/* Si se imprime con un filtro activo, el papel lo aclara para que no se lea como el resumen completo */}
+            {activa && <p className="text-sm font-semibold">Solo la categoría {activa.nombre}</p>}
           </header>
 
           <div className="no-imprimir mb-4 flex items-center justify-between gap-2">
@@ -140,26 +156,34 @@ export default function DetalleTarjeta() {
             </Boton>
           </div>
 
+          {/* Desglose por categoría (contraído al abrir la pantalla); elegir una filtra la lista y los totales */}
+          <FiltroCategorias categorias={categorias} seleccion={activa ? categoria : null} onCambio={setCategoria} />
+
+          {/* Con un filtro activo solo aplica «Consumos» (el de la categoría): pagos y saldo no tienen categoría */}
           <dl aria-label="Totales del resumen" className="mb-6 grid grid-cols-3 gap-3 rounded-xl border border-linea bg-superficie p-4">
             <div>
-              <dt className="text-sm text-tinta-suave">Consumos</dt>
-              <dd className="cifras text-lg font-semibold">{formatearPesos(detalle.totales.consumos)}</dd>
+              <dt className="text-sm text-tinta-suave">{activa ? `Consumos · ${activa.nombre}` : 'Consumos'}</dt>
+              <dd className="cifras text-lg font-semibold">{formatearPesos(activa ? activa.total : detalle.totales.consumos)}</dd>
             </div>
             <div>
               <dt className="text-sm text-tinta-suave">Pagos</dt>
-              <dd className="cifras text-lg font-semibold text-ok">{formatearPesos(detalle.totales.pagos)}</dd>
+              <dd className="cifras text-lg font-semibold text-ok">
+                {activa ? <>—<span className="sr-only"> no aplica con un filtro activo</span></> : formatearPesos(detalle.totales.pagos)}
+              </dd>
             </div>
             <div>
               <dt className="text-sm text-tinta-suave">Saldo</dt>
-              <dd className={`cifras text-lg font-semibold ${esPositivo(saldo) ? 'text-alerta' : 'text-ok'}`}>{formatearPesos(saldo)}</dd>
+              <dd className={`cifras text-lg font-semibold ${!activa && esPositivo(saldo) ? 'text-alerta' : 'text-ok'}`}>
+                {activa ? <>—<span className="sr-only"> no aplica con un filtro activo</span></> : formatearPesos(saldo)}
+              </dd>
             </div>
           </dl>
 
-          {detalle.filas.length === 0 && (
+          {filas.length === 0 && (
             <p className="text-tinta-suave">Este resumen todavía no tiene movimientos.</p>
           )}
-          <ul className="divide-y divide-linea rounded-xl border border-linea bg-superficie empty:hidden">
-            {detalle.filas.map((f) => {
+          <ul aria-label="Movimientos del resumen" className="divide-y divide-linea rounded-xl border border-linea bg-superficie empty:hidden">
+            {filas.map((f) => {
               const titulo = f.tipo === 'PAGO' ? 'Pago' : f.comercio.nombre;
               return (
                 <li key={f.tipo === 'PAGO' ? `p${f.pagoId}` : `e${f.egresoId}-${f.nroCuota}`} data-etiqueta={f.etiqueta?.color} className={`flex flex-wrap items-center justify-between gap-3 p-4 ${f.etiqueta ? 'fila-etiqueta' : ''}`}>

@@ -7,7 +7,7 @@ nombre `gastos.local` y PostgreSQL listo. La aplicación (Nginx, PM2, HTTPS) se 
 **Datos de esta instalación** (corregí lo que no coincida):
 
 | Dato | Valor |
-|---|---|
+| --- | --- |
 | IP fija | `192.168.1.50` (fuera del rango DHCP, que arranca en la `.100`) |
 | Subred | `192.168.1.0/24` |
 | Puerta de enlace | `192.168.1.1` (el router; máscara `255.255.255.0`) |
@@ -28,7 +28,7 @@ nombre `gastos.local` y PostgreSQL listo. La aplicación (Nginx, PM2, HTTPS) se 
 ## 2. Opciones del instalador
 
 | Pantalla | Qué elegir |
-|---|---|
+| --- | --- |
 | Idioma y teclado | Español y la distribución de tu teclado |
 | Tipo de instalación | **Ubuntu Server** (la versión completa, no la «minimized») |
 | Red | Editá la interfaz cableada → *Edit IPv4* → **Manual**: subred `192.168.1.0/24`, dirección `192.168.1.50`, puerta de enlace `192.168.1.1`, DNS `1.1.1.1` (o la IP del router) |
