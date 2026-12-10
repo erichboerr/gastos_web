@@ -5,7 +5,7 @@ Esta guía es para **actualizar una instalación que ya funciona** (la del mini 
 Resumen del flujo:
 
 | Dónde | Qué se hace |
-|---|---|
+| --- | --- |
 | PC | Probar en `dev`, pasar a `main`, poner etiqueta y publicar. |
 | PC | Compilar el frontend desde `main`. |
 | Servidor | Actualizar el backend (`git pull`, dependencias, migraciones, reinicio). |
