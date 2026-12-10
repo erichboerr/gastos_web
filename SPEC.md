@@ -9,7 +9,7 @@
 ## 1. Modelo de datos de la app Java (referencia; `gastos_web` usa un esquema nuevo, ver `SCHEMA.md`)
 
 | Tabla | Notas clave |
-|---|---|
+| --- | --- |
 | `tarjeta` | `tipo = 'DEBITO'` es un valor mágico: cualquier otro tipo se trata como crédito. `habilitado=false` = baja soft. |
 | `comercio` | `nombre` UNIQUE. `categoria` opcional. Baja soft con `habilitado`. |
 | `movimiento` | `categoria` ∈ {`EGRESO`, `PAGO`}. `comercio_id` es NULL para pagos y para egresos de débito/recurrentes. `cuotas` ≥ 1. `pagado` solo se usa en débito. `comentario` opcional. |
@@ -232,7 +232,7 @@ Salen del backup de la base Java (6 tarjetas, 629 movimientos, 75 cierres). Los 
 Los datos completos, para los tests, están en `backend/tests/fixtures/casosJava.json` (sin descripciones, comentarios ni comercios). Importante: en esos datos Java deja el residuo del redondeo en la **última** cuota y `gastosJava` usa esos montos; `gastos_web` lo deja en la **primera**, así que al comparar los totales por resumen puede haber diferencias de centavos.
 
 | # | Caso | Datos reales | Qué verifica |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Compra en 3 cuotas que cruza períodos (MC Erich, compra del 04/10/2026, $168.200) | Cuota 1 → cierre 22/10 ($56.066,67); cuota 2 → cierre 19/11 ($56.066,67); cuota 3 → cierre 24/12 ($56.066,66) | Imputación por período; el residuo de −0,01 (en Java, en la última cuota) |
 | 2 | Compra en 18 cuotas con casi todos los resúmenes sin cargar (MC Erich, 13/10/2026, $599.999) | Solo 4 cuotas tienen resumen (cierres 22/10, 19/11, 24/12 y 21/01/2027, de $33.333,28 en Java); las otras 14 no aparecen en ningún lado en Java | "Compras sin resumen" de la web; imputación al cargar los resúmenes que faltan |
 | 3 | Pagos completos y fechados al cierre | 16 de 16 períodos con pagos están pagados por el total exacto; los 18 movimientos `PAGO` de crédito llevan la fecha del cierre del período | Confirma pagos completos. En la web el pago tiene su fecha real y apunta a un resumen |
@@ -275,7 +275,7 @@ Los datos completos, para los tests, están en `backend/tests/fixtures/casosJava
 ## 12. Qué se corrige en `gastos_web` (propuesta a revisar)
 
 | Comportamiento de Java | Propuesta para `gastos_web` |
-|---|---|
+| --- | --- |
 | El número de cuota cuenta los **cierres cargados**; si falta un cierre, las cuotas se corren (sección 4). | La cuota n se imputa al resumen cuyo `mes` es el de la cuota 1 más (n−1) meses. Un resumen faltante no corre nada. |
 | Una compra anterior al primer cierre o posterior al último da `-1` y no aparece en ningún lado. | Queda "sin resumen" y se avisa en pantalla; se imputa sola al cargar el resumen que le corresponde. |
 | `UPDATE` de movimiento: no cambia tarjeta, categoría ni moneda, y no aplica `setScale(2)` (sección 3). | El egreso se puede editar por completo; el monto se valida a 2 decimales. |

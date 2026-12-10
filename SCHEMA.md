@@ -9,7 +9,7 @@
 ## 1. Decisiones que moldean este esquema
 
 | Decisión | Consecuencia en el modelo |
-|---|---|
+| --- | --- |
 | **Multiusuario con datos aislados** (Erich, Lorena, Lucía). Cada uno carga sus tarjetas, egresos e ingresos. | `usuario_id` en tarjeta, egreso e ingreso. Sin registro público. |
 | **Erich es ADMIN y usa la app como cualquiera**, más la gestión de usuarios (crear, desactivar, blanquear contraseña) y el mantenimiento del catálogo. Los demás usuarios tienen todo menos eso. | `usuario.rol`. Un solo usuario Erich con rol ADMIN. Blanquear contraseña fuerza el cambio en el próximo ingreso (`debe_cambiar_password`). |
 | **Catálogo único y compartido** de comercios/conceptos y de categorías: lo usan todos los usuarios, así no se repiten. **Solo el ADMIN cambia categorías**, para que la estadística de todos sea consistente. | `comercio` y `categoria` **sin** `usuario_id`; nombre único global. Cada comercio tiene su categoría. Desaparece la descripción libre de contado. |

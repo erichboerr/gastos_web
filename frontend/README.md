@@ -34,7 +34,7 @@ $env:VITE_API_DESTINO = 'http://localhost:3001'; npm run dev
 ## Scripts
 
 | Comando | Qué hace |
-|---|---|
+| --- | --- |
 | `npm run dev` | Servidor de desarrollo con recarga. |
 | `npm run build` | Compila a `dist/` (lo que sirve Nginx en producción). |
 | `npm run preview` | Sirve `dist/` para revisarlo. |
@@ -43,7 +43,7 @@ $env:VITE_API_DESTINO = 'http://localhost:3001'; npm run dev
 ## Problemas frecuentes
 
 | Síntoma | Causa y solución |
-|---|---|
+| --- | --- |
 | Pantalla de login con "No se pudo conectar con el servidor" | El backend no está corriendo o está en otro puerto. |
 | `vite http proxy error ... ECONNREFUSED` en la consola | Idem: levantar el backend (`npm run dev` en `backend/`). |
 | Me manda al login cada vez que recargo | La cookie del refresh token no llega: abrir la app por `http://localhost:5173` (no por otra dirección que el backend no conozca) y revisar que el backend esté en `COOKIE_SECURE=false` mientras no haya HTTPS. |

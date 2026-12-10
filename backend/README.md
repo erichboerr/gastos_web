@@ -97,7 +97,7 @@ Si preferís una herramienta gráfica, Postman o la extensión REST Client de VS
 ## Scripts
 
 | Comando | Qué hace |
-|---|---|
+| --- | --- |
 | `npm run dev` | Servidor con recarga automática. |
 | `npm start` | Servidor sin recarga (producción, con PM2). |
 | `npm run migrar` | Aplica las migraciones pendientes. |
@@ -109,7 +109,7 @@ Si preferís una herramienta gráfica, Postman o la extensión REST Client de VS
 ## Problemas frecuentes
 
 | Síntoma | Causa y solución |
-|---|---|
+| --- | --- |
 | `ERR_MODULE_NOT_FOUND` | Faltan dependencias: `npm install`. |
 | `Falta la variable de entorno ...` | Falta completar esa variable en el `.env`. |
 | `JWT_SECRET debe tener al menos 32 caracteres` | Generar uno con el comando del paso 2. |

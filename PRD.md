@@ -12,7 +12,7 @@ Aplicación web para llevar el control de gastos personales del hogar, usable de
 ## 2. Usuarios y roles
 
 | Usuario | Rol | Qué puede hacer |
-|---|---|---|
+| --- | --- | --- |
 | Erich | ADMIN | Todo lo del usuario común, más: crear, desactivar y blanquear contraseña de usuarios; crear y renombrar categorías; cambiar la categoría de un comercio; dar de baja comercios. |
 | Lorena, Lucía (y los que se creen) | USUARIO | Cargar y ver sus propias tarjetas, resúmenes, egresos, pagos e ingresos. Crear comercios nuevos eligiendo una categoría existente. |
 
@@ -87,7 +87,7 @@ Reglas:
 ## 5. Funcionalidades y pantallas
 
 | Pantalla | Qué muestra y qué permite |
-|---|---|
+| --- | --- |
 | Login | Usuario y contraseña. Si `debe_cambiar_password`, redirige al cambio obligatorio. |
 | Dashboard (mes M) | Una tarjeta por cada tarjeta de crédito: lo que se **abona** en M (resumen cuyo vencimiento cae en M, con gastos, pagos y resta) y lo que se **consume** en M (resumen cuyo cierre cae en M). Sección Débito/Efectivo del mes. Encabezado con Ingresos, Egresos y Balance. Botón Pagar. Alerta de compras sin resumen. |
 | Detalle de tarjeta (mes M) | Consumos, pagos y saldo del resumen que cierra en M. Filas con tipo (pago único, "n de N", pago). Editar, eliminar. Exportar a PDF. |
@@ -123,7 +123,7 @@ Reglas:
 ## 7. Stack y estructura
 
 | Capa | Tecnología |
-|---|---|
+| --- | --- |
 | Backend | Node.js (ES Modules), Express, Sequelize, PostgreSQL, Joi, JWT, bcrypt |
 | Frontend | React, Vite, Tailwind CSS, React Router DOM, Axios, lucide-react |
 | Pruebas | Runner nativo de Node (`node:test`) contra la base `gastos_web_test` |
@@ -157,7 +157,7 @@ gastos_web/
 ## 9. Riesgos
 
 | Riesgo | Mitigación |
-|---|---|
+| --- | --- |
 | Errores en el cálculo de cuotas y períodos (era lo más frágil en Java). | Una sola función de imputación y de período, con tests por cada caso de caracterización del SPEC (sección 10). |
 | Los casos de caracterización del SPEC todavía no están completos. | Completarlos con la app Java corriendo, antes del sprint 6. |
 | Reloj del servidor desfasado sin internet: los JWT pueden fallar. | `chrony` y sincronización en la ventana mensual. |
