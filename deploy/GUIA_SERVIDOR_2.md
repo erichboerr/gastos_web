@@ -6,7 +6,7 @@ HTTPS con certificado local y variables de producción. Hacé los pasos en orden
 > Los pasos 2 a 4 necesitan internet en el servidor: hacelos con la puerta de enlace habilitada.
 > El resto no.
 
-*Archivos de esta carpeta que se usan
+Archivos de esta carpeta que se usan:
 
 | Archivo | Va a |
 | --- | --- |
