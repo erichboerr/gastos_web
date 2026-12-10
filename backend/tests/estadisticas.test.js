@@ -93,6 +93,34 @@ describe('10.1 detalle de tarjeta', () => {
     assert.equal(d.filas[0].fecha, '2026-10-12'); // fecha de la compra
   });
 
+  test('cada fila trae su categoría y porCategoria suma el consumo del resumen (devoluciones restan, pagos no cuentan)', async () => {
+    const r1 = (await resumen('2026-10-20', '2026-11-05')).cuerpo.resumen;
+    const super_ = await Categoria.create({ nombre: 'SUPERMERCADO' });
+    const coto = await Comercio.create({ nombre: 'COTO', categoriaId: super_.id });
+    const sinCat = await Comercio.create({ nombre: 'KIOSCO' }); // comercio sin categoría
+    await credito({ fecha: '2026-10-05', monto: '70.50', comercioId: coto.id });   // SUPERMERCADO
+    await credito({ fecha: '2026-10-06', monto: 30, comercioId: coto.id });        // SUPERMERCADO
+    await credito({ fecha: '2026-10-07', monto: 200 });                            // HOGAR (MERCADO LIBRE)
+    await credito({ fecha: '2026-10-08', monto: -50 });                            // devolución de HOGAR
+    await credito({ fecha: '2026-10-09', monto: 25, comercioId: sinCat.id });      // sin categoría
+    await api('POST', '/api/pagos', { resumenId: r1.id, fecha: '2026-10-25', monto: 100 });
+
+    const d = (await get(`/api/tarjetas/${visa.id}/detalle?mes=2026-10`)).cuerpo;
+    // Cada fila de consumo lleva su categoría; el pago no tiene
+    assert.deepEqual(d.filas.map((f) => f.categoria?.nombre ?? null), [
+      'SUPERMERCADO', 'SUPERMERCADO', 'HOGAR', 'HOGAR', 'Sin categoría', null,
+    ]);
+    assert.equal(d.filas[4].categoria.id, null);
+    // De mayor a menor: SUPERMERCADO 100,50 · HOGAR 150,00 → HOGAR primero
+    assert.deepEqual(d.porCategoria.map((c) => [c.nombre, c.total]), [
+      ['HOGAR', '150.00'], ['SUPERMERCADO', '100.50'], ['Sin categoría', '25.00'],
+    ]);
+    assert.equal(d.porCategoria[2].categoriaId, null);
+    // Los totales por categoría suman el consumo del resumen (sin contar el pago)
+    assert.equal(d.totales.consumos, '275.50');
+    assert.deepEqual(d.porCategoria.map((c) => c.porcentaje), ['54.45', '36.48', '9.07']);
+  });
+
   test('por resumenId (el que se abona) y sin resumen en el mes', async () => {
     const r1 = (await resumen('2026-10-20', '2026-11-05')).cuerpo.resumen;
     await credito({ fecha: '2026-10-12', monto: 40 });
@@ -101,6 +129,7 @@ describe('10.1 detalle de tarjeta', () => {
     const vacio = (await get(`/api/tarjetas/${visa.id}/detalle?mes=2027-05`)).cuerpo;
     assert.equal(vacio.resumen, null);
     assert.deepEqual(vacio.filas, []);
+    assert.deepEqual(vacio.porCategoria, []);
     assert.deepEqual(vacio.totales, { consumos: '0.00', pagos: '0.00', saldo: '0.00' });
   });
 
