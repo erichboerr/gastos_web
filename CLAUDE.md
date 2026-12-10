@@ -238,7 +238,7 @@ npm run lint              # ESLint (también existe en frontend/)
 Los `.md` pasan por markdownlint **en su última versión**: se escriben con las reglas actuales para que el editor (VS Code) no marque avisos. Nada de escribir con las convenciones viejas.
 
 - Cada bloque de código lleva una línea en blanco antes y después, y siempre indica el lenguaje.
-- **Tablas con espacios alrededor de cada barra, también en la fila separadora:** `| --- | --- |`, no `|---|---|` (regla MD060).
+- **Tablas con un espacio a cada lado de cada barra `|`, en todas las filas** (encabezado, separadora y datos): `| Dónde | Qué se hace |`, `| --- | --- |` y `| PC | Probar en dev |`; nunca `|Dónde|Qué|`, `|---|---|` ni `|**Texto**|` (regla MD060). Con negrita queda `| **Texto** | **Texto** |`.
 - No usar negrita ni cursiva en lugar de un título (MD036): si es un título, se escribe como título, o como texto plano con dos puntos.
 - Los niveles de título no se saltan (`##` sigue a `#`, `###` sigue a `##`), y las listas y los bloques de código van separados del texto por una línea en blanco.
 - El largo de línea (MD013) no se aplica: los párrafos largos están permitidos.
