@@ -26,7 +26,7 @@
 
 ## 2. Relaciones
 
-```
+```text
 categoria ──< comercio >───────────────┐   (catálogo compartido)
                                       │
 usuario                               │
@@ -242,6 +242,7 @@ CREATE INDEX idx_ingreso_usuario_fecha ON ingreso (usuario_id, fecha);
 La base `gastos_web` arranca vacía y Java se apaga cuando la web esté lista. No hay script de migración.
 
 **Carga inicial (a mano, una sola vez):**
+
 1. Crear el usuario ADMIN (semilla del primer despliegue) y desde ahí crear los usuarios comunes (Erich, Lorena, Lucía).
 2. Cada usuario carga sus tarjetas.
 3. Cada usuario carga los resúmenes (cierre y vencimiento) de los meses que tengan compras en cuotas vigentes.

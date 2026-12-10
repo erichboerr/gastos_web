@@ -237,9 +237,9 @@ npm run lint              # ESLint (también existe en frontend/)
 
 Los `.md` pasan por markdownlint **en su última versión**: se escriben con las reglas actuales para que el editor (VS Code) no marque avisos. Nada de escribir con las convenciones viejas.
 
-- Cada bloque de código lleva una línea en blanco antes y después, y siempre indica el lenguaje.
+- Cada bloque de código lleva una línea en blanco antes y después, y **siempre indica el lenguaje** según su contenido (MD040): `bash` o `powershell` para comandos, `text` para diagramas, plantillas y salidas, `js`, `sql`, `json`, etc. Nunca se abre un bloque sin lenguaje.
 - **Tablas con un espacio a cada lado de cada barra `|`, en todas las filas** (encabezado, separadora y datos): `| Dónde | Qué se hace |`, `| --- | --- |` y `| PC | Probar en dev |`; nunca `|Dónde|Qué|`, `|---|---|` ni `|**Texto**|` (regla MD060). Con negrita queda `| **Texto** | **Texto** |`.
-- No usar negrita ni cursiva en lugar de un título (MD036): si es un título, se escribe como título, o como texto plano con dos puntos.
+- No usar negrita ni cursiva en lugar de un título (MD036): si es un título, se escribe como título. Una **etiqueta en negrita** que introduce una lista o un bloque lleva los dos puntos dentro de la negrita y **una línea en blanco después**, y recién entonces sigue el contenido (MD036 y MD032): `**Tarjetas:**`, línea en blanco, `- Alta: ...`.
 - Los niveles de título no se saltan (`##` sigue a `#`, `###` sigue a `##`), y las listas y los bloques de código van separados del texto por una línea en blanco.
 - El largo de línea (MD013) no se aplica: los párrafos largos están permitidos.
 - Para comprobar un archivo antes de subirlo: `npx markdownlint-cli2 archivo.md` (baja siempre la última versión; se ignoran los avisos MD013).
