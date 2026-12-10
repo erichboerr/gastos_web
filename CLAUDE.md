@@ -6,7 +6,7 @@ Reemplaza a una app de escritorio Java que se apaga cuando esta web funcione.
 ## Documentos del proyecto (leerlos antes de programar)
 
 | Archivo | Para qué sirve |
-|---|---|
+| --- | --- |
 | `PRD.md` | Qué se construye: roles, alcance y reglas de negocio. |
 | `BACKLOG.md` | Sprints y tareas, con su criterio de aceptación y su estado. |
 | `SCHEMA.md` | Modelo de datos (el SQL real está en `backend/migrations/`). |
@@ -235,4 +235,11 @@ npm run lint              # ESLint (también existe en frontend/)
 
 ## Documentación en Markdown
 
-Los `.md` pasan por markdownlint: cada bloque de código lleva una línea en blanco antes y después, y siempre indica el lenguaje.
+Los `.md` pasan por markdownlint **en su última versión**: se escriben con las reglas actuales para que el editor (VS Code) no marque avisos. Nada de escribir con las convenciones viejas.
+
+- Cada bloque de código lleva una línea en blanco antes y después, y siempre indica el lenguaje.
+- **Tablas con espacios alrededor de cada barra, también en la fila separadora:** `| --- | --- |`, no `|---|---|` (regla MD060).
+- No usar negrita ni cursiva en lugar de un título (MD036): si es un título, se escribe como título, o como texto plano con dos puntos.
+- Los niveles de título no se saltan (`##` sigue a `#`, `###` sigue a `##`), y las listas y los bloques de código van separados del texto por una línea en blanco.
+- El largo de línea (MD013) no se aplica: los párrafos largos están permitidos.
+- Para comprobar un archivo antes de subirlo: `npx markdownlint-cli2 archivo.md` (baja siempre la última versión; se ignoran los avisos MD013).
