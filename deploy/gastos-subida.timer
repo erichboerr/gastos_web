@@ -1,0 +1,15 @@
+# Dispara la subida de backups todas las noches, después del backup automático de la app (00:00).
+# Se instala en /etc/systemd/system/ con deploy/instalar-subida.sh.
+[Unit]
+Description=Subida diaria de los backups de gastos_web a Google Drive
+
+[Timer]
+# 00:30 todos los días (hora local del servidor)
+OnCalendar=*-*-* 00:30:00
+# Si el equipo estaba apagado a esa hora, corre al encenderse
+Persistent=true
+# Margen aleatorio de hasta 5 minutos
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
