@@ -9,7 +9,7 @@
 ## 1. Decisiones que moldean este esquema
 
 | Decisión | Consecuencia en el modelo |
-|---|---|
+| --- | --- |
 | **Multiusuario con datos aislados** (Erich, Lorena, Lucía). Cada uno carga sus tarjetas, egresos e ingresos. | `usuario_id` en tarjeta, egreso e ingreso. Sin registro público. |
 | **Erich es ADMIN y usa la app como cualquiera**, más la gestión de usuarios (crear, desactivar, blanquear contraseña) y el mantenimiento del catálogo. Los demás usuarios tienen todo menos eso. | `usuario.rol`. Un solo usuario Erich con rol ADMIN. Blanquear contraseña fuerza el cambio en el próximo ingreso (`debe_cambiar_password`). |
 | **Catálogo único y compartido** de comercios/conceptos y de categorías: lo usan todos los usuarios, así no se repiten. **Solo el ADMIN cambia categorías**, para que la estadística de todos sea consistente. | `comercio` y `categoria` **sin** `usuario_id`; nombre único global. Cada comercio tiene su categoría. Desaparece la descripción libre de contado. |
@@ -26,7 +26,7 @@
 
 ## 2. Relaciones
 
-```
+```text
 categoria ──< comercio >───────────────┐   (catálogo compartido)
                                       │
 usuario                               │
@@ -242,6 +242,7 @@ CREATE INDEX idx_ingreso_usuario_fecha ON ingreso (usuario_id, fecha);
 La base `gastos_web` arranca vacía y Java se apaga cuando la web esté lista. No hay script de migración.
 
 **Carga inicial (a mano, una sola vez):**
+
 1. Crear el usuario ADMIN (semilla del primer despliegue) y desde ahí crear los usuarios comunes (Erich, Lorena, Lucía).
 2. Cada usuario carga sus tarjetas.
 3. Cada usuario carga los resúmenes (cierre y vencimiento) de los meses que tengan compras en cuotas vigentes.

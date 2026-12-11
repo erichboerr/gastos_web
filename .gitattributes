@@ -1,0 +1,5 @@
+# Los scripts y unidades del servidor (Linux) deben tener siempre saltos de línea LF,
+# aunque se editen o se clonen en Windows: con CRLF bash falla ("\r: orden no encontrada").
+*.sh      text eol=lf
+*.service text eol=lf
+*.timer   text eol=lf

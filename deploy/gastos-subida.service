@@ -1,0 +1,21 @@
+# Subida diaria de los backups a Google Drive.
+# Abre una ventana de internet, sube con rclone, verifica y vuelve a cerrar la salida.
+# Se instala en /etc/systemd/system/ con deploy/instalar-subida.sh.
+[Unit]
+Description=Subida de los backups de gastos_web a Google Drive
+# El timer es quien lo dispara; no se arranca solo con el sistema.
+Wants=network.target
+After=network.target postgresql.service
+# Si falla, se reintenta hasta 3 veces en 15 minutos y después se rinde hasta la noche siguiente.
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+# La ventana quita la ruta a internet al terminar, pase lo que pase.
+ExecStart=/usr/local/bin/ventana-internet /usr/local/bin/subir-backups
+# Reintento si falla (sin internet, Drive caído, etc.)
+Restart=on-failure
+RestartSec=2min
+# Tiempo máximo total de una corrida
+TimeoutStartSec=45min

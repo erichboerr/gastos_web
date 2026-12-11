@@ -6,7 +6,7 @@ Reemplaza a una app de escritorio Java que se apaga cuando esta web funcione.
 ## Documentos del proyecto (leerlos antes de programar)
 
 | Archivo | Para qué sirve |
-|---|---|
+| --- | --- |
 | `PRD.md` | Qué se construye: roles, alcance y reglas de negocio. |
 | `BACKLOG.md` | Sprints y tareas, con su criterio de aceptación y su estado. |
 | `SCHEMA.md` | Modelo de datos (el SQL real está en `backend/migrations/`). |
@@ -205,10 +205,11 @@ gastos_web/
 
 ## Servidor del hogar (sprint 18)
 
-- **Equipo:** mini PC Asus PB60 (i3, 4 GB de RAM, SSD de 256 GB) con Ubuntu Server 26.04.1, IP fija `192.168.1.50`, acceso como `gastos.local` (mDNS con `avahi`). Sin salida a internet salvo una ventana mensual de actualización.
+- **Equipo:** mini PC Asus PB60 (i3, 4 GB de RAM, SSD de 256 GB) con Ubuntu Server 26.04.1, IP fija `192.168.1.50`, acceso como `gastos.local` (mDNS con `avahi`). Sin salida a internet salvo una **ventana** que abre `ventana-internet` (agrega la ruta por defecto, corre un comando y la quita siempre); la subida nocturna de backups y la actualización mensual del sistema pasan por ella.
 - **Guía de instalación:** `deploy/GUIA_SERVIDOR.md` (parte 1, tarea 18.1: instalación, SSH con clave, `ufw`, `chrony`, PostgreSQL en `localhost`). Parte 2 (tarea 18.2) en `deploy/GUIA_SERVIDOR_2.md`, con `nginx-gastos.conf`, `ecosystem.config.cjs` (PM2, una sola instancia por el programador de backups), `logrotate-gastos` y `env.produccion.example`. El frontend se compila en la PC y se copia `dist/` por `scp`; el servidor solo corre el backend. `index.html` se sirve sin caché para evitar un frontend viejo en el navegador.
 - **Ramas:** el servidor corre `main` (`git clone --branch main`); se trabaja y prueba en `dev`. Para publicar: `git checkout main && git merge --no-ff dev && git tag vX.Y.Z && git push origin main --tags`. Para actualizar el servidor: `git pull` (en `main`) y los pasos de «Actualizar la aplicación» de la guía 2.
-- **Copia de backups:** a mano, desde la PC de Erich, con `deploy/copiar-backups.ps1` (scp por SSH; la PC conserva todos los backups). El servidor no sube nada a la nube.
+- **Deploy limpio:** `deploy/ACTUALIZAR_SERVIDOR.md` es la guía paso a paso de cada actualización (verificaciones previas, publicar en `main` con etiqueta, backend, `dist` y vuelta atrás). En el servidor solo se baja `backend/` y `deploy/` (`git sparse-checkout set backend deploy`) y `frontend/` contiene solo `dist`; antes de copiar un `dist` nuevo se borra el viejo (`scp` no elimina los archivos que dejaron de usarse).
+- **Copia de backups a Google Drive** (tarea 18.3, guía `deploy/COPIA_NUBE.md`): `gastos-subida.timer` dispara a las 00:30 `ventana-internet /usr/local/bin/subir-backups`, que sube los `.dump` con `rclone` (config en `/etc/gastos_web/rclone.conf`, alcance `drive.file`, carpeta `gastos_web_backups`), verifica con `rclone check` y borra de Drive lo de más de 180 días; el resultado queda en `/var/lib/gastos_web/ultima-subida.txt`. Sin cifrar, por decisión de Erich (cuenta personal). Se instala con `deploy/instalar-subida.sh`; el servidor arranca sin ruta por defecto (se quita del netplan). **Pendiente de instalar en el servidor.** `deploy/copiar-backups.ps1` queda como copia manual extra desde la PC. Los `.sh`, `.service` y `.timer` van con saltos de línea LF (`.gitattributes`).
 - **HTTPS con certificado local** (`mkcert`, generado en la PC de Erich y copiado al servidor; la CA se instala en cada dispositivo); con él `COOKIE_SECURE=true`.
 
 ## Etiquetas, cuentas y tema (sprint 19)
@@ -234,4 +235,11 @@ npm run lint              # ESLint (también existe en frontend/)
 
 ## Documentación en Markdown
 
-Los `.md` pasan por markdownlint: cada bloque de código lleva una línea en blanco antes y después, y siempre indica el lenguaje.
+Los `.md` pasan por markdownlint **en su última versión**: se escriben con las reglas actuales para que el editor (VS Code) no marque avisos. Nada de escribir con las convenciones viejas.
+
+- Cada bloque de código lleva una línea en blanco antes y después, y **siempre indica el lenguaje** según su contenido (MD040): `bash` o `powershell` para comandos, `text` para diagramas, plantillas y salidas, `js`, `sql`, `json`, etc. Nunca se abre un bloque sin lenguaje.
+- **Tablas con un espacio a cada lado de cada barra `|`, en todas las filas** (encabezado, separadora y datos): `| Dónde | Qué se hace |`, `| --- | --- |` y `| PC | Probar en dev |`; nunca `|Dónde|Qué|`, `|---|---|` ni `|**Texto**|` (regla MD060). Con negrita queda `| **Texto** | **Texto** |`.
+- No usar negrita ni cursiva en lugar de un título (MD036): si es un título, se escribe como título. Una **etiqueta en negrita** que introduce una lista o un bloque lleva los dos puntos dentro de la negrita y **una línea en blanco después**, y recién entonces sigue el contenido (MD036 y MD032): `**Tarjetas:**`, línea en blanco, `- Alta: ...`.
+- Los niveles de título no se saltan (`##` sigue a `#`, `###` sigue a `##`), y las listas y los bloques de código van separados del texto por una línea en blanco.
+- El largo de línea (MD013) no se aplica: los párrafos largos están permitidos.
+- Para comprobar un archivo antes de subirlo: `npx markdownlint-cli2 archivo.md` (baja siempre la última versión; se ignoran los avisos MD013).
