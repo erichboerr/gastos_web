@@ -130,9 +130,9 @@ Surge de la auditoría de seguridad e higiene. Todo se prueba en localhost, para
 
 ### Sprint 18 — Servidor del hogar
 
-- [ ] **18.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
-- [~] **18.2 Despliegue.** _(archivos y guía listos en `deploy/`; falta probarlos en el servidor)_ Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`), decidido por Erich; también habilita instalar como PWA.
-- [~] **18.3 Copia de los backups a otro equipo.** _(scripts, tarea nocturna y guía `deploy/COPIA_NUBE.md` listos en `dev` y probados con comandos simulados; falta instalarlos en el servidor y la prueba de restauración documentada)_ El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups fuera del equipo (Google Drive, con ventana de internet automática; `copiar-backups.ps1` como copia manual extra), porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
+- [x] **18.1 Preparar el mini PC.** Ubuntu Server, Postgres solo en `localhost`, `ufw` con política de entrada denegada y reglas solo desde la subred, SSH solo con clave, `chrony`.
+- [x] **18.2 Despliegue.** _(en producción desde el 08/12/2026; actualizaciones con `deploy/ACTUALIZAR_SERVIDOR.md`)_ Nginx sirviendo el frontend compilado y haciendo proxy de `/api`, PM2 para el backend, variables de entorno de producción. HTTPS con CA local (`mkcert`), decidido por Erich; también habilita instalar como PWA.
+- [x] **18.3 Copia de los backups a otro equipo.** _(instalada el 11/12/2026: subida a Google Drive verificada con `rclone check`, ventana de internet probada y servidor sin salida fuera de ella; restauración probada por Erich, pasos en `deploy/COPIA_NUBE.md`, sección «Restaurar desde Drive»)_ El `pg_dump` nocturno y la rotación ya los hace la aplicación (sprint 16): acá solo falta la copia periódica de la carpeta de backups fuera del equipo (Google Drive, con ventana de internet automática; `copiar-backups.ps1` como copia manual extra), porque un backup en el mismo disco no protege si el disco falla. Prueba de restauración documentada.
 
 ### Sprint 19 — Etiquetas y cuentas por persona (pedido por Erich el 04/12/2026, para la v1.0.0)
 

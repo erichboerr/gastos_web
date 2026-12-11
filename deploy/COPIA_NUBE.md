@@ -133,7 +133,7 @@ Borrar solo el bloque de la ruta por defecto, por ejemplo:
           via: 192.168.1.1
 ```
 
-(o la línea `gateway4: 192.168.1.1` si usa esa forma). La dirección fija `192.168.1.50/24` y el resto se dejan igual. Si hay un `50-cloud-init.yaml`, evitar que cloud-init lo regenere:
+(o la línea `gateway4: 192.168.1.1` si usa esa forma). También hay que cerrar IPv6, porque el router puede anunciar su propia ruta por defecto: en la misma interfaz poner `dhcp6: false` y `accept-ra: false`. La dirección fija `192.168.1.50/24` y el resto se dejan igual. Si hay un `50-cloud-init.yaml`, evitar que cloud-init lo regenere:
 
 ```bash
 echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
@@ -145,10 +145,12 @@ Aplicar con vuelta atrás automática (si no se confirma en 120 segundos, revier
 sudo netplan try
 ```
 
-Confirmar con Enter y comprobar que ya no hay ruta por defecto (no debe aparecer ninguna línea con `default`):
+Confirmar con Enter y comprobar que ya no hay ruta por defecto (ninguna de las dos salidas debe tener una línea con `default`):
 
 ```bash
 ip route
+ip -6 route
+curl -sS -m 5 -o /dev/null https://www.google.com && echo "TIENE INTERNET" || echo "sin internet (correcto)"
 ```
 
 La aplicación sigue funcionando igual dentro de la casa: `192.168.1.0/24` sigue conectada.
