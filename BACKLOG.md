@@ -144,9 +144,9 @@ Extras del mismo pedido, ya hechos: botón de tema claro/oscuro (sol y luna) arr
 
 ### Sprint 20 — Cierre del proyecto
 
-- [ ] **20.1 Carga inicial.** Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
-- [ ] **20.2 Verificación contra Java.** Con ambas apps en paralelo un mes, comparar los números de crédito.
-- [ ] **20.3 Apagar Java.** `pg_dump` final de la base Java guardado como archivo histórico.
+- [x] **20.1 Carga inicial.** _(hecha por Erich en el servidor; diciembre 2026 en adelante)_ Crear usuarios, tarjetas y resúmenes, y cargar las compras en cuotas en curso.
+- [x] **20.2 Verificación contra Java.** _(cerrada por Erich el 11/12/2026)_ Con ambas apps en paralelo un mes, comparar los números de crédito.
+- [x] **20.3 Apagar Java.** _(la app de escritorio ya no se usa ni se toma en cuenta, desde el 10/12/2026)_ `pg_dump` final de la base Java guardado como archivo histórico.
 
 ---
 
