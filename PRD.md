@@ -90,7 +90,7 @@ Reglas:
 | Pantalla | Qué muestra y qué permite |
 | --- | --- |
 | Login | Usuario y contraseña. Si `debe_cambiar_password`, redirige al cambio obligatorio. |
-| Dashboard (mes M) | Una tarjeta por cada tarjeta de crédito: lo que se **abona** en M (resumen cuyo vencimiento cae en M, con gastos, pagos y resta) y lo que se **consume** en M (resumen cuyo cierre cae en M). Sección Débito/Efectivo del mes. Encabezado con Ingresos, Egresos y Balance. Botón Pagar. Alerta de compras sin resumen. |
+| Dashboard (mes M) | Una tarjeta por cada tarjeta de crédito: lo que se **abona** en M (resumen cuyo vencimiento cae en M, con gastos, pagos y resta) y lo que se **consume** en M (resumen cuyo cierre cae en M). Sección Débito/Efectivo del mes. Encabezado con Ingresos, Egresos y Balance. Botón Pagar. Alerta de compras sin resumen. Card «Caja de ahorro» con el saldo total de hoy (fuera del balance). |
 | Detalle de tarjeta (mes M) | Consumos, pagos y saldo del resumen que cierra en M. Filas con tipo (pago único, "n de N", pago). Editar, eliminar. Exportar a PDF. |
 | Débito/Efectivo (mes M) | Lista de gastos del mes calendario, pendientes y pagados. Alta, edición, borrado y Pagar. |
 | Egresos | Alta de crédito o de contado. Comercio obligatorio (se puede crear al vuelo). Para crédito, cuota inicial opcional (carga de compras ya en curso). |

@@ -31,6 +31,7 @@ const dashboard = (cambios = {}) => ({
   ],
   contado: { total: '50000.00', pagado: '20000.00', pendiente: '30000.00', cantidad: 3, pendientes: 2 },
   comprasSinResumen: 0,
+  cajaAhorro: { total: '850000.25', cantidad: 2 },
   ...cambios,
 });
 
@@ -126,5 +127,21 @@ describe('dashboard', () => {
     api.obtenerDashboard.mockRejectedValue(Object.assign(new Error('x'), { response: { data: { error: 'Algo falló' } } }));
     montar();
     expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló');
+  });
+
+  test('la card de Caja de ahorro muestra el saldo total y lleva a /ahorro', async () => {
+    montar();
+    const card = await screen.findByRole('article', { name: 'Caja de ahorro' });
+    expect(within(card).getByText('$ 850.000,25')).toBeInTheDocument();
+    expect(card).toHaveTextContent('Saldo de hoy en 2 cajas');
+    expect(within(card).getByRole('link', { name: 'Ver Caja de ahorro' })).toHaveAttribute('href', '/ahorro');
+  });
+
+  test('sin cajas, la card invita a crear una', async () => {
+    api.obtenerDashboard.mockResolvedValue(dashboard({ cajaAhorro: { total: '0.00', cantidad: 0 } }));
+    montar();
+    const card = await screen.findByRole('article', { name: 'Caja de ahorro' });
+    expect(card).toHaveTextContent('Todavía no tenés cajas de ahorro.');
+    expect(within(card).getByRole('link', { name: 'Crear una caja' })).toHaveAttribute('href', '/ahorro');
   });
 });

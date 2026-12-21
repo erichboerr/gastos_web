@@ -4,9 +4,10 @@
 //       - «A abonar»: el resumen que VENCE en el mes (consumos, pagos y lo que resta) y el botón Pagar.
 //       - «Se consume»: el resumen que CIERRA en el mes (lo que se está gastando ahora).
 //   · Débito/Efectivo del mes (total, pagado y pendiente).
+//   · Caja de ahorro: saldo total de las cajas (a hoy, no del mes). Es una sección aparte: no entra en el balance.
 //   · Alerta si hay compras en cuotas sin resumen.
 // Los importes llegan como texto con 2 decimales: se muestran con formatearPesos, nunca con Number.
-import { ChevronLeft, ChevronRight, CreditCard, Wallet } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CreditCard, PiggyBank, Wallet } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { obtenerDashboard } from '../api/dashboard.js';
@@ -146,6 +147,32 @@ function CardContado({ contado, mes }) {
   );
 }
 
+// Caja de ahorro: saldo total a hoy. Va aparte del balance del mes (sus movimientos no son ingresos ni egresos).
+function CardAhorro({ cajaAhorro }) {
+  const { total, cantidad } = cajaAhorro;
+  return (
+    <article aria-label="Caja de ahorro" className="@container h-full space-y-4 rounded-xl border border-linea bg-superficie p-4">
+      <header className="flex items-center gap-2">
+        <PiggyBank className="size-5 shrink-0 text-primario" aria-hidden="true" />
+        <h3 className="font-display text-xl font-semibold">Caja de ahorro</h3>
+      </header>
+      {cantidad === 0 ? (
+        <p className="text-sm text-tinta-suave">Todavía no tenés cajas de ahorro.</p>
+      ) : (
+        <>
+          <dl>
+            <Dato titulo="Total ahorrado" valor={total} />
+          </dl>
+          <p className="text-sm text-tinta-suave">
+            Saldo de hoy en {cantidad} {cantidad === 1 ? 'caja' : 'cajas'}. No cuenta en el balance del mes.
+          </p>
+        </>
+      )}
+      <Link to="/ahorro" className={claseEnlace}>{cantidad === 0 ? 'Crear una caja' : 'Ver Caja de ahorro'}</Link>
+    </article>
+  );
+}
+
 export default function Inicio() {
   const { usuario } = useAuth();
   const [mes, setMes] = useState(mesActual);
@@ -210,6 +237,7 @@ export default function Inicio() {
               <CardTarjeta key={t.id} tarjeta={t} mes={mes} onPagar={setPagando} />
             ))}
             <CardContado contado={datos.contado} mes={mes} />
+            <CardAhorro cajaAhorro={datos.cajaAhorro} />
           </div>
         </>
       )}

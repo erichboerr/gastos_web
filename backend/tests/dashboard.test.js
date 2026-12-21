@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { crearApp } from '../src/app.js';
 import { sequelize } from '../src/db/sequelize.js';
 import { reset } from '../src/db/migrar.js';
-import { Categoria, Comercio, Cuota, Egreso, Pago, Tarjeta } from '../src/models/index.js';
+import { CajaAhorro, Categoria, Comercio, Cuota, Egreso, MovimientoCaja, Pago, Tarjeta, Usuario } from '../src/models/index.js';
 import { reimputarTarjeta } from '../src/services/cuotasService.js';
 import { resumenQueContiene } from '../src/services/periodosService.js';
 import { crearUsuario, levantar, limpiar, pedir } from './helpers.js';
@@ -58,6 +58,7 @@ describe('dashboard sintético', () => {
     });
     assert.deepEqual(d.contado, { total: '0.00', pagado: '0.00', pendiente: '0.00', cantidad: 0, pendientes: 0 });
     assert.equal(d.comprasSinResumen, 0);
+    assert.deepEqual(d.cajaAhorro, { total: '0.00', cantidad: 0 });
     assert.deepEqual(d.tarjetas.map((t) => t.nombre), ['VISA']); // la tarjeta aparece, sin resúmenes
     assert.equal(d.tarjetas[0].aAbonar, null);
     assert.equal(d.tarjetas[0].consumoDelMes, null);
@@ -162,6 +163,31 @@ describe('dashboard sintético', () => {
     assert.equal((await pedir(base, 'GET', '/api/dashboard?mes=2026-11')).estado, 401);
   });
 
+  test('caja de ahorro: suma el saldo de las cajas habilitadas, sin tocar el balance ni ver las ajenas', async () => {
+    const erich = await Usuario.findOne({ where: { username: 'erich' } });
+    const mov = (caja, sentido, monto, usuarioId = lorena.id) =>
+      MovimientoCaja.create({ usuarioId, cajaId: caja.id, sentido, fecha: '2026-10-01', concepto: 'X', monto });
+    const a = await CajaAhorro.create({ usuarioId: lorena.id, nombre: 'BANCO' });
+    const b = await CajaAhorro.create({ usuarioId: lorena.id, nombre: 'VIAJE' });
+    const baja = await CajaAhorro.create({ usuarioId: lorena.id, nombre: 'VIEJA', habilitado: false });
+    const ajena = await CajaAhorro.create({ usuarioId: erich.id, nombre: 'DE ERICH' });
+    await mov(a, 'ENTRADA', '1000.50');
+    await mov(a, 'SALIDA', '200.25');
+    await mov(b, 'ENTRADA', '50');
+    await mov(baja, 'ENTRADA', '999'); // una caja de baja no suma
+    await mov(ajena, 'ENTRADA', '777', erich.id);
+    await api('POST', '/api/ingresos', { fecha: '2026-11-01', tipo: 'sueldo', monto: 100 });
+
+    // El saldo es el de hoy: no cambia con el mes que se mira
+    for (const mes of ['2026-11', '2027-03']) {
+      const d = await dashboard(mes);
+      assert.deepEqual(d.cajaAhorro, { total: '850.25', cantidad: 2 });
+    }
+    const d = await dashboard('2026-11');
+    assert.equal(d.encabezado.ingresos, '100.00'); // los movimientos de la caja no son ingresos ni egresos
+    assert.equal(d.encabezado.egresos, '0.00');
+  });
+
   test('cantidad fija de consultas: no crece con la cantidad de tarjetas', async () => {
     const contar = async () => {
       let n = 0;
@@ -177,7 +203,7 @@ describe('dashboard sintético', () => {
       await resumen('2026-11-20', '2026-12-05', undefined, t.id);
     }
     const con6 = await contar();
-    assert.ok(con1 >= 5, `se esperaban las consultas del dashboard (${con1})`);
+    assert.ok(con1 >= 6, `se esperaban las consultas del dashboard (${con1})`);
     assert.equal(con6, con1);
   });
 });

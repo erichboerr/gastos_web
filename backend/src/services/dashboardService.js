@@ -1,4 +1,4 @@
-// Dashboard mensual. Cantidad FIJA de consultas (5), sin importar cuántas tarjetas tenga el usuario:
+// Dashboard mensual. Cantidad FIJA de consultas (6), sin importar cuántas tarjetas tenga el usuario:
 // los resúmenes de todas las tarjetas salen de una sola consulta sobre las vistas v_resumen y
 // v_resumen_saldo, y el resto son agregados. Nunca se consulta por tarjeta ni por movimiento.
 //
@@ -7,6 +7,8 @@
 //   · consumoDelMes: el resumen cuyo CIERRE cae en M (lo que se está consumiendo este mes)
 // Encabezado: Ingresos del mes; Egresos = crédito que se abona en M + gastos de contado con fecha en M;
 // Balance = Ingresos − Egresos.
+// Caja de ahorro: saldo total de las cajas habilitadas del usuario (a hoy, no del mes). Es una sección
+// aparte: NO entra en ingresos, egresos ni balance.
 import { QueryTypes } from 'sequelize';
 import { sequelize } from '../db/sequelize.js';
 import { Tarjeta } from '../models/index.js';
@@ -23,7 +25,7 @@ export async function dashboardDelMes(usuarioId, { mes }) {
   const hasta = `${sumarMeses(mesDeFecha(mes), 1)}-01`; // exclusivo
   const p = { usuarioId, desde, hasta };
 
-  const [tarjetas, resumenes, [contado], [ingresos], [sinResumen]] = await Promise.all([
+  const [tarjetas, resumenes, [contado], [ingresos], [sinResumen], [ahorro]] = await Promise.all([
     Tarjeta.findAll({
       where: { usuarioId }, attributes: ['id', 'nombre', 'marca', 'habilitado'],
       order: [[sequelize.fn('lower', sequelize.col('nombre')), 'ASC']],
@@ -53,6 +55,11 @@ export async function dashboardDelMes(usuarioId, { mes }) {
     consultar(
       `SELECT COUNT(DISTINCT e.id) AS cantidad FROM egreso e JOIN cuota c ON c.egreso_id = e.id
         WHERE e.usuario_id = :usuarioId AND c.resumen_id IS NULL`, p),
+    // Caja de ahorro: una sola consulta agregada sobre la vista de saldos (no una por caja)
+    consultar(
+      `SELECT COALESCE(SUM(s.saldo), 0) AS total, COUNT(*) AS cantidad
+         FROM v_caja_saldo s JOIN caja_ahorro c ON c.id = s.caja_id
+        WHERE c.usuario_id = :usuarioId AND c.habilitado`, p),
   ]);
 
   const enMes = (fecha) => fecha >= desde && fecha < hasta;
@@ -101,5 +108,6 @@ export async function dashboardDelMes(usuarioId, { mes }) {
       pendientes: Number(contado.pendientes),
     },
     comprasSinResumen: Number(sinResumen.cantidad),
+    cajaAhorro: { total: dinero(ahorro.total), cantidad: Number(ahorro.cantidad) },
   };
 }
