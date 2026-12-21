@@ -40,6 +40,10 @@ const deCentavos = (c) => {
   return `${c < 0n ? '-' : ''}${abs / 100n}.${String(abs % 100n).padStart(2, '0')}`;
 };
 
+// ¿El importe `a` es mayor que `b`? Ambos son textos con hasta 2 decimales ('250000.5', '850.00').
+// Se compara en centavos, sin pasar por Number (por ejemplo, para avisar que un retiro supera el saldo).
+export const esMayorQue = (a, b) => aCentavos(a) > aCentavos(b);
+
 // Vista previa del reparto en cuotas. MISMA regla que el backend (`utils/cuotas.js`): half up al centavo y
 // el residuo en la primera cuota. Devuelve { primera, demas } como textos, o null si no se puede repartir.
 export function repartirEnCuotas(monto, cuotas) {

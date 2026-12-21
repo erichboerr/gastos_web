@@ -6,6 +6,8 @@
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RutaProtegida } from './components/RutaProtegida.jsx';
+import Ahorro from './pages/Ahorro.jsx';
+import CajaDetalle from './pages/CajaDetalle.jsx';
 import Catalogo from './pages/Catalogo.jsx';
 import Contado from './pages/Contado.jsx';
 import DetalleTarjeta from './pages/DetalleTarjeta.jsx';
@@ -36,6 +38,8 @@ export default function App() {
           <Route path="/tarjetas/:id" element={<TarjetaResumenes />} />
           <Route path="/tarjetas/:id/detalle/:resumenId" element={<DetalleTarjeta />} />
           <Route path="/ingresos" element={<Ingresos />} />
+          <Route path="/ahorro" element={<Ahorro />} />
+          <Route path="/ahorro/:id" element={<CajaDetalle />} />
           <Route path="/estadisticas" element={<Estadisticas />} />
           <Route path="/etiquetas" element={<Etiquetas />} />
           <Route path="/mas" element={<Mas />} />

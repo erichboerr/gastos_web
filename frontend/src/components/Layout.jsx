@@ -5,7 +5,7 @@
 // elección se recuerda en este navegador.
 import {
   Banknote, ChartPie, CreditCard, DatabaseBackup, Ellipsis, HandCoins, House, KeyRound, LogOut, PanelLeftClose,
-  PanelLeftOpen, Scale, Tags, Users,
+  PanelLeftOpen, PiggyBank, Scale, Tags, Users,
 } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -21,6 +21,7 @@ const PRINCIPALES = [
 ];
 // Secciones secundarias (en pantallas grandes van en la columna; en el celular, dentro de "Más")
 const SECUNDARIAS = [
+  { a: '/ahorro', texto: 'Caja de ahorro', corto: 'Ahorro', Icono: PiggyBank },
   { a: '/estadisticas', texto: 'Estadísticas', Icono: ChartPie },
   { a: '/etiquetas', texto: 'Cuentas por etiqueta', corto: 'Cuentas', Icono: Scale },
   { a: '/catalogo', texto: 'Catálogo', Icono: Tags, soloAdmin: true },
