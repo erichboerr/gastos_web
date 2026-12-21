@@ -150,6 +150,16 @@ Extras del mismo pedido, ya hechos: botón de tema claro/oscuro (sol y luna) arr
 
 ---
 
+### Sprint 21 — Caja de ahorro (pedido por Erich el 21/12/2026)
+
+Sección aparte del balance mensual: un depósito no es un egreso del hogar ni un retiro es un ingreso. Decisiones confirmadas por Erich: varias cajas por usuario, separada del balance del dashboard, saldo que nunca queda negativo, sin etiquetas en la primera versión y nota opcional en los movimientos (en los retiros, «¿En qué se usó?»).
+
+- [x] **21.1 Backend de la caja de ahorro.** Migración 006 (`caja_ahorro`, `movimiento_caja` con sentido ENTRADA o SALIDA, vista `v_caja_saldo`), `/api/cajas` con baja soft y `/api/cajas/:id/movimientos` con listado por mes (saldo anterior, entradas, salidas y saldo final), concepto con sugerencias y nota opcional. Criterio: un retiro que deje el saldo negativo responde 409 `SALDO_INSUFICIENTE` (también al editar o borrar), dos retiros simultáneos no se saltean el control y una caja ajena responde 404.
+- [ ] **21.2 Pantallas de la caja de ahorro.** `/ahorro` con la lista de cajas y su saldo; `/ahorro/:id` con selector de mes, resumen (saldo anterior, entradas, salidas, saldo final), lista de movimientos con su nota, y botones Depositar y Retirar sobre un mismo formulario. Acceso desde «Más» y la columna lateral.
+- [ ] **21.3 Integración con el dashboard y documentación.** Card «Caja de ahorro» con el saldo total en el inicio (una consulta agregada más, sin romper la cantidad fija de consultas del dashboard).
+
+---
+
 ## Ideas para después (no comprometidas)
 
 - Instalación como PWA en el celular.

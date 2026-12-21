@@ -222,6 +222,18 @@ gastos_web/
 - **Tema claro/oscuro** (`components/BotonTema.jsx`, arriba a la derecha del marco, sol y luna a los lados): fija `data-tema="claro"|"oscuro"` en `<html>` y lo recuerda en `localStorage` (`gastos.tema`, solo una comodidad). Sin elección manda el del sistema. `public/tema-inicial.js` lo aplica antes de pintar (script externo, porque la CSP de Nginx no admite inline). Los colores nuevos deben definirse en los tres lugares de `index.css`: base, `prefers-color-scheme: dark` con `:not([data-tema="claro"])` y `[data-tema="oscuro"]`.
 - **Migración 005 en el servidor:** primero un backup desde la pantalla Respaldos y después `npm run migrar` en `backend/`.
 
+## Caja de ahorro (sprint 21)
+
+- **Sección aparte del balance mensual:** sus movimientos **no** son `ingreso` ni `egreso` y no entran en el Balance del dashboard ni en las estadísticas. Un retiro para pagar algo no cuenta dos veces: ese gasto se carga aparte como contado.
+- **Cajas** (`/api/cajas`, `cajasService.js`): propias de cada usuario, ADMIN incluido; una ajena responde 404. Nombre normalizado con `normalizarNombre` (único por usuario, 409 `CAJA_EXISTENTE` o `CAJA_DE_BAJA` si choca con una de baja), baja soft (`/baja`, `/reactivar`), sin borrado. `GET /` trae las cajas **con su saldo en una sola consulta** (vista `v_caja_saldo`) y un `total`; `?incluirBajas=true` incluye las de baja. Solo se da de baja una caja **sin saldo** (409 `CAJA_CON_SALDO`).
+- **Movimientos** (`/api/cajas/:id/movimientos`, `movimientosCajaService.js`): `sentido` (`ENTRADA` o `SALIDA`), `fecha`, `monto` (siempre > 0), `concepto` (se normaliza a mayúsculas; si falta queda `DEPÓSITO` o `RETIRO` según el sentido) y `nota` opcional. En los retiros la nota es el «¿En qué se usó?» de la pantalla. El saldo inicial se carga como entrada con concepto «SALDO INICIAL». Un movimiento solo se alcanza por **su** caja (si no, 404).
+- **Saldo nunca negativo:** un retiro, y también una edición o un borrado que lo provoque, responde 409 `SALDO_INSUFICIENTE`. Se controla el **saldo total** de la caja, no el acumulado día por día. Toda escritura corre en una transacción con la fila de la caja bloqueada (`FOR UPDATE`, vía `conCajaBloqueada`), así dos pedidos simultáneos no se saltean el control; hay un test que lo verifica. Una caja de baja es de solo lectura (409 `CAJA_DE_BAJA`).
+- **Listado del mes** (`GET /api/cajas/:id/movimientos?mes=AAAA-MM`): `saldoAnterior` (todo lo anterior al mes), `entradas` y `salidas` del mes, `saldoFinal` (saldo al cierre de ese mes) y `saldoActual` (con todos los movimientos, de cualquier fecha), más la lista ordenada por fecha y orden de carga. Todo se suma en centavos.
+- **Sugerencias:** `GET /api/cajas/conceptos?sentido=` devuelve los conceptos que el usuario ya usó (de todas sus cajas), del más frecuente al menos. Va antes de `/:id` en el router.
+- **Base:** migración 006. La vista `v_caja_saldo` devuelve siempre 2 decimales (cast a `NUMERIC(12,2)`). `nombre` de `caja_ahorro` es `VARCHAR`, no `CITEXT`: el servicio normaliza a mayúsculas antes de guardar.
+- **Pendiente (21.2 y 21.3):** pantallas `/ahorro` y card en el dashboard (el dashboard debe seguir con cantidad fija de consultas).
+- **Migración 006 en el servidor:** primero un backup desde la pantalla Respaldos y después `npm run migrar` en `backend/`.
+
 ## Comandos (desde `backend/`)
 
 ```bash

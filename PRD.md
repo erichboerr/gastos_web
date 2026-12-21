@@ -40,6 +40,7 @@ Reglas:
 10. Detalle de tarjeta por mes, con exportación a PDF.
 11. Resumen anual y estadística por categoría, ambos por mes.
 12. Carga inicial de compras en cuotas ya en curso (indicando la cuota inicial).
+13. Caja de ahorro: varias cajas por usuario con depósitos y retiros (con nota de en qué se usó), saldo que nunca queda negativo y saldo por mes. Va aparte del balance mensual.
 
 ### No incluye
 
@@ -95,6 +96,7 @@ Reglas:
 | Egresos | Alta de crédito o de contado. Comercio obligatorio (se puede crear al vuelo). Para crédito, cuota inicial opcional (carga de compras ya en curso). |
 | Pagos | Alta manual de un pago a un resumen de tarjeta. |
 | Ingresos | Alta, edición y borrado. Listado por mes. Tipos sugeridos y editables. |
+| Caja de ahorro | Cajas propias de cada usuario, con su saldo. Por caja y mes: saldo anterior, depósitos, retiros y saldo final. Depositar y Retirar con nota opcional. Un retiro que deje el saldo negativo se rechaza. |
 | Tarjetas | Alta, edición y baja soft. Nombre único por usuario. |
 | Resúmenes | Alta y edición de mes, cierre y vencimiento, con validaciones. Al guardar, imputa cuotas pendientes. |
 | Comercios | Alta (cualquier usuario). Edición de categoría y baja (solo ADMIN). |
@@ -153,6 +155,7 @@ gastos_web/
 7. La web arranca vacía; las cuotas en curso se cargan a mano.
 8. Servidor solo en la LAN, sin salida a internet.
 9. Ingresos y Débito/Efectivo son secciones fijas, no filas de tarjeta.
+10. Caja de ahorro separada del balance mensual (sus movimientos no son ingresos ni egresos del hogar), con varias cajas por usuario, saldo nunca negativo y sin etiquetas en la primera versión.
 
 ## 9. Riesgos
 
