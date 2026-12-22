@@ -144,4 +144,12 @@ describe('dashboard', () => {
     expect(card).toHaveTextContent('Todavía no tenés cajas de ahorro.');
     expect(within(card).getByRole('link', { name: 'Crear una caja' })).toHaveAttribute('href', '/ahorro');
   });
+
+  test('si el backend no manda cajaAhorro (versión vieja), el inicio igual se muestra', async () => {
+    const { cajaAhorro: _omitida, ...sinCaja } = dashboard();
+    api.obtenerDashboard.mockResolvedValue(sinCaja);
+    montar();
+    expect(await screen.findByRole('region', { name: 'Balance del mes' })).toBeInTheDocument();
+    expect(screen.queryByRole('article', { name: 'Caja de ahorro' })).not.toBeInTheDocument();
+  });
 });

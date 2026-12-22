@@ -237,7 +237,8 @@ export default function Inicio() {
               <CardTarjeta key={t.id} tarjeta={t} mes={mes} onPagar={setPagando} />
             ))}
             <CardContado contado={datos.contado} mes={mes} />
-            <CardAhorro cajaAhorro={datos.cajaAhorro} />
+            {/* Defensa: si el backend es más viejo y no manda `cajaAhorro`, la card se omite en vez de romper la pantalla */}
+            {datos.cajaAhorro && <CardAhorro cajaAhorro={datos.cajaAhorro} />}
           </div>
         </>
       )}

@@ -102,15 +102,17 @@ git status --short
 `git status` **tiene que salir vacío**. Si muestra cambios, no sigas: algo se tocó a mano en el servidor y hay que entender qué antes de actualizar.
 
 ```bash
-git pull
+sudo ventana-internet git pull
 cd backend
-npm ci --omit=dev
+sudo ventana-internet npm ci --omit=dev
 npm run migrar
 pm2 restart gastos-api
 ```
 
 Notas:
 
+- **El servidor no tiene salida a internet** (se le quitó la ruta por defecto). `git pull` y `npm ci` la necesitan, por eso van con `sudo ventana-internet` delante: abre la salida, corre el comando y la cierra siempre, aunque falle. `npm run migrar` y `pm2 restart` no necesitan internet.
+- Si no se hace el `git pull` el backend queda en la versión vieja, y un frontend nuevo contra un backend viejo puede dejar la pantalla en blanco. Antes de copiar el `dist`, comprobá con `git log --oneline -1` que el servidor quedó en la versión que se publicó.
 - `npm ci` (y no `npm install`) respeta el `package-lock.json` y los `overrides` de seguridad. No uses `npm install` en el servidor.
 - `npm run migrar` aplica solo las migraciones pendientes. Si no hay, lo dice y no hace nada.
 - Si el `git pull` avisa que cambió `package.json`, el `npm ci` es obligatorio (en cualquier caso conviene correrlo siempre).
@@ -173,10 +175,10 @@ El servidor corre `main`, y cada versión tiene su etiqueta. Para volver a la an
 
 ```bash
 cd /opt/gastos_web
-git fetch --tags
+sudo ventana-internet git fetch --tags
 git checkout v1.0.1
 cd backend
-npm ci --omit=dev
+sudo ventana-internet npm ci --omit=dev
 pm2 restart gastos-api
 ```
 
@@ -203,7 +205,7 @@ Cuando el problema esté corregido en `dev`, se vuelve a `main` y al flujo norma
 ```bash
 cd /opt/gastos_web
 git checkout main
-git pull
+sudo ventana-internet git pull
 ```
 
 ## Puntos a tener presentes
