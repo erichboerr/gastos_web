@@ -11,6 +11,8 @@ import { Cuota } from './Cuota.js';
 import { Pago } from './Pago.js';
 import { Ingreso } from './Ingreso.js';
 import { Etiqueta } from './Etiqueta.js';
+import { CajaAhorro } from './CajaAhorro.js';
+import { MovimientoCaja } from './MovimientoCaja.js';
 
 // `as` explícito en todas: la pluralización automática de Sequelize es inglesa y rompe nombres
 // en español (ej.: "tarjeta" → "tarjetum"). Con alias fijos el código no depende de eso.
@@ -59,4 +61,13 @@ Egreso.belongsTo(Etiqueta, { foreignKey: 'etiquetaId', as: 'etiqueta', ...sinFk 
 Etiqueta.hasMany(Ingreso, { foreignKey: 'etiquetaId', as: 'ingresos', ...sinFk });
 Ingreso.belongsTo(Etiqueta, { foreignKey: 'etiquetaId', as: 'etiqueta', ...sinFk });
 
-export { Usuario, RefreshToken, Categoria, Comercio, Tarjeta, Resumen, Egreso, Cuota, Pago, Ingreso, Etiqueta };
+// Caja de ahorro: cada usuario tiene las suyas y cada caja sus movimientos (entradas y salidas)
+Usuario.hasMany(CajaAhorro, { foreignKey: 'usuarioId', as: 'cajasAhorro', ...sinFk });
+CajaAhorro.belongsTo(Usuario, { foreignKey: 'usuarioId', as: 'usuario', ...sinFk });
+CajaAhorro.hasMany(MovimientoCaja, { foreignKey: 'cajaId', as: 'movimientos', ...sinFk });
+MovimientoCaja.belongsTo(CajaAhorro, { foreignKey: 'cajaId', as: 'caja', ...sinFk });
+
+export {
+  Usuario, RefreshToken, Categoria, Comercio, Tarjeta, Resumen, Egreso, Cuota, Pago, Ingreso, Etiqueta,
+  CajaAhorro, MovimientoCaja,
+};

@@ -7,7 +7,7 @@ import { migrarArriba, revertirUltima, reset } from '../src/db/migrar.js';
 after(() => sequelize.close());
 
 const TABLAS = ['usuario', 'refresh_token', 'categoria', 'comercio', 'tarjeta', 'resumen',
-  'egreso', 'cuota', 'pago', 'ingreso', 'etiqueta'];
+  'egreso', 'cuota', 'pago', 'ingreso', 'etiqueta', 'caja_ahorro', 'movimiento_caja'];
 
 async function tablasExistentes() {
   // Se consulta pg_tables/pg_views: Sequelize trata cualquier "SELECT table_name FROM
@@ -38,13 +38,16 @@ async function debeFallar(sql, replacements = {}) {
 test('reset deja todas las tablas y vistas creadas', async () => {
   await reset();
   const existentes = await tablasExistentes();
-  for (const t of [...TABLAS, 'v_resumen', 'v_resumen_saldo']) {
+  for (const t of [...TABLAS, 'v_resumen', 'v_resumen_saldo', 'v_caja_saldo']) {
     assert.ok(existentes.includes(t), `falta ${t}`);
   }
 });
 
 test('revertir deshace las migraciones de a una, en orden inverso, y volver a aplicar las recrea', async () => {
   // Orden inverso: la última aplicada es la primera en revertirse
+  assert.equal(await revertirUltima(), '006_caja_ahorro');
+  const sinCaja = await tablasExistentes();
+  assert.ok(!sinCaja.includes('caja_ahorro') && !sinCaja.includes('movimiento_caja') && !sinCaja.includes('v_caja_saldo'));
   assert.equal(await revertirUltima(), '005_etiquetas');
   assert.equal(await revertirUltima(), '004_pago_misma_tarjeta');
   assert.equal(await revertirUltima(), '003_cuota_inicial');
@@ -57,7 +60,7 @@ test('revertir deshace las migraciones de a una, en orden inverso, y volver a ap
 
   assert.deepEqual(await migrarArriba(),
     ['001_esquema_inicial', '002_montos_negativos_en_credito', '003_cuota_inicial', '004_pago_misma_tarjeta',
-      '005_etiquetas']);
+      '005_etiquetas', '006_caja_ahorro']);
   assert.ok((await tablasExistentes()).includes('egreso'));
 });
 
@@ -112,4 +115,29 @@ test('v_resumen calcula fecha_desde con el cierre anterior + 1 día', async () =
     'SELECT mes, fecha_desde FROM v_resumen ORDER BY fecha_cierre');
   assert.equal(String(filas[0].fecha_desde), '2026-10-01'); // el primero parte del día 1 del mes
   assert.equal(String(filas[1].fecha_desde), '2026-10-28'); // el segundo, un día después del cierre previo
+});
+
+test('caja de ahorro: monto positivo, aislamiento por usuario y saldo de la vista', async () => {
+  // u1 (id 1) y u2 (id 2) ya existen de los tests anteriores
+  await sequelize.query("INSERT INTO caja_ahorro (usuario_id, nombre) VALUES (1, 'BANCO NACIÓN')");
+  // Mismo nombre para el mismo usuario: rechazado (único por usuario); para otro usuario: permitido
+  assert.equal(await debeFallar("INSERT INTO caja_ahorro (usuario_id, nombre) VALUES (1, 'BANCO NACIÓN')"), UNICO);
+  await sequelize.query("INSERT INTO caja_ahorro (usuario_id, nombre) VALUES (2, 'BANCO NACIÓN')");
+
+  // El monto de un movimiento no puede ser cero ni negativo
+  for (const monto of [0, -5]) {
+    assert.equal(await debeFallar(`INSERT INTO movimiento_caja (usuario_id, caja_id, sentido, fecha, concepto, monto)
+      VALUES (1, 1, 'ENTRADA', '2026-12-01', 'DEPÓSITO', ${monto})`), CHECK);
+  }
+  // Un usuario no puede cargar un movimiento en la caja de otro (FK compuesta)
+  assert.equal(await debeFallar(`INSERT INTO movimiento_caja (usuario_id, caja_id, sentido, fecha, concepto, monto)
+    VALUES (2, 1, 'ENTRADA', '2026-12-01', 'DEPÓSITO', 100)`), FK);
+
+  // v_caja_saldo = entradas − salidas, y una caja sin movimientos vale 0
+  await sequelize.query(`INSERT INTO movimiento_caja (usuario_id, caja_id, sentido, fecha, concepto, monto) VALUES
+    (1, 1, 'ENTRADA', '2026-12-01', 'SALDO INICIAL', 1000.50),
+    (1, 1, 'SALIDA',  '2026-12-05', 'RETIRO', 300.25)`);
+  // (se compara por usuario: los ids de la secuencia avanzan también con los INSERT que fallaron arriba)
+  const [filas] = await sequelize.query('SELECT usuario_id, saldo FROM v_caja_saldo ORDER BY usuario_id');
+  assert.deepEqual(filas.map((f) => [f.usuario_id, f.saldo]), [[1, '700.25'], [2, '0.00']]);
 });

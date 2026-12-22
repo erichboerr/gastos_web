@@ -14,6 +14,7 @@ import { dashboardRouter } from './dashboard.js';
 import { estadisticasRouter } from './estadisticas.js';
 import { respaldosRouter } from './respaldos.js';
 import { etiquetasRouter } from './etiquetas.js';
+import { cajasRouter } from './cajas.js';
 
 export const apiRouter = Router();
 
@@ -31,3 +32,4 @@ apiRouter.use('/dashboard', dashboardRouter);
 apiRouter.use('/estadisticas', estadisticasRouter);
 apiRouter.use('/respaldos', respaldosRouter);
 apiRouter.use('/etiquetas', etiquetasRouter);
+apiRouter.use('/cajas', cajasRouter);

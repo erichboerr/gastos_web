@@ -1,6 +1,6 @@
 // Utilidades de formato: dinero y fechas (todo como texto, sin Date ni floats).
 import { describe, expect, test } from 'vitest';
-import { formatearNumero, formatearPesos } from '../src/utils/dinero.js';
+import { esMayorQue, formatearNumero, formatearPesos } from '../src/utils/dinero.js';
 import { escalaEje, rotuloEje } from '../src/utils/escala.js';
 import { formatearFecha, hoy, mesActual, nombreDeMes, sumarMeses } from '../src/utils/fechas.js';
 import { mensajeDeError } from '../src/utils/errores.js';
@@ -19,6 +19,13 @@ describe('dinero', () => {
   test('valores no numéricos no rompen la pantalla', () => {
     expect(formatearPesos(null)).toBe('–');
     expect(formatearPesos('abc')).toBe('–');
+  });
+  test('esMayorQue compara en centavos, sin errores de punto flotante', () => {
+    expect(esMayorQue('850000.01', '850000.00')).toBe(true);
+    expect(esMayorQue('850000', '850000.00')).toBe(false); // igual: no es mayor
+    expect(esMayorQue('0.3', '0.30')).toBe(false);
+    expect(esMayorQue('0.1', '0.09')).toBe(true);
+    expect(esMayorQue('9999999999.99', '9999999999.98')).toBe(true);
   });
 });
 

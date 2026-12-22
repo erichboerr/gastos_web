@@ -223,6 +223,17 @@ CREATE INDEX idx_ingreso_usuario_fecha ON ingreso (usuario_id, fecha);
 
 **Etiquetas (migración 005, `backend/migrations/005_etiquetas.up.sql`):** tabla `etiqueta` propia de cada usuario (`nombre` CITEXT único por usuario, `color` entre azul, verde, ámbar, rojo y violeta, `habilitado` para la baja soft) y columna opcional `etiqueta_id` en `egreso` e `ingreso`. Igual que con las tarjetas, la referencia es una **clave foránea compuesta** `(etiqueta_id, usuario_id)`: la base impide que un movimiento use una etiqueta de otro usuario. Con `etiqueta_id` en NULL la clave no se evalúa.
 
+**Caja de ahorro (migración 006, `backend/migrations/006_caja_ahorro.up.sql`):** sección aparte del balance mensual, sin relación con `ingreso` ni `egreso` (un depósito no es un egreso del hogar ni un retiro es un ingreso, y mezclarlos rompería el Balance del dashboard y la estadística por categoría).
+
+```text
+usuario ──< caja_ahorro ──< movimiento_caja
+```
+
+- `caja_ahorro`: propia de cada usuario (`nombre` único por usuario, `habilitado` para la baja soft). Tiene `UNIQUE (id, usuario_id)` para la clave foránea compuesta.
+- `movimiento_caja`: `sentido` (enum `sentido_caja`: `ENTRADA` o `SALIDA`), `fecha`, `concepto` (categoría corta con sugerencias), `monto` (siempre `> 0`; el sentido dice si suma o resta) y `nota` opcional (en las salidas, en qué se usó el dinero). Referencia a su caja con la clave foránea compuesta `(caja_id, usuario_id)`: la base impide cargar un movimiento en la caja de otro usuario. El saldo inicial se carga como una entrada con concepto «SALDO INICIAL».
+- `v_caja_saldo`: saldo de cada caja (entradas − salidas, siempre con 2 decimales; una caja sin movimientos vale `0.00`).
+- Que el saldo no quede negativo **no lo resuelve el esquema**: lo controla el servicio (ver sección 4).
+
 ---
 
 ## 4. Reglas que NO resuelve el esquema (van en la API)
@@ -234,6 +245,7 @@ CREATE INDEX idx_ingreso_usuario_fecha ON ingreso (usuario_id, fecha);
 - Al guardar un egreso de CREDITO, el servicio genera las cuotas (residuo de centavos en la primera cuota) y las imputa así: la **cuota 1** va al resumen cuyo período contiene la fecha de compra (`fecha_desde <= fecha <= fecha_cierre` en `v_resumen`); la **cuota n** va al resumen cuyo `mes` es el `mes` de la cuota 1 más (n−1) meses. Se cuenta por **mes**, no por cantidad de cierres cargados: un resumen que falte no corre las cuotas siguientes (en Java sí).
 - Si el resumen correspondiente todavía no existe, la cuota queda con `resumen_id` NULL y la API la muestra como "compra sin resumen". **Al guardar un resumen nuevo, el servicio imputa las cuotas pendientes** que le corresponden. Es la única pieza de escritura que reemplaza la lógica de períodos repetida en tres lugares de Java.
 - **Estadística por categoría (decidido):** el contado va por el mes calendario de `fecha`. El crédito va **por cuota**, en el mes (`resumen.mes`) del resumen al que está imputada. Las cuotas sin resumen todavía no entran en la estadística y se avisan como "compras sin resumen". Ojo: el mes de un resumen es el de su cierre, no el de su vencimiento.
+- **Caja de ahorro (decidido):** el saldo total de una caja nunca queda negativo. Un retiro, y también una edición o un borrado que lo provoque (por ejemplo, borrar un depósito ya gastado), responde 409 `SALDO_INSUFICIENTE`. Toda escritura corre en una transacción con la fila de la caja bloqueada (`FOR UPDATE`), así que dos pedidos simultáneos no pueden saltearse el control. Una caja dada de baja es de solo lectura (409 `CAJA_DE_BAJA`) y solo se da de baja con saldo cero (409 `CAJA_CON_SALDO`).
 
 ---
 
